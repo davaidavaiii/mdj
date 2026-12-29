@@ -3,6 +3,7 @@ from multiprocessing import Pool
 import numpy as np, pandas as pd
 from etude import variables, logit, proba, VAR
 from modele import *
+LIGUES = GRANDS  # étude faite sur les 5 grands championnats
 def tache(l):
     d = ajouter_xg(charger(l), l); R = []
     for s in ('2324','2425','2526','2627'):

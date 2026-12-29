@@ -5,7 +5,7 @@ from collections import defaultdict, deque
 from multiprocessing import Pool
 import numpy as np, pandas as pd
 from scipy.optimize import brentq, minimize
-from modele import ICI, LIGUES
+from modele import ICI, GRANDS as LIGUES
 def lire(l):
     T = []
     for f in sorted(glob.glob(f'{ICI}/histo/*_{l}.csv')+glob.glob(f'{ICI}/fdco/[0-9]*_{l}.csv')):

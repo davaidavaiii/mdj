@@ -18,10 +18,12 @@ def inscrire(s, nouveaux, now):
     return s if not L else pd.DataFrame(s.to_dict('records') + L, columns=COLS)
 
 def regler(s, res):
-    """res : {(ligue, dom, ext): (date, buts dom, buts ext)} de la saison en cours."""
+    """res : {(ligue, dom, ext): [(date, buts dom, buts ext), ...]} de la saison en cours (certains championnats rejouent la même affiche)."""
     s = s.copy()
     for i, r in s[s.statut == 'attente'].iterrows():
         x = res.get((r.ligue, r.dom, r.ext))
-        if x is None: continue
+        if not x: continue
+        x = min(x, key=lambda v: abs(v[0] - pd.Timestamp(r.date)))
+        if (pd.Timestamp(r.date) - x[0]).days > 3: continue  # seul un ancien match de la même affiche est connu
         s.loc[i, 'statut'] = 'annule' if abs((x[0] - pd.Timestamp(r.date)).days) > 3 else 'gagne' if gagne(r.choix, x[1], x[2]) else 'perdu'
     return s

@@ -6,14 +6,15 @@ from scipy.optimize import brentq
 from modele import *
 from choix import *
 def juste(o): q = 1/np.asarray(o, float); return q**brentq(lambda k: (q**k).sum()-1, .3, 6)
+SAISONS = ('2425','2526','2627')
 def tache(l):
     d = ajouter_xg(charger(l), l); T = []
     for f in sorted(glob.glob(f'{ICI}/fdco/[0-9]*_{l}.csv')):
         x = pd.read_csv(f, encoding='utf-8-sig', encoding_errors='replace').dropna(subset=['HomeTeam','FTHG'])
-        T.append(x[['HomeTeam','AwayTeam','Avg>2.5','Avg<2.5']].set_axis(['dom','ext','ao','au'], axis=1).assign(saison=os.path.basename(f)[:4]))
-    d = d.merge(pd.concat(T), on=['saison','dom','ext'], how='left'); R = []
-    for s in ('2425','2526','2627'):
-        eq, pr = contexte(d, s)
+        T.append(x[['Date','HomeTeam','AwayTeam','Avg>2.5','Avg<2.5']].set_axis(['date','dom','ext','ao','au'], axis=1).assign(date=lambda v: pd.to_datetime(v.date, format='mixed', dayfirst=True)))
+    d = d.merge(pd.concat(T), on=['date','dom','ext'], how='left'); d[['ao','au']] = d[['ao','au']].where(d[['ao','au']] > 1); R = []
+    for s in SAISONS:
+        eq, pr = contexte(d, s, l)
         for w, g in d[d.saison==s].groupby(d.date.dt.to_period('W')):
             m = DixonColes().fit(d, w.start_time, eq, pr)
             for r in g.dropna(subset=['AvgH','ao','au']).itertuples():
@@ -21,10 +22,9 @@ def tache(l):
                 for src, M, qq in (('modèle', caler(a, b, m.rho), None), ('cotes 1N2', caler(a, b, m.rho, q), q), ('cotes 1N2+buts', caler(a, b, m.rho, q, o), q)):
                     p = probas(M, qq); c = choisir(p); z = {k: gagne(k, r.hg, r.ag) for k in MARCHES}
                     cote = {'1': r.AvgH, '2': r.AvgA, 'O25': r.ao, 'U25': r.au}
-                    R.append((r.date, f'{r.dom}-{r.ext}', src, *c, p[c[0]], p[c[1]], ensemble(M, p, c), z[c[0]], z[c[1]], cote.get(c[0]), cote.get(c[1]), *[-np.log(p[k] if z[k] else 1-p[k]) for k in ('O15','O25','O35','BO')]))
+                    R.append((l, r.date, f'{r.dom}-{r.ext}', src, *c, p[c[0]], p[c[1]], ensemble(M, p, c), z[c[0]], z[c[1]], cote.get(c[0]), cote.get(c[1]), *[-np.log(p[k] if z[k] else 1-p[k]) for k in ('O15','O25','O35','BO')]))
     return R
-if __name__ == '__main__':
-    with Pool(3) as P: t = pd.DataFrame(sum(P.map(tache, LIGUES), []), columns='jour match src r b pr pb pj zr zb cr cb O15 O25 O35 BO'.split())
+def bilan(t):
     print(t.groupby('src')[['O15','O25','O35','BO']].mean().round(4)); t = t[t.src=='cotes 1N2+buts']; print(len(t), 'matchs')
     for n, k, p, z, c in (('RÉSULTAT','r','pr','zr','cr'), ('BUTS','b','pb','zb','cb')):
         g = t.groupby(k).agg(n=(z,'size'), annonce=(p,'mean'), reussi=(z,'mean')); g['rendement cote moyenne'] = [((x[z]*x[c]-1).mean() if x[c].notna().all() else np.nan) for _, x in t.groupby(k)]
@@ -50,3 +50,10 @@ if __name__ == '__main__':
             if seuls == 3: o = x.nlargest(3, 'p'); r = max(r, (o.p.prod(), o.z.all()), key=lambda v: v[0])
             P.append(r[0]); Z.append(bool(r[1]))
         print(f'  {nom} : {len(P)} jours, annoncé {np.mean(P):.1%}, réussi {np.mean(Z):.1%} ± {1.96*np.std(Z)/len(Z)**.5:.1%}')
+if __name__ == '__main__':
+    with Pool(4) as P: T = pd.DataFrame(sum(P.map(tache, LIGUES, chunksize=1), []), columns='ligue jour match src r b pr pb pj zr zb cr cb O15 O25 O35 BO'.split())
+    T.to_pickle(os.environ.get('SORTIE', f'{ICI}/choix.pkl'))
+    for src in ('cotes 1N2+buts', 'modèle'):
+        t = T[T.src == src]; g = t.groupby('ligue'); e = 100*(t.zr.astype(float).groupby(t.ligue).std()/g.size()**.5*1.96)
+        print(f'PAR CHAMPIONNAT, {src}'); print(pd.DataFrame({'n': g.size(), 'résultat annoncé': 100*g.pr.mean(), 'réussi': 100*g.zr.mean(), '±': e, 'buts annoncé': 100*g.pb.mean(), 'réussi ': 100*g.zb.mean(), 'MyMatch annoncé': 100*g.pj.mean(), 'réussi  ': 100*g.zj.mean() if 'zj' in t else 100*(t.zr & t.zb).groupby(t.ligue).mean()}).reindex(LIGUES).round(1).to_string())
+    for titre, T_ in (('5 GRANDS', T[T.ligue.isin(GRANDS)]), ('TOUS', T)): print('=====', titre); bilan(T_)

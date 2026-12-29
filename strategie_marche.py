@@ -2,6 +2,7 @@
 import numpy as np, pandas as pd
 from scipy.optimize import brentq
 from modele import *
+LIGUES = GRANDS  # étude faite sur les 5 grands championnats
 d = pd.concat([charger(l).assign(ligue=l) for l in LIGUES]).dropna(subset=COTES)
 q = 1/d[['AvgH','AvgD','AvgA']].to_numpy(); prop = q/q.sum(1, keepdims=True)
 puis = np.array([x**brentq(lambda k: (x**k).sum()-1, .5, 5) for x in q])  # corrige le biais favori/outsider

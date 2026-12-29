@@ -4,6 +4,7 @@ from multiprocessing import Pool
 import numpy as np, pandas as pd
 from backtest import rouler, ll
 from modele import *
+LIGUES = GRANDS  # étude faite sur les 5 grands championnats
 P3, B3 = ['p1','pN','p2'], ['AvgH','AvgD','AvgA']
 TEST = ['2425','2526','2627']
 def tache(l, saisons, g, reel):

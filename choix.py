@@ -33,9 +33,10 @@ def ensemble(M, p, codes):
     Z = [MARCHES[k][0](I, J) for k in codes]; q = np.prod([M[z].sum() for z in Z]); P = [p[k] for k in codes]
     return float(min(M[np.logical_and.reduce(Z)].sum()/q*np.prod(P), *P))
 def choisir(p):
-    """Résultat : le favori s'il dépasse 55 %, sinon favori ou nul. Buts : la ligne 2,5 si elle est nette (58 %), sinon la plus sûre de +1,5 / -3,5."""
+    """Résultat : le favori s'il dépasse 55 %, sinon favori ou nul. Buts : +2,5 si c'est net (58 %), sinon le plus sûr de +1,5 / -3,5.
+    -2,5 n'est jamais choisi : annoncé à 62 %, il ne passait que 57 % du temps (test_choix.py, 2024-25 à 2026-27)."""
     f = '1' if p['1'] >= p['2'] else '2'
     r = f if p[f] >= .55 else {'1': '1N', '2': 'N2'}[f]
-    b = 'O25' if p['O25'] >= .58 else 'U25' if p['U25'] >= .58 else max(('O15', 'U35'), key=p.get)
+    b = 'O25' if p['O25'] >= .58 else max(('O15', 'U35'), key=p.get)
     return r, b
 def gagne(code, h, a): return bool(MARCHES[code][0](h, a))

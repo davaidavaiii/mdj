@@ -1,6 +1,6 @@
 """Tentative de démolition de la règle « prix juste + cote < 2,5 »."""
 import glob, os, numpy as np, pandas as pd
-from modele import ICI, LIGUES
+from modele import ICI, GRANDS as LIGUES
 from etude import juste
 T = []
 for l in LIGUES:

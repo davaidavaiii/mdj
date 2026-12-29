@@ -4,6 +4,7 @@ import itertools, os
 from multiprocessing import Pool
 import numpy as np, pandas as pd
 from modele import *
+LIGUES = GRANDS  # étude faite sur les 5 grands championnats
 def rouler(d, saisons, **kw):
     out = []
     for s in saisons:

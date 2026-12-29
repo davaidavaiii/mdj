@@ -6,12 +6,15 @@ from scipy.optimize import minimize, minimize_scalar
 from scipy.stats import poisson
 
 ICI = os.path.dirname(os.path.abspath(__file__))
-LIGUES = {'F1': 'fr.1', 'E0': 'en.1', 'SP1': 'es.1', 'D1': 'de.1', 'I1': 'it.1'}
+# code football-data : calendrier openfootball (None : pas de calendrier complet)
+GRANDS = {'F1': 'fr.1', 'E0': 'en.1', 'SP1': 'es.1', 'D1': 'de.1', 'I1': 'it.1'}
+LIGUES = {**GRANDS, 'F2': None, 'E1': 'en.2', 'SP2': None, 'D2': None, 'I2': None, 'N1': 'nl.1', 'P1': 'pt.1', 'B1': None, 'T1': None, 'G1': None, 'SC0': None}
+DESSUS = {'F2': 'F1', 'E1': 'E0', 'SP2': 'SP1', 'D2': 'D1', 'I2': 'I1'}  # deuxième division : première division du même pays
 TIRS = ['HS','AS','HST','AST','HxG','AxG']
 COTES = ['AvgH','AvgD','AvgA','MaxH','MaxD','MaxA','AvgCH','AvgCD','AvgCA']
 
 def charger(ligue):
-    """Matchs joués + cotes (football-data.co.uk). ligue : F1, E0, SP1, D1, I1."""
+    """Matchs joués + cotes (football-data.co.uk). ligue : un code de LIGUES."""
     L = []
     for f in sorted(glob.glob(f'{ICI}/fdco/[0-9]*_{ligue}.csv')):
         x = pd.read_csv(f, encoding='utf-8-sig', encoding_errors='replace').dropna(subset=['HomeTeam','FTHG']).copy().assign(saison=os.path.basename(f)[:4])
@@ -20,12 +23,14 @@ def charger(ligue):
     d['date'] = pd.to_datetime(d.date, format='mixed', dayfirst=True)
     tapis = pd.MultiIndex.from_tuples([('2425','Union Berlin','Bochum'), ('2425','Montpellier','St Etienne')])
     d = d[~pd.MultiIndex.from_frame(d[['saison','dom','ext']]).isin(tapis)]  # score décidé hors terrain
+    d = d[d.HST.notna() | d.AvgH.notna()]  # ni tirs ni cotes : forfait, match non joué
+    d[COTES] = d[COTES].where(d[COTES] > 1)  # cotes erronées
     return d.sort_values('date', kind='stable').reset_index(drop=True)
 
 def _coefs_tirs():
     """Valeur en buts d'un tir cadré / non cadré, estimée sur 2022-23 seulement (jamais testée)."""
     X, y = [], []
-    for l in LIGUES:
+    for l in GRANDS:
         t = charger(l); t = t[t.saison == '2223'].dropna(subset=['HS','AS','HST','AST'])
         X += [np.c_[t.HST, t.HS-t.HST], np.c_[t.AST, t.AS-t.AST]]; y += [t.hg, t.ag]
     return np.linalg.lstsq(np.vstack(X).astype(float), np.concatenate(y), rcond=None)[0]
@@ -40,7 +45,7 @@ def ajouter_xg(d, ligue, reel=True):
         k = d.HxG.notna() & d.AxG.notna()
         d.loc[k, 'xh'], d.loc[k, 'xa'], d.loc[k, 'src'] = d.HxG[k], d.AxG[k], 1
         h = pd.read_csv(f'{ICI}/xg_historique.csv', dtype={'saison': str}); h = h[h.ligue == ligue]
-        z = d[['saison','dom','ext']].merge(h, on=['saison','dom','ext'], how='left', validate='one_to_one')
+        z = d[['saison','dom','ext']].merge(h, on=['saison','dom','ext'], how='left', validate='many_to_one')
         k = (z.Home_xG.notna().to_numpy()) & (d.src == 0).to_numpy()
         d.loc[k, 'xh'], d.loc[k, 'xa'], d.loc[k, 'src'] = z.Home_xG.to_numpy()[k], z.Away_xG.to_numpy()[k], 2
     return d
@@ -69,7 +74,8 @@ class DixonColes:
             x = np.where(np.isnan(u), x, al*x + (1-al)*u)
             y = np.where(np.isnan(v), y, al*y + (1-al)*v)
         w = 0.5 ** ((date - d.date).dt.days.to_numpy() / self.demi_vie)
-        pa = np.array([-self.promu if e in promus else 0. for e in self.eq]); pd_ = -pa
+        # promus : ensemble (équipes supposées plus faibles) ou dictionnaire {équipe: niveau de départ, en multiple de self.promu}
+        P = promus if isinstance(promus, dict) else dict.fromkeys(promus, -1.); pa = np.array([self.promu*P.get(e, 0.) for e in self.eq]); pd_ = -pa
         def f(p):
             mu, dom, A, D = p[0], p[1], p[2:2+n], p[2+n:]
             l1, l2 = np.exp(mu + dom + A[h] + D[a]), np.exp(mu + A[a] + D[h])
@@ -104,8 +110,11 @@ class DixonColes:
         return {'1': np.tril(M,-1).sum(), 'N': np.trace(M), '2': np.triu(M,1).sum(),
                 '+2.5': M[tot>2].sum(), 'BTTS': M[1:,1:].sum(), 'xb_dom': l1, 'xb_ext': l2, 'score': f'{s[0]}-{s[1]}'}
 
-def contexte(d, saison):
-    """Équipes de la saison et promus (absents de la saison précédente)."""
+RELEGUE = 0.  # niveau de départ d'une équipe descendue de première division, en multiple de `promu` (réglé sur 2023-24)
+def contexte(d, saison, ligue=None):
+    """Équipes de la saison et nouvelles venues : promues (plus faibles) ou reléguées de la division du dessus (niveau moyen)."""
     S = sorted(d.saison.unique()); k = S.index(saison)
     eq = lambda s: set(d[d.saison == s].dom)
-    return eq(saison), (eq(saison) - eq(S[k-1]) if k else set())
+    N = eq(saison) - eq(S[k-1]) if k else set()
+    haut = set() if ligue not in DESSUS or not k else set(pd.read_csv(f'{ICI}/fdco/{S[k-1]}_{DESSUS[ligue]}.csv', encoding='utf-8-sig', encoding_errors='replace').HomeTeam.dropna())
+    return eq(saison), {e: RELEGUE if e in haut else -1. for e in N}

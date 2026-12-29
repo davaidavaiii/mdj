@@ -3,6 +3,7 @@ import glob
 from multiprocessing import Pool
 import numpy as np, pandas as pd
 from modele import *
+LIGUES = GRANDS  # étude faite sur les 5 grands championnats
 def tache(l):
     d = ajouter_xg(charger(l), l); T = []
     for f in sorted(glob.glob(f'{ICI}/fdco/[0-9]*_{l}.csv')):
