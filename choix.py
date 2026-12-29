@@ -28,6 +28,10 @@ def probas(M, q=None):
     p = {k: float(M[f(I, J)].sum()) for k, (f, _) in MARCHES.items()}
     if q is not None: p.update({'1': q[0], 'N': q[1], '2': q[2], '1N': q[0]+q[1], 'N2': q[1]+q[2]})
     return {k: float(v) for k, v in p.items()}
+def ensemble(M, p, codes):
+    """Chance que plusieurs paris du même match passent ensemble : ils sont liés, on ne multiplie pas simplement."""
+    Z = [MARCHES[k][0](I, J) for k in codes]; q = np.prod([M[z].sum() for z in Z]); P = [p[k] for k in codes]
+    return float(min(M[np.logical_and.reduce(Z)].sum()/q*np.prod(P), *P))
 def choisir(p):
     """Résultat : le favori s'il dépasse 55 %, sinon favori ou nul. Buts : la ligne 2,5 si elle est nette (58 %), sinon la plus sûre de +1,5 / -3,5."""
     f = '1' if p['1'] >= p['2'] else '2'

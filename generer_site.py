@@ -24,6 +24,7 @@ def ligne(m, l, dom, ext, moy=None, buts=None, fr=None, fr_buts=None, fixes=None
         if f: c['c'], c['b'] = f
         C.append(c)
     return {'l': l, 'h': h_, 'a': a_, 'p': [round(p[k], 3) for k in '1N2'], 's': f'{s[0]}-{s[1]}', 'sp': round(float(M.max()), 3), 'c': C,
+            'g': [int(round(v)) for v in (M[:7, :7]/M[:7, :7].sum()*1e4).ravel()],  # chances de chaque score, de 0-0 à 6-6 (paris liés d'un même match)
             'q': {k: round(p[k], 3) for k in ('1N', 'N2', 'O15', 'O25', 'O35', 'U25', 'U35', 'BO')}}
 
 def fiche(d, dom, ext, date):
@@ -75,7 +76,7 @@ def main():
             mm = DixonColes().fit(d, sem.start_time, eq, pr)
             for x in g.itertuples():
                 o = [getattr(x, k) for k in COTES[:3]]; r = ligne(mm, l, x.dom, x.ext, moy=None if pd.isna(o).any() else o)
-                r['d'] = f'{x.date:%Y-%m-%d}'; r['r'] = [int(x.hg), int(x.ag)]; r['c'] = [{**c_, 'g': gagne(c_['k'], x.hg, x.ag)} for c_ in r['c']]; passes.append(r)
+                r['d'] = f'{x.date:%Y-%m-%d}'; r['r'] = [int(x.hg), int(x.ag)]; del r['g']; r['c'] = [{**c_, 'g': gagne(c_['k'], x.hg, x.ag)} for c_ in r['c']]; passes.append(r)
     futurs.sort(key=lambda r: (r['d'], list(LIGUES).index(r['l']), r['t'] or '99')); passes.sort(key=lambda r: r['d'], reverse=True)
     s = suivi.regler(suivi.inscrire(s, nouveaux, now), res); s.to_csv(suivi.FICHIER, index=False)
     S = [{'d': x.date, 'h': NOM.get(x.dom, x.dom), 'a': NOM.get(x.ext, x.ext), 't': x.type, 'n': MARCHES[x.choix][1].format(h=NOM.get(x.dom, x.dom), a=NOM.get(x.ext, x.ext)),

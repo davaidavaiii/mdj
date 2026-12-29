@@ -21,15 +21,17 @@ def tache(l):
                 for src, M, qq in (('modèle', caler(a, b, m.rho), None), ('cotes 1N2', caler(a, b, m.rho, q), q), ('cotes 1N2+buts', caler(a, b, m.rho, q, o), q)):
                     p = probas(M, qq); c = choisir(p); z = {k: gagne(k, r.hg, r.ag) for k in MARCHES}
                     cote = {'1': r.AvgH, '2': r.AvgA, 'O25': r.ao, 'U25': r.au}
-                    R.append((r.date, f'{r.dom}-{r.ext}', src, *c, p[c[0]], p[c[1]], z[c[0]], z[c[1]], cote.get(c[0]), cote.get(c[1]), *[-np.log(p[k] if z[k] else 1-p[k]) for k in ('O15','O25','O35','BO')]))
+                    R.append((r.date, f'{r.dom}-{r.ext}', src, *c, p[c[0]], p[c[1]], ensemble(M, p, c), z[c[0]], z[c[1]], cote.get(c[0]), cote.get(c[1]), *[-np.log(p[k] if z[k] else 1-p[k]) for k in ('O15','O25','O35','BO')]))
     return R
 if __name__ == '__main__':
-    with Pool(3) as P: t = pd.DataFrame(sum(P.map(tache, LIGUES), []), columns='jour match src r b pr pb zr zb cr cb O15 O25 O35 BO'.split())
+    with Pool(3) as P: t = pd.DataFrame(sum(P.map(tache, LIGUES), []), columns='jour match src r b pr pb pj zr zb cr cb O15 O25 O35 BO'.split())
     print(t.groupby('src')[['O15','O25','O35','BO']].mean().round(4)); t = t[t.src=='cotes 1N2+buts']; print(len(t), 'matchs')
     for n, k, p, z, c in (('RÉSULTAT','r','pr','zr','cr'), ('BUTS','b','pb','zb','cb')):
         g = t.groupby(k).agg(n=(z,'size'), annonce=(p,'mean'), reussi=(z,'mean')); g['rendement cote moyenne'] = [((x[z]*x[c]-1).mean() if x[c].notna().all() else np.nan) for _, x in t.groupby(k)]
         print(n, 'réussite globale %.1f%%' % (100*t[z].mean())); print(g.round(3))
     a = pd.DataFrame({'p': np.r_[t.pr, t.pb], 'z': np.r_[t.zr, t.zb].astype(float)}); print(a.groupby(pd.cut(a.p, [0,.6,.65,.7,.75,.8,1])).agg(annonce=('p','mean'), reussi=('z','mean'), n=('z','size')).round(3))
+    t['zj'] = t.zr & t.zb; print('MÊME MATCH (résultat + buts) : annoncé %.1f%%, réussi %.1f%%, simple multiplication %.1f%%' % (100*t.pj.mean(), 100*t.zj.mean(), 100*(t.pr*t.pb).mean()))
+    print(t.groupby(pd.cut(t.pj, [0,.4,.45,.5,.55,.6,1])).agg(annonce=('pj','mean'), multiplie=('pr', lambda x: (x*t.loc[x.index,'pb']).mean()), reussi=('zj','mean'), n=('zj','size')).round(3))
     # combinés : le choix le plus sûr de chaque match, puis les n meilleurs du jour
     t['p'] = t[['pr','pb']].max(axis=1); t['z'] = np.where(t.pr >= t.pb, t.zr, t.zb).astype(bool)
     print('COMBINÉS (une sélection par match, les plus sûres du jour, 5 ligues réunies)')
