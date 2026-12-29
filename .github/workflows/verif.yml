@@ -1,0 +1,11 @@
+name: Vérification des cotes (temporaire)
+on: { push: { branches: [verif-cotes] } }
+permissions: { contents: read }
+jobs:
+  verif:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 verif.py
+        env: { ODDS_API_KEY: "${{ secrets.ODDS_API_KEY }}" }
