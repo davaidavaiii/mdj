@@ -1,0 +1,43 @@
+name: Mise à jour du site
+on:
+  schedule:            # heures UTC
+    - cron: '23 5 * * *'
+    - cron: '37 15 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths-ignore: [suivi.csv]
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: site
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.13', cache: pip }
+      - run: pip install -r requirements.txt
+      - run: sh maj_donnees.sh      # en cas d'échec, l'ancien site reste en ligne
+      - run: python generer_site.py
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}   # facultatif
+      - name: Enregistrer le suivi des paris fictifs
+        run: |
+          git add suivi.csv
+          git diff --cached --quiet && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Suivi des paris fictifs'
+          git push
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: site }
+      - id: pages
+        uses: actions/deploy-pages@v4

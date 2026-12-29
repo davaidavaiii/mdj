@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Matchs du jour</title>
+<meta name="claude:search" content="Tableau quotidien des matchs de football des cinq grands championnats européens : probabilités de victoire, nul, plus de 2,5 buts, forme récente, confrontations directes, paris dont la cote dépasse le consensus du marché, et suivi de paris fictifs. On choisit un jour et un championnat. Style feuille de match, vert pelouse et blanc. Autres noms : pronostics foot, probabilités de matchs.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1712);--ink:light-dark(#10201a,#eaf3ee);--mute:light-dark(#54645c,#9db0a6);--line:light-dark(#d9e0dc,#24372e);--pel:light-dark(#0c5a3a,#0a3f2a);--h:light-dark(#0c5a3a,#3fae7c);--n:light-dark(#c9d1cd,#4a5b52);--a:light-dark(#d9480f,#f0763c);--or:#ffd23f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,48px) max(5vw,16px)}.in{max-width:1080px;margin:auto}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(38px,7vw,52px);font-weight:700}h2{font-size:30px;margin-bottom:6px}h3{font-size:22px;margin:26px 0 4px}
+p{margin:6px 0;max-width:68ch}a{color:inherit}small,.s{font-size:14px;color:var(--mute)}
+.top{background:var(--pel);color:#fff;padding-bottom:0}.top .s{color:#cfe6da}
+.jours,.ligues{display:flex;gap:6px;overflow-x:auto;padding:16px 0}
+button{font:600 15px Barlow,sans-serif;min-height:44px;padding:6px 14px;border:0;border-radius:6px;cursor:pointer;flex:none;background:transparent;color:inherit}
+button:focus-visible,a:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.jours button{color:#fff;background:#ffffff1f;line-height:1.2}.jours button[aria-pressed=true]{background:#fff;color:#0c5a3a}
+.jours b{display:block;font-weight:500;font-size:13px}
+.ligues{padding:14px 0 0}.ligues button{border:1px solid var(--line)}.ligues button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.pris{background:var(--or);color:#201a00}.pris.band{padding-block:22px}.pris .s{color:#4b3f00}.pris ul{list-style:none;margin:10px 0;padding:0}.pris li{display:flex;flex-wrap:wrap;gap:4px 18px;justify-content:space-between;padding:10px 0;border-top:1px solid #0003}.pris strong{font-size:18px}
+.m{padding:16px 0;border-top:1px solid var(--line)}
+.eq{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:center;font:600 21px/1.15 "Barlow Condensed",sans-serif}.eq span:last-child{text-align:right}.eq em{font:600 15px Barlow;font-style:normal;color:var(--mute);white-space:nowrap}.eq em.r{font:700 24px "Barlow Condensed";color:var(--ink)}
+.bar{display:flex;gap:2px;height:30px;margin:10px 0 8px;border-radius:4px;overflow:hidden;font-weight:600;font-size:14px;line-height:30px;text-align:center;font-variant-numeric:tabular-nums}
+.bar i{font-style:normal;white-space:nowrap}.bar i:nth-child(1){background:var(--h);color:light-dark(#fff,#04130c)}.bar i:nth-child(2){background:var(--n);color:light-dark(#10201a,#fff)}.bar i:nth-child(3){background:var(--a);color:light-dark(#fff,#1c0a02)}
+.cle{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:14px}
+.d{display:flex;flex-wrap:wrap;gap:2px 20px;font-size:15px}.d b{font-weight:600}
+.ok{color:var(--h);font-weight:600}.ko{color:var(--a);font-weight:600}
+summary{cursor:pointer;min-height:44px;padding:11px 0;font-weight:600;font-size:15px}summary:focus-visible{outline:3px solid var(--or)}
+.fi{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px 28px;font-size:15px;padding-bottom:8px}h4{margin:0 0 4px;font:600 18px "Barlow Condensed",sans-serif}ol{list-style:none;margin:0;padding:0}.fi b{font-variant-numeric:tabular-nums}.rV{color:var(--h)}.rD{color:var(--a)}
+.alerte{background:var(--a);color:light-dark(#fff,#1c0a02);padding:12px max(5vw,16px);font-weight:600}
+.faits{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px 32px;margin-top:18px}.faits b{display:block;font:700 40px/1 "Barlow Condensed",sans-serif;margin-bottom:4px}
+.bas{background:var(--pel);color:#fff}
+</style></head><body>
+<div id="alerte" class="alerte" hidden></div>
+<header class="band top"><div class="in"><h1 id="titre">Matchs du jour</h1><p class="s" id="sous"></p><nav class="jours" id="jours" aria-label="Choisir un jour"></nav></div></header>
+<section class="band pris"><div class="in"><h2>Paris à prendre</h2><div id="pris"></div></div></section>
+<main class="band"><div class="in"><h2 id="tm">Probabilités</h2><p class="s">Tirées des cotes du marché quand elles sont connues, sinon de notre modèle (buts et xG), qui ignore blessures, suspensions et compositions.</p><div class="ligues" id="ligues" role="group" aria-label="Filtrer par championnat"></div><div id="liste"></div></div></main>
+<section class="band" style="padding-top:0"><div class="in"><h2>Suivi des paris fictifs</h2><p class="s">Chaque pari retenu est noté avant le match avec sa cote, pour une mise fictive de 1. Rien n’est effacé ni ajouté après coup.</p><div id="suivi"></div></div></section>
+<section class="band" style="padding-top:0"><div class="in"><h2>Derniers résultats</h2><p class="s" id="bilan"></p><div id="passes"></div></div></section>
+<footer class="band bas"><div class="in"><h2>Ce que valent ces chiffres</h2>
+<div class="faits"><div><b>54 %</b>de résultats bien prédits par les cotes du marché, contre 53 % pour notre modèle et 43 à 44 % en misant toujours sur l’équipe à domicile.</div>
+<div><b>+3,4 %</b>de rendement passé (± 1,5) pour la règle « Paris à prendre » : 13 234 paris sur 15 saisons, à la meilleure cote parmi de nombreux bookmakers.</div>
+<div><b>+1 %</b>environ, l’avantage réel le plus plausible selon les cotes de clôture. Il tombe à zéro si ta cote est 3 % plus basse.</div></div>
+<p style="margin-top:22px">Un pari est retenu quand la meilleure cote relevée est inférieure à 2,50 et dépasse le prix juste, c’est-à-dire la moyenne des bookmakers une fois leur marge retirée. Ne le prends que si ta propre cote est supérieure au prix juste affiché. Les bookmakers agréés en France offrent en général des cotes plus basses : tu ne trouveras souvent rien à prendre.</p>
+<p>Forme, confrontations directes et repos sont affichés pour information. Testés sur 18 690 matchs, ils n’ajoutent rien aux cotes, qui les intègrent déjà.</p>
+<p>Parier comporte des risques : endettement, isolement, dépendance. Interdit aux moins de 18 ans. Aide en France : Joueurs Info Service, 09 74 75 13 13.</p>
+<p class="s" style="color:#cfe6da">Sources : <a href="https://www.football-data.co.uk">football-data.co.uk</a>, <a href="https://github.com/openfootball/football.json">openfootball</a>, <span id="oa" hidden><a href="https://the-odds-api.com">The Odds API</a>, </span><a href="https://github.com/JaseZiv/worldfootballR_data">worldfootballR</a>. <span id="maj"></span></p></div></footer>
+<script>{
+const D=/*DONNEES*/null,L={F1:'Ligue 1',E0:'Premier League',SP1:'Liga',D1:'Bundesliga',I1:'Serie A'};
+const $=i=>document.getElementById(i),E=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const pc=x=>Math.round(x*100)+' %',nb=x=>x.toFixed(2).replace('.',',');
+const jour=s=>{const[a,b,c]=s.split('-');return new Date(a,b-1,c)},iso=d=>[d.getFullYear(),d.getMonth()+1,d.getDate()].map(x=>String(x).padStart(2,'0')).join('-');
+const dit=(s,o)=>jour(s).toLocaleDateString('fr-FR',o),long={weekday:'long',day:'numeric',month:'long'};
+const issue=(m,i)=>i==1?'Match nul':'Victoire '+(i?m.a:m.h);
+const auj=iso(new Date()),F=D.futurs.filter(m=>m.d>=auj),J=[...new Set(F.map(m=>m.d))];
+if(!J.includes(auj))J.unshift(auj);
+let sel=F.some(m=>m.d==auj)?auj:(J[1]||auj),lig='';
+const barre=m=>`<div class="bar" role="img" aria-label="${E(m.h)} ${pc(m.p[0])}, nul ${pc(m.p[1])}, ${E(m.a)} ${pc(m.p[2])}">${m.p.map(p=>`<i style="width:${p*100}%">${p<.09?Math.round(p*100):pc(p)}</i>`).join('')}</div>`;
+const der=(e,n)=>e?`<div><h4>${E(n)}</h4><ol>${e.f.map(x=>`<li><b class="r${x[0]}">${x[0]}</b> ${E(x[1])} contre ${E(x[2])} (${x[3]})</li>`).join('')}</ol><p>${e.n>1?`Sur ${e.n} matchs`:'Sur 1 match'} : <b>${nb(e.bp)}</b> buts marqués, <b>${nb(e.bc)}</b> encaissés par match<br>xG : <b>${nb(e.xp)}</b> pour, <b>${nb(e.xc)}</b> contre<br>Dernier match de championnat il y a ${e.j} j</p></div>`:`<div><h4>${E(n)}</h4><p>Pas d’historique.</p></div>`;
+const fiche=m=>`<details><summary>Forme, xG et confrontations</summary><div class="fi">${der(m.i.h,m.h)}${der(m.i.a,m.a)}<div><h4>Confrontations</h4>${m.i.c.length?`<ol>${m.i.c.map(x=>`<li>${E(jour(x[0]).toLocaleDateString('fr-FR',{month:'short',year:'numeric'}))} : ${E(x[1])} <b>${x[3]}-${x[4]}</b> ${E(x[2])}</li>`).join('')}</ol>`:'<p>Aucune en championnat depuis 2022.</p>'}</div></div></details>`;
+const carte=m=>{const k=m.p.indexOf(Math.max(...m.p));return`<article class="m"><div class="eq"><span>${E(m.h)}</span><em>${m.t?E(m.t.replace(':',' h ')):'date à confirmer'}</em><span>${E(m.a)}</span></div>${barre(m)}<div class="d"><span>Le plus probable : <b>${E(issue(m,k))}</b></span><span>+2,5 buts <b>${pc(m.o)}</b></span><span>Les deux marquent <b>${pc(m.b)}</b></span><span>Score le plus fréquent <b>${E(m.s)}</b> (${pc(m.sp)})</span>${m.m?`<span>Cotes moyennes <b>${m.m.map(nb).join(' / ')}</b></span><span>Prix juste <b>${m.p.map(p=>nb(1/p)).join(' / ')}</b></span>${m.fr?`<span>Meilleures cotes en France <b>${m.fr.map(x=>nb(x[0])+' '+E(x[1])).join(' / ')}</b></span>`:''}`:'<span>Source : modèle</span>'}</div>${fiche(m)}</article>`};
+const groupe=(l,f)=>Object.keys(L).map(k=>{const x=l.filter(m=>m.l==k);return x.length?`<h3>${L[k]}</h3><div class="cle"><span>Domicile</span><span>Nul</span><span>Extérieur</span></div>${x.map(f).join('')}`:''}).join('');
+function rendre(){
+ $('jours').innerHTML=J.map(j=>`<button data-j="${j}" aria-pressed="${j==sel}">${j==auj?'Aujourd’hui':E(dit(j,{weekday:'short',day:'numeric',month:'short'}))}<b>${(n=>n?n+(n>1?' matchs':' match'):'aucun match')(F.filter(m=>m.d==j).length)}</b></button>`).join('');
+ const T=F.filter(m=>m.d==sel);
+ $('titre').textContent=sel==auj?'Matchs du jour':'Matchs du '+dit(sel,long);
+ $('sous').textContent=sel==auj?dit(auj,{...long,year:'numeric'}):F.some(m=>m.d==auj)?'':'Pas de match aujourd’hui dans les cinq championnats.';
+ const ls=Object.keys(L).filter(k=>T.some(m=>m.l==k));if(!ls.includes(lig))lig='';
+ $('ligues').innerHTML=ls.length>1?['',...ls].map(k=>`<button data-l="${k}" aria-pressed="${k==lig}">${k?L[k]:'Tous'}</button>`).join(''):'';
+ const V=T.filter(m=>!lig||m.l==lig);
+ $('liste').innerHTML=V.length?groupe(V,carte):'<p>Aucun match ce jour-là.</p>';
+ const c=T.filter(m=>m.m),v=c.flatMap(m=>m.v.map(x=>({m,...x}))).sort((a,b)=>b.c/b.j-a.c/a.j);
+ $('pris').innerHTML=v.length?`<ul>${v.map(x=>`<li><span><strong>${E(issue(x.m,x.i))}</strong><br>${E(x.m.h)} – ${E(x.m.a)}</span><span>Cote relevée <strong>${nb(x.c)}</strong>${x.b?' chez <strong>'+E(x.b)+'</strong>':' (meilleure du marché)'}<br>à prendre au-dessus de ${nb(x.j)}, chance estimée ${pc(x.p)}</span></li>`).join('')}</ul><p class="s">Prends-les seulement si ton bookmaker propose plus que le prix juste. Avantage attendu : environ 1 %, jamais garanti. Mise petite et identique à chaque fois.</p>`
+  :!T.length?'<p>Aucun match, donc aucun pari.</p>':c.length?`<p><strong>Aucun pari à prendre.</strong> Sur ${c.length>1?'les '+c.length+' matchs cotés':'le match coté'}, aucune cote sous 2,50 ne dépasse le prix juste.</p>`
+  :'<p><strong>Aucun pari pour l’instant.</strong> Les cotes de ces matchs ne sont pas encore dans nos données. Sans elles, impossible de dire si un pari vaut son prix.</p>';
+}
+$('jours').onclick=e=>{const b=e.target.closest('button');if(b){sel=b.dataset.j;rendre();$('jours').querySelector('[aria-pressed=true]').focus()}};
+$('ligues').onclick=e=>{const b=e.target.closest('button');if(b){lig=b.dataset.l;rendre();$('ligues').querySelector('[aria-pressed=true]')?.focus()}};
+const R=D.passes,res=m=>m.r[0]>m.r[1]?0:m.r[0]==m.r[1]?1:2,bon=m=>m.p.indexOf(Math.max(...m.p))==res(m);
+const pv=R.flatMap(m=>m.v.map(x=>x.i==res(m)?x.c-1:-1)),g=pv.reduce((a,b)=>a+b,0);
+$('bilan').textContent=`Dernière journée de chaque championnat : ${R.filter(bon).length} résultats bien prédits sur ${R.length}.`+(pv.length?` Les ${pv.length} paris retenus par la règle auraient donné ${g>=0?'+':'−'}${nb(Math.abs(g))} pour une mise de 1 à chaque fois.`:'')+' Un échantillon aussi court ne prouve rien.';
+$('passes').innerHTML=groupe(R,m=>`<article class="m"><div class="eq"><span>${E(m.h)}</span><em class="r">${m.r.join(' – ')}</em><span>${E(m.a)}</span></div>${barre(m)}<div class="d"><span>${E(dit(m.d,{day:'numeric',month:'long'}))}</span><span class="${bon(m)?'ok':'ko'}">${bon(m)?'Bien prédit':'Raté'}</span></div></article>`);
+const S=D.suivi,fini=S.filter(x=>x.s=='gagne'||x.s=='perdu'),gt=fini.reduce((a,x)=>a+x.g,0),sg=x=>(x>=0?'+':'−')+nb(Math.abs(x)),mot={attente:'En attente',gagne:'Gagné',perdu:'Perdu',annule:'Reporté, mise rendue'};
+$('suivi').innerHTML=S.length?`<div class="faits"><div><b>${fini.length}</b>paris terminés, ${S.filter(x=>x.s=='attente').length} en attente</div><div><b>${sg(gt)}</b>gain ou perte pour une mise de 1 par pari</div><div><b>${fini.length?(gt>=0?'+':'−')+(Math.abs(gt)/fini.length*100).toFixed(1).replace('.',',')+' %':'–'}</b>de rendement${fini.length<300?'. Trop tôt pour conclure : il faut plusieurs centaines de paris.':''}</div></div><div style="margin-top:20px">${S.slice(0,40).map(x=>`<article class="m d"><b>${E(x.i==1?'Match nul':'Victoire '+(x.i?x.a:x.h))}</b><span>${E(x.h)} – ${E(x.a)}, ${E(dit(x.d,{day:'numeric',month:'short'}))}</span><span>Cote ${nb(x.c)}${x.b&&x.b!='marché'?' '+E(x.b):''}</span><span class="${x.s=='gagne'?'ok':x.s=='perdu'?'ko':''}">${mot[x.s]}${x.s=='gagne'||x.s=='perdu'?' ('+sg(x.g)+')':''}</span></article>`).join('')}</div>${S.length>40?`<p class="s">Les 40 plus récents sur ${S.length}.</p>`:''}`:'<p>Aucun pari noté pour l’instant. Le suivi commence dès que des cotes arrivent pour un match à venir.</p>';
+const age=(Date.now()-new Date(D.maj))/864e5;
+$('oa').hidden=!F.some(m=>m.fr);$('maj').textContent='Mis à jour le '+new Date(D.maj).toLocaleString('fr-FR',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})+'. Heures de Paris.';
+if(age>2){$('alerte').hidden=false;$('alerte').textContent=`Données vieilles de ${Math.floor(age)} jours : résultats et cotes récents manquants.`}
+rendre();
+}</script></body></html>

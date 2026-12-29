@@ -1,0 +1,9 @@
+fdco/
+data/
+site/
+xg_hist/
+__pycache__/
+*.pkl
+*.zip
+backtest.csv
+histo/
