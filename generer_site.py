@@ -80,7 +80,8 @@ def main():
     s = suivi.regler(suivi.inscrire(s, nouveaux, now), res); s.to_csv(suivi.FICHIER, index=False)
     S = [{'d': x.date, 'h': NOM.get(x.dom, x.dom), 'a': NOM.get(x.ext, x.ext), 't': x.type, 'n': MARCHES[x.choix][1].format(h=NOM.get(x.dom, x.dom), a=NOM.get(x.ext, x.ext)),
           'p': float(x.proba), 'c': None if pd.isna(x.cote) else float(x.cote), 's': x.statut} for x in s.sort_values('date', ascending=False, kind='stable').itertuples()]
-    D = {'maj': now.isoformat(timespec='minutes'), 'frais': frais, 'futurs': futurs, 'passes': passes, 'suivi': S}
+    scores = [[f'{v[0]:%Y-%m-%d}', NOM.get(k[1], k[1]), NOM.get(k[2], k[2]), int(v[1]), int(v[2]), k[0]] for k, v in res.items()]  # règle les paris de l'onglet Bankroll
+    D = {'maj': now.isoformat(timespec='minutes'), 'frais': frais, 'futurs': futurs, 'passes': passes, 'suivi': S, 'scores': scores}
     h = open(f'{ICI}/gabarit.html', encoding='utf-8').read().replace('/*DONNEES*/null', json.dumps(D, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c'))
     os.makedirs(f'{ICI}/site', exist_ok=True)
     open(f'{ICI}/site/index.html', 'w', encoding='utf-8').write(h)
