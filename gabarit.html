@@ -157,23 +157,18 @@ const recents=D.scores.filter(x=>(jour(auj)-jour(x[0]))/864e5<=7).map(x=>({d:x[0
 const cherche=q=>{q=plat(q.trim());q=AL[q]||q;const t=q.split(/[\s-]+/).filter(Boolean);return[...F,...recents].filter(m=>t.every(w=>plat(m.h+' '+m.a+' '+L[m.l]).includes(w))).slice(0,q?12:6)};
 const quand=m=>`${E(dit(m.d,{weekday:'short',day:'numeric',month:'short'}))}${m.sc?', terminé '+E(m.sc):m.t?', '+hh(m.t):''}`;
 const listeM=()=>{const x=cherche(br.q);$('btrouve').innerHTML=x.length?`<div class="aj">${x.map((m,i)=>`<button type="button" data-bm="${i}"><span><span class="t">${E(m.h)} – ${E(m.a)}</span><small>${L[m.l]}, ${quand(m)}${memes(br.sel,m).length?'<br>Déjà dans ton pari : ajoute une autre sélection':''}</small></span></button>`).join('')}</div>`:'<p class="s">Aucun match trouvé. Essaie un nom d’équipe, ou écris ton pari toi-même.</p>';$('btrouve')._x=x};
-// mise conseillée, en % de la bankroll (solde + argent en jeu) : selon le type de pari et l'écart entre la cote et la cote minimale
-const PLAFOND=5,jourPari=p=>p.sel.map(s=>s.d).filter(Boolean).sort()[0]||p.le;
-const conseil=(c,p,C)=>{const multi=br.sel.length>1,tot=C.solde+C.enj,v=c>1&&p?c*p:0,niv=!(c>1)?null:!p?'inconnu':v<1?'bas':v<1.05?'bon':'top';
- const t={inconnu:.5,bas:.5,bon:1,top:2}[niv]*(multi?.5:1),j=jourPari({sel:br.sel,le:auj}),pris=bk.paris.filter(x=>x.id!=br.id&&jourPari(x)==j&&etat(x)!='rembourse').reduce((a,x)=>a+x.mise,0),reste=Math.max(0,tot*PLAFOND/100-pris);
- const m0=tot*t/100,m=Math.min(m0,reste,Math.max(0,C.solde+(bk.paris.find(x=>x.id==br.id&&etat(x)=='attente')?.mise||0))),arr=x=>x>=1?Math.floor(x*10+1e-6)/10:Math.floor(x*100+1e-6)/100;
- return{niv,t,m:arr(m),plein:m0>reste+.004,pris,j,tot,multi}};
-const blocConseil=k=>{if(!k.niv)return'<p class="s">Entre ta cote pour voir la mise conseillée.</p>';
- const pcT=nb(k.t).replace(/,?0+$/,'')+' %',de=`${pcT} de ta bankroll`,bt=n=>k.m>0?`<button type="button" data-bp="${k.m}">${n}</button>`:'';
- if(k.m<=0)return`<div class="cons"><small>Mise conseillée</small><b>0 €</b><p>${k.tot<=0?'Ta bankroll est vide.':k.plein?`Tu as déjà ${eur(k.pris)} misés sur cette journée : c’est la limite de ${PLAFOND} %.`:'Il ne te reste pas assez de solde.'}</p></div>`;
- const lim=k.plein?` Montant réduit : ${eur(k.pris)} déjà misés sur cette journée, pour une limite de ${PLAFOND} %.`:'';
- return k.niv=='bas'?`<div class="cons"><small>Mise conseillée</small><b>0 €</b><p>Cote trop basse : mieux vaut passer ton tour. Pour le plaisir, ${eur(k.m)} au maximum.${lim}</p>${bt('Miser '+eur(k.m)+' pour le plaisir')}</div>`
- :`<div class="cons"><small>Mise conseillée</small><b>${eur(k.m)}</b><p>${k.niv=='inconnu'?`Le site ne connaît pas les chances de ce pari : reste prudent, ${de}.`:k.niv=='bon'?`Bonne cote : ${de}.`:`Très bonne cote : ${de}. Vérifie quand même que c’est le bon pari et le bon match.`}${lim}</p>${bt('Utiliser cette mise')}</div>`};
-const resume=()=>{const c=num(br.cote),m=num(br.mise),C=compte(),dispoB=C.solde+(br.id?(bk.paris.find(p=>p.id==br.id&&etat(p)=='attente')?.mise||0):0),p=chanceTot(br.sel),k=conseil(c,p,C);let h='';
- if(p)h+=`<p>Chances estimées : <b>${pc(p)}</b>, cote minimale <b>${nb(1/p)}</b>.${c>1?c*p>=1?' <span class="ok">Ta cote est au-dessus.</span>':' <span class="ko">Ta cote est en dessous.</span>':''}</p>${br.sel.some(s=>s.h&&memes(br.sel,s).length>1)?NOTE:''}`;
+// mise conseillée, en % de la bankroll (solde + argent en jeu) : dépend seulement des chances de réussite du pari, combiné ou non
+const PALIERS=[[75,2,'75 % ou plus'],[65,1.5,'65 à 74 %'],[55,1,'55 à 64 %'],[45,.5,'45 à 54 %'],[0,.25,'Moins de 45 %']],ALERTE=10,pct=x=>nb(x).replace(/,?0+$/,'')+' %';
+const jourPari=p=>p.sel.map(s=>s.d).filter(Boolean).sort()[0]||p.le;
+const conseil=(p,C)=>{const tot=C.solde+C.enj,t=p?PALIERS.find(x=>Math.round(p*100)>=x[0])[1]:.5,j=jourPari({sel:br.sel,le:auj}),pris=bk.paris.filter(x=>x.id!=br.id&&jourPari(x)==j&&etat(x)!='rembourse').reduce((a,x)=>a+x.mise,0),dispo=Math.max(0,C.solde+(bk.paris.find(x=>x.id==br.id&&etat(x)=='attente')?.mise||0)),x=Math.min(tot*t/100,dispo);
+ return{p,t,m:x>=1?Math.floor(x*10+1e-6)/10:Math.floor(x*100+1e-6)/100,pris,tot}};
+const blocConseil=k=>k.m<=0?'<div class="cons"><small>Mise conseillée</small><p>Il ne te reste pas assez de solde pour miser.</p></div>'
+ :`<div class="cons"><small>Mise conseillée</small><b>${eur(k.m)}</b><p>${k.p?`${pc(k.p)} de chances de passer`:'Chances inconnues pour ce pari'} : ${pct(k.t)} de ta bankroll.${(k.pris+k.m)>k.tot*ALERTE/100?` <span class="ko">Avec ce pari, tu dépasses ${ALERTE} % de ta bankroll sur la même journée (${eur(k.pris)} déjà misés).</span>`:''}</p><button type="button" data-bp="${k.m}">Utiliser cette mise</button></div>`;
+const resume=()=>{const c=num(br.cote),m=num(br.mise),C=compte(),dispoB=C.solde+(br.id?(bk.paris.find(p=>p.id==br.id&&etat(p)=='attente')?.mise||0):0),p=chanceTot(br.sel),k=conseil(p,C);let h='';
+ if(p&&br.sel.some(s=>s.h&&memes(br.sel,s).length>1))h+=NOTE;
  h+=blocConseil(k);
  if(c>1&&m>0)h+=`<p>Si ça passe : <b>${eur(m*c)}</b> (bénéfice ${eur(m*(c-1))}).</p>`;
- if(k.niv&&m>0&&m<=dispoB&&m>k.m*1.2+.01)h+=`<p class="ko">${k.m>0?`C’est ${nb(m/k.m).replace(/,?0+$/,'')} fois ${k.niv=='bas'?'le maximum conseillé':'la mise conseillée'}.`:'C’est au-dessus de la mise conseillée.'}</p>`;
+ if(m>0&&m<=dispoB&&k.m>0&&m>k.m*1.2+.01)h+=`<p class="ko">C’est ${nb(m/k.m).replace(/,?0+$/,'')} fois la mise conseillée.</p>`;
  $('bres').innerHTML=h;return{c,m,dispoB}};
 function form(){
  const f=$('bform');if(!bk||!br){f.innerHTML='';return}const n=br.sel.length,mm=br.match;
@@ -198,7 +193,7 @@ function bank(){
  form();
  const tri=l=>[...l].sort((a,b)=>b.id-a.id);
  $('bliste').innerHTML=`<h2>En cours</h2>${C.c.length?`<div class="grille" style="margin-top:12px">${tri(C.c).map(vuePari).join('')}</div>`:'<p class="s">Aucun pari en cours.</p>'}<h2>Évolution</h2><div id="courbe"></div>${C.f.length?`<h2>Terminés</h2><div class="grille" style="margin-top:12px">${tri(C.f).map(vuePari).join('')}</div>`:''}
- <h2>Comment la mise est conseillée</h2><p>En part de ta bankroll du moment, argent en jeu compris :</p><table><tr><th>Ta cote</th><th>Simple</th><th>Combiné</th></tr>${[['Sous la cote minimale','0 %','0 %'],['Au-dessus','1 %','0,5 %'],['Au-dessus d’au moins 5 %','2 %','1 %']].map(r=>`<tr><td>${r[0]}</td><td style="font:700 20px/1 'Barlow Condensed'">${r[1]}</td><td style="font-size:20px">${r[2]}</td></tr>`).join('')}</table><p class="s">Un MyMatch compte comme un combiné. Jamais plus de ${PLAFOND} % sur une même journée. Bien doser limite les pertes, mais ne rend pas gagnant.</p>
+ <h2>Comment la mise est conseillée</h2><p>Plus le pari a de chances de passer, plus la mise est élevée. C’est la même règle pour un simple, un combiné ou un MyMatch.</p><table><tr><th>Chances de réussite</th><th>Part de ta bankroll</th></tr>${PALIERS.map(x=>`<tr><td>${x[2]}</td><td>${pct(x[1])}</td></tr>`).join('')}</table><p class="s">Calculée sur ta bankroll du moment, argent en jeu compris. Pour un pari écrit à la main, sans chances connues : 0,5 %.</p>
  <h2>Réglages</h2><div class="outils"><label for="bcap2" style="font-weight:600">Capital de départ (€)</label><div class="gr" style="margin-top:4px"><input id="bcap2" inputmode="decimal" value="${String(bk.capital).replace('.',',')}" style="width:150px;background:var(--card)"><button class="go" data-ba="cap">Modifier</button></div><div class="gr"><button data-ba="export">Télécharger une sauvegarde</button><button data-ba="import">Restaurer une sauvegarde</button><button data-ba="vider">${sur=='tout'?'Confirmer : tout effacer':'Effacer ma bankroll'}</button></div><p class="s" role="status">${E(info)}</p><p class="s">Tout est enregistré uniquement dans ce navigateur. Fais une sauvegarde de temps en temps, surtout sur iPhone : Safari peut effacer ces données si tu n’ouvres pas le site pendant une semaine. Elle sert aussi à passer sur un autre appareil.</p><input type="file" id="bfile" accept=".json,application/json" hidden></div>`;
  courbe(C);if(C.f.length)garde()}
 new ResizeObserver(()=>{if(bk&&vue=='bankroll')courbe(compte())}).observe($('v-bankroll'));
