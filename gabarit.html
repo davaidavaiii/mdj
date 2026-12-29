@@ -1,95 +1,123 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><title>Matchs du jour</title>
-<meta name="claude:search" content="Tableau quotidien des matchs de football des cinq grands championnats européens. Pour chaque match, un choix de résultat et un choix de nombre de buts avec leur probabilité, les paris les plus sûrs du jour, la forme et les confrontations, et le taux de réussite des choix passés. Style feuille de match, vert pelouse et jaune. Autres noms : pronostics foot, over under.">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Les paris à jouer sur chaque match des cinq grands championnats, et le combiné du jour.">
+<meta name="theme-color" content="#0c5a3a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%230c5a3a'/%3E%3Ccircle cx='20' cy='20' r='11' fill='none' stroke='%23ffd23f' stroke-width='4'/%3E%3C/svg%3E">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1712);--ink:light-dark(#10201a,#eaf3ee);--mute:light-dark(#54645c,#9db0a6);--line:light-dark(#d9e0dc,#24372e);--pel:light-dark(#0c5a3a,#0a3f2a);--h:light-dark(#0c5a3a,#3fae7c);--n:light-dark(#c9d1cd,#4a5b52);--a:light-dark(#d9480f,#f0763c);--or:#ffd23f}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
-.band{padding:clamp(24px,4vw,48px) max(5vw,16px)}.in{max-width:1080px;margin:auto}
-h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0}
-h1{font-size:clamp(38px,7vw,52px);font-weight:700}h2{font-size:30px;margin-bottom:6px}h3{font-size:22px;margin:26px 0 4px}
-p{margin:6px 0;max-width:68ch}a{color:inherit}small,.s{font-size:14px;color:var(--mute)}
-.top{background:var(--pel);color:#fff;padding-bottom:0}.top .s{color:#cfe6da}
-.jours,.ligues{display:flex;gap:6px;overflow-x:auto;padding:16px 0}
-button{font:600 15px Barlow,sans-serif;min-height:44px;padding:6px 14px;border:0;border-radius:6px;cursor:pointer;flex:none;background:transparent;color:inherit}
-button:focus-visible,a:focus-visible{outline:3px solid var(--or);outline-offset:2px}
-.jours button{color:#fff;background:#ffffff1f;line-height:1.2}.jours button[aria-pressed=true]{background:#fff;color:#0c5a3a}
-.jours b{display:block;font-weight:500;font-size:13px}
-.ligues{padding:14px 0 0}.ligues button{border:1px solid var(--line)}.ligues button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.pris{background:var(--or);color:#201a00}.pris.band{padding-block:22px}.pris .s{color:#4b3f00}.pris ul{list-style:none;margin:10px 0;padding:0}.pris li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;align-items:center;padding:11px 0;border-top:1px solid #0003;line-height:1.3}.pris strong{font:700 23px/1.15 "Barlow Condensed",sans-serif}.pris .g{font:700 34px/1 "Barlow Condensed",sans-serif;text-align:right}.pris .g small{display:block;font:500 13px Barlow,sans-serif;color:#4b3f00;margin-top:3px}
-.types{display:flex;gap:6px;overflow-x:auto;padding:10px 0 4px}.types button{border:1px solid #0005}.types button[aria-pressed=true]{background:#201a00;color:#fff}.types button:focus-visible{outline-color:#201a00}
-.ch{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px;margin:4px 0 10px}.ch div{background:light-dark(#fff3bf,#3a3110);border-radius:6px;padding:9px 12px;line-height:1.35}.ch b{display:block;font:700 20px/1.2 "Barlow Condensed",sans-serif}.ch small{color:inherit;opacity:.85}
-.m{padding:16px 0;border-top:1px solid var(--line)}
-.eq{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:center;font:600 21px/1.15 "Barlow Condensed",sans-serif}.eq span:last-child{text-align:right}.eq em{font:600 15px Barlow;font-style:normal;color:var(--mute);white-space:nowrap}.eq em.r{font:700 24px "Barlow Condensed";color:var(--ink)}
-.bar{display:flex;gap:2px;height:30px;margin:10px 0 8px;border-radius:4px;overflow:hidden;font-weight:600;font-size:14px;line-height:30px;text-align:center;font-variant-numeric:tabular-nums}
-.bar i{font-style:normal;white-space:nowrap}.bar i:nth-child(1){background:var(--h);color:light-dark(#fff,#04130c)}.bar i:nth-child(2){background:var(--n);color:light-dark(#10201a,#fff)}.bar i:nth-child(3){background:var(--a);color:light-dark(#fff,#1c0a02)}
-.cle{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:14px}
-.d{display:flex;flex-wrap:wrap;gap:2px 20px;font-size:15px}.d b{font-weight:600}
-.ok{color:var(--h);font-weight:600}.ko{color:var(--a);font-weight:600}
-summary{cursor:pointer;min-height:44px;padding:11px 0;font-weight:600;font-size:15px}summary:focus-visible{outline:3px solid var(--or)}
-.fi{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px 28px;font-size:15px;padding-bottom:8px}h4{margin:0 0 4px;font:600 18px "Barlow Condensed",sans-serif}ol{list-style:none;margin:0;padding:0}.fi b{font-variant-numeric:tabular-nums}.rV{color:var(--h)}.rD{color:var(--a)}
-.alerte{background:var(--a);color:light-dark(#fff,#1c0a02);padding:12px max(5vw,16px);font-weight:600}
-.faits{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px 32px;margin-top:18px}.faits b{display:block;font:700 40px/1 "Barlow Condensed",sans-serif;margin-bottom:4px}
-.bas{background:var(--pel);color:#fff}
+:root{color-scheme:light dark;--bg:light-dark(#eef2e8,#0b1510);--card:light-dark(#fff,#14231b);--ink:light-dark(#10201a,#eaf3ee);--mute:light-dark(#52635a,#a0b3a9);--line:light-dark(#dfe6dc,#263a30);--pel:light-dark(#0c5a3a,#0a3f2a);--h:light-dark(#0c5a3a,#3fae7c);--n:light-dark(#c9d1cd,#4a5b52);--a:light-dark(#d9480f,#f0763c);--or:#ffd23f;--orp:light-dark(#fff6cf,#2f2a12)}
+*{box-sizing:border-box;min-width:0}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+.in{max-width:1120px;margin:auto;padding-inline:max(16px,3vw)}
+h1,h2,h3,.t{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.08;margin:0}h1{font-size:clamp(38px,8vw,54px)}h2{font-size:30px;margin:34px 0 4px}h3{font-size:24px;margin:30px 0 12px}
+p{margin:6px 0;max-width:68ch}.s,small{font-size:14px;color:var(--mute)}a{color:inherit}
+button{font:600 15px Barlow,sans-serif;min-height:44px;padding:6px 15px;border:0;border-radius:22px;cursor:pointer;flex:none;background:var(--card);color:var(--ink)}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+header{position:relative;background:var(--pel);color:#fff;padding:26px 0 18px;overflow:hidden}header>svg{position:absolute;right:-60px;top:-70px;width:420px;height:420px;stroke:#fff;opacity:.13;fill:none;stroke-width:2.5}header .in{position:relative}header p{color:#d5eadf;margin:4px 0 0}
+.row{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:4px max(16px,3vw);margin-inline:calc(-1*max(16px,3vw))}.row::-webkit-scrollbar{display:none}
+#jours{margin-top:14px}#jours button{border-radius:12px;background:#ffffff22;color:#fff;line-height:1.2;min-height:52px}#jours b{display:block;font-weight:500;font-size:13px}#jours button[aria-pressed=true]{background:var(--or);color:#201a00}
+#onglets{position:fixed;inset:auto 0 0;z-index:5;display:flex;background:var(--card);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
+#onglets a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 4px;min-height:52px;border-radius:12px;font-weight:600;font-size:14px;text-decoration:none;color:var(--mute)}#onglets svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#onglets a[aria-current]{color:var(--ink);background:var(--orp)}
+.filtres{padding-top:16px}.filtres button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.pub{display:flex;align-items:center;justify-content:space-between;gap:14px;background:var(--or);color:#201a00;border-radius:16px;padding:14px 18px;margin-top:18px;text-decoration:none}.pub .t{font-size:23px;font-weight:700}.pub small{color:#4b3f00;display:block}.pub>b{font:700 34px/1 "Barlow Condensed";white-space:nowrap}
+.grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,430px),1fr));gap:14px;align-items:start}
+.card{background:var(--card);border-radius:18px;padding:16px}
+.eq{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:center}.eq>div{display:flex;flex-direction:column;align-items:center;text-align:center;gap:5px;font:600 20px/1.1 "Barlow Condensed",sans-serif}.eq .mail{width:46px;height:42px}.eq em{font-style:normal;text-align:center;font:700 21px/1.1 "Barlow Condensed";white-space:nowrap}.eq em small{display:block;font:500 13px Barlow}.eq em.r{font-size:34px}
+.picks{display:grid;gap:8px;margin:14px 0}.pick{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center;border-radius:13px;padding:11px 14px;background:var(--orp)}.pick .t{font-size:22px;font-weight:700}.pick>b{font:700 32px/1 "Barlow Condensed";font-variant-numeric:tabular-nums}.pick small{display:block;line-height:1.35}.pick.top{background:var(--or);color:#201a00}.pick.top small{color:#4b3f00}
+.bar{display:flex;gap:2px;height:8px;border-radius:4px;overflow:hidden}.bar i:nth-child(1){background:var(--h)}.bar i:nth-child(2){background:var(--n)}.bar i:nth-child(3){background:var(--a)}.leg{display:flex;justify-content:space-between;gap:8px;font-size:14px;color:var(--mute);margin-top:5px}.leg b{color:var(--ink);font-weight:600}
+summary{cursor:pointer;min-height:44px;padding:11px 0 0;font-weight:600;font-size:15px}.d{display:flex;flex-wrap:wrap;gap:3px 18px;font-size:15px;padding:8px 0 14px}.d b{font-weight:600}
+.fi{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:16px 22px;font-size:15px}h4{margin:0 0 4px;font:600 19px "Barlow Condensed",sans-serif}ol{list-style:none;margin:0;padding:0}
+.rV,.ok{color:var(--h)}.rD,.ko{color:var(--a)}.ok,.ko{font-weight:600}
+.billet{background:var(--or);color:#201a00;border-radius:18px;max-width:640px;margin-top:14px;position:relative}.billet ul{list-style:none;margin:0;padding:8px 18px}.billet li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:4px 12px;align-items:center;padding:11px 0;border-bottom:1px solid #0002}.billet li:last-child{border:0}.billet .t{font-size:23px;font-weight:700}.billet small{color:#4b3f00}.billet li>b{font:700 26px/1 "Barlow Condensed"}.billet .x{background:#0000001a;color:#201a00;padding:0;width:44px;border-radius:50%;font-size:20px}
+.pied{border-top:3px dashed var(--bg);padding:16px 18px 18px;display:grid;grid-template-columns:1fr 1fr;gap:14px}.pied b{display:block;font:700 clamp(38px,11vw,54px)/1 "Barlow Condensed"}.pied button{grid-column:1/-1;background:#201a00;color:#fff}
+.aj{max-width:640px;margin-top:10px;display:grid;gap:8px}.aj button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;text-align:left;border-radius:13px;padding:10px 15px;width:100%}.aj .t{font-size:20px;font-weight:700}.aj button>b{font:700 24px/1 "Barlow Condensed"}.aj small{display:block;font-weight:400}
+.faits{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px;margin-top:12px}.faits div{background:var(--card);border-radius:16px;padding:16px}.faits b{display:block;font:700 42px/1 "Barlow Condensed";margin-bottom:5px}
+.li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:11px 0;border-bottom:1px solid var(--line)}.li>span:last-child{text-align:right}
+.vide{background:var(--card);border-radius:16px;padding:20px;margin-top:16px}#alerte{background:var(--a);color:light-dark(#fff,#1c0a02);padding:12px 16px;font-weight:600;text-align:center}
+footer{margin-top:44px;padding:22px 0;border-top:1px solid var(--line)}[hidden]{display:none!important}
+@media(min-width:760px){body{padding-bottom:0}#onglets{position:static;justify-content:center;gap:8px;border:0;border-bottom:1px solid var(--line);padding:8px}#onglets a{flex:0 0 170px;flex-direction:row;justify-content:center;gap:8px;font-size:16px}}
 </style></head><body>
-<div id="alerte" class="alerte" hidden></div>
-<header class="band top"><div class="in"><h1 id="titre">Matchs du jour</h1><p class="s" id="sous"></p><nav class="jours" id="jours" aria-label="Choisir un jour"></nav></div></header>
-<section class="band pris"><div class="in"><h2>Les paris du jour les plus sûrs</h2><div class="types" id="types" role="group" aria-label="Type de pari"><button data-t="" aria-pressed="true">Tous</button><button data-t="R">Résultat</button><button data-t="B">Buts</button></div><div id="pris"></div></div></section>
-<main class="band"><div class="in"><h2 id="tm">Tous les matchs</h2><p class="s">Deux choix par match : le résultat et le nombre de buts. Le pourcentage est la chance que le choix passe.</p><div class="ligues" id="ligues" role="group" aria-label="Filtrer par championnat"></div><div id="liste"></div></div></main>
-<section class="band" style="padding-top:0"><div class="in"><h2>Réussite des choix</h2><p class="s">Les choix sont notés le jour du match, avant le coup d’envoi, puis ne changent plus.</p><div id="suivi"></div></div></section>
-<section class="band" style="padding-top:0"><div class="in"><h2>Derniers résultats</h2><p class="s" id="bilan"></p><div id="passes"></div></div></section>
-<footer class="band bas"><div class="in"><h2>Ce que valent ces chiffres</h2>
-<div class="faits"><div><b>70 %</b>de réussite pour les choix de résultat, testés sur 4 256 matchs passés (victoire du favori, ou favori et nul).</div>
-<div><b>71 %</b>de réussite pour les choix de buts, sur les mêmes matchs.</div>
-<div><b>7 sur 10</b>c’est aussi 3 ratés sur 10, parfois à la suite. Rien n’est sûr, même à 80 %.</div></div>
-<p style="margin-top:22px">Résultat : victoire du favori s’il a au moins 55 % de chances, sinon favori ou nul. Buts : plus ou moins de 2,5 si c’est net (58 %), sinon plus de 1,5 ou moins de 3,5. Les chances viennent des cotes du marché quand elles sont connues, sinon de notre modèle (buts et xG), qui ignore blessures et compositions.</p>
-<p>Réussir souvent ne veut pas dire gagner : aux cotes moyennes, ces choix ont perdu environ 3 % des mises sur les victoires et 5 à 11 % sur les plus ou moins de 2,5 buts. L’étiquette « bon prix » signale une cote qui dépasse la chance estimée.</p>
-<p>Parier comporte des risques : endettement, isolement, dépendance. Interdit aux moins de 18 ans. Aide en France : Joueurs Info Service, 09 74 75 13 13.</p>
-<p class="s" style="color:#cfe6da">Sources : <a href="https://www.football-data.co.uk">football-data.co.uk</a>, <a href="https://github.com/openfootball/football.json">openfootball</a>, <span id="oa" hidden><a href="https://the-odds-api.com">The Odds API</a>, </span><a href="https://github.com/JaseZiv/worldfootballR_data">worldfootballR</a>. <span id="maj"></span></p></div></footer>
+<div id="alerte" hidden></div>
+<nav id="onglets" aria-label="Pages">
+<a href="#matchs"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M12 4v16"/><circle cx="12" cy="12" r="3"/></svg>Matchs</a>
+<a href="#combine"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V5h18v4a3 3 0 0 0 0 6v4H3v-4a3 3 0 0 0 0-6zM14 6v2M14 11v2M14 16v2"/></svg>Combiné</a>
+<a href="#resultats"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V11M10 20V4M16 20v-6M21 20H2"/></svg>Résultats</a></nav>
+<header><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="58"/><path d="M100 0v200"/><circle cx="100" cy="100" r="3"/></svg><div class="in"><h1 id="titre">Matchs du jour</h1><p id="sous"></p><div class="row" id="jours" role="group" aria-label="Choisir un jour"></div></div></header>
+<main class="in">
+<section id="v-matchs"><a class="pub" href="#combine" id="pub"></a><div class="row filtres" id="filtres" role="group" aria-label="Trier et filtrer"></div><div id="liste"></div></section>
+<section id="v-combine" hidden><div class="row filtres" id="nb" role="group" aria-label="Nombre de sélections"></div><div id="billet"></div><div id="plus"></div>
+<h2>Combien passent vraiment ?</h2><p class="s">Combinés des sélections les plus sûres du jour, reconstitués sur les saisons 2024-25 à 2026-27.</p>
+<div class="faits"><div><b>66 %</b>à 2 sélections</div><div><b>53 %</b>à 3 sélections</div><div><b>42 %</b>à 4 sélections</div><div><b>32 %</b>à 5 sélections</div></div><p id="hc" style="margin-top:14px"></p>
+<p>Chaque sélection ajoutée fait baisser les chances et augmente la marge du bookmaker. À 2 ou 3, le combiné reste raisonnable. Toutes les sélections doivent être jouées chez le même bookmaker.</p></section>
+<section id="v-resultats" hidden><h2>Réussite des choix du site</h2><p class="s">Notés le jour du match, avant le coup d’envoi, puis jamais modifiés.</p><div id="suivi"></div><h2>Dernière journée</h2><p class="s" id="bilan"></p><div id="passes"></div>
+<h2>Comment les choix sont faits</h2><p>Testés sur 4 256 matchs passés, les choix de résultat passent <b>70 %</b> du temps et ceux de buts <b>71 %</b>. C’est aussi 3 ratés sur 10, parfois à la suite.</p><p>Résultat : victoire du favori s’il a au moins 55 % de chances, sinon favori ou nul. Buts : plus ou moins de 2,5 si c’est net (58 %), sinon plus de 1,5 ou moins de 3,5. Les chances viennent des cotes du marché quand elles sont connues, sinon d’un modèle (buts et xG) qui ignore blessures et compositions.</p><p>La « cote minimale » est celle en dessous de laquelle le pari est mal payé. Réussir souvent ne suffit pas pour gagner : aux cotes moyennes, ces choix ont perdu environ 3 % des mises sur les victoires et 5 à 11 % sur les plus ou moins de 2,5 buts.</p></section>
+</main>
+<footer><div class="in s"><p>Rien n’est sûr : ne mise que ce que tu peux perdre. Interdit aux moins de 18 ans. Aide : Joueurs Info Service, 09 74 75 13 13.</p><p>Données : <a href="https://www.football-data.co.uk">football-data.co.uk</a>, <a href="https://github.com/openfootball/football.json">openfootball</a>, <span id="oa" hidden><a href="https://the-odds-api.com">The Odds API</a>, </span><a href="https://github.com/JaseZiv/worldfootballR_data">worldfootballR</a>. <span id="maj"></span></p></div></footer>
 <script>{
 const D=/*DONNEES*/null,L={F1:'Ligue 1',E0:'Premier League',SP1:'Liga',D1:'Bundesliga',I1:'Serie A'};
+// couleurs des maillots : corps, manches
+const K={};`AS Rome:8e1f2f,f0bc42|Alavés:0761af,fff|Angers:fff,111|Arsenal:e2001a,fff|Aston Villa:7a003c,95bfe5|Atalanta:1b4fa0,111|Athletic Bilbao:ee2523,fff|Atlético Madrid:cb3524,fff|Augsbourg:fff,ba3733|Auxerre:fff,1a5dad|Barcelone:004d98,a50044|Bayern Munich:dc052d,fff|Betis Séville:0bb363,fff|Bologne:a21c26,1a2f48|Bournemouth:da291c,111|Brentford:e30613,fff|Brest:e30613,fff|Brighton:0057b8,fff|Cagliari:a5112c,0c2340|Celta Vigo:8ac3ee,fff|Chelsea:034694,fff|Cologne:fff,ed1c24|Como:2456a5,fff|Coventry:7bc0ea,fff|Crystal Palace:1b458f,c4122e|Dortmund:fde100,111|Eintracht Francfort:111,e1000f|Elche:fff,05642c|Elversberg:fff,111|Espanyol:007fc8,fff|Everton:003399,fff|Fiorentina:5b2c83,fff|Fribourg:e2001a,111|Frosinone:ffd700,0a4ea2|Fulham:fff,111|Genoa:a21c26,0b2343|Getafe:005999,fff|Hambourg:fff,e2001a|Hoffenheim:1961b5,fff|Hull:f5a12d,111|Inter:0068a8,111|Ipswich:3a64a3,fff|Juventus:fff,111|La Corogne:0e6bb8,fff|Lazio:87d8f7,fff|Le Havre:7ec4ea,0b2a5b|Le Mans:e2001a,ffd200|Lecce:ffe600,e2001a|Leeds:fff,1d428a|Lens:e2001a,ffd200|Levante:b4053f,005ca5|Leverkusen:e32221,111|Lille:e01e13,1b2a55|Liverpool:c8102e,c8102e|Lorient:f58113,111|Lyon:fff,1b3e8f|Manchester City:6cabdd,fff|Manchester United:da291c,111|Marseille:fff,2faee0|Mayence:c3141e,fff|Milan:c8102e,111|Monaco:e63031,fff|Monza:e2001a,fff|Málaga:fff,1b75bc|Mönchengladbach:fff,111|Napoli:12a0d7,fff|Newcastle:fff,111|Nice:c8102e,111|Nottingham Forest:dd0000,fff|Osasuna:d91a21,0a346f|Paderborn:005ca9,111|Paris FC:12284c,8fc9ee|Paris SG:004170,da291c|Parma:fff,1b4f9c|RB Leipzig:fff,dd0741|Racing Santander:fff,0a7a3b|Rayo Vallecano:fff,e53027|Real Madrid:fff,febe10|Real Sociedad:0067b1,fff|Rennes:e13327,111|Sassuolo:00a752,111|Schalke 04:004d9d,fff|Strasbourg:009fe3,fff|Stuttgart:fff,e32219|Sunderland:eb172b,fff|Séville FC:fff,d91a21|Torino:8a1e03,fff|Tottenham:fff,132257|Toulouse:5b2c83,fff|Troyes:1763a6,fff|Udinese:fff,111|Union Berlin:eb1923,fff|Valence:fff,ee3524|Venise:111,f58220|Villarreal:ffe667,005187|Werder Bremen:1d9053,fff`.split('|').forEach(x=>{const[n,c]=x.split(':');K[n]=c.split(',')});
 const $=i=>document.getElementById(i),E=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const pc=x=>Math.round(x*100)+' %',nb=x=>x.toFixed(2).replace('.',',');
-const jour=s=>{const[a,b,c]=s.split('-');return new Date(a,b-1,c)},iso=d=>[d.getFullYear(),d.getMonth()+1,d.getDate()].map(x=>String(x).padStart(2,'0')).join('-');
-const dit=(s,o)=>jour(s).toLocaleDateString('fr-FR',o),long={weekday:'long',day:'numeric',month:'long'};
-const issue=(m,i)=>i==1?'Match nul':'Victoire '+(i?m.a:m.h);
-const auj=iso(new Date()),F=D.futurs.filter(m=>m.d>=auj),J=[...new Set(F.map(m=>m.d))];
-if(!J.includes(auj))J.unshift(auj);
-let sel=F.some(m=>m.d==auj)?auj:(J[1]||auj),lig='',typ='';
-const barre=m=>`<div class="bar" role="img" aria-label="${E(m.h)} ${pc(m.p[0])}, nul ${pc(m.p[1])}, ${E(m.a)} ${pc(m.p[2])}">${m.p.map(p=>`<i style="width:${p*100}%">${p<.09?Math.round(p*100):pc(p)}</i>`).join('')}</div>`;
-const der=(e,n)=>e?`<div><h4>${E(n)}</h4><ol>${e.f.map(x=>`<li><b class="r${x[0]}">${x[0]}</b> ${E(x[1])} contre ${E(x[2])} (${x[3]})</li>`).join('')}</ol><p>${e.n>1?`Sur ${e.n} matchs`:'Sur 1 match'} : <b>${nb(e.bp)}</b> buts marqués, <b>${nb(e.bc)}</b> encaissés par match<br>xG : <b>${nb(e.xp)}</b> pour, <b>${nb(e.xc)}</b> contre<br>Dernier match de championnat il y a ${e.j} j</p></div>`:`<div><h4>${E(n)}</h4><p>Pas d’historique.</p></div>`;
-const fiche=m=>`<details><summary>Autres chances, forme et confrontations</summary><div class="d" style="padding-bottom:14px">${[["1N",m.h+" ou nul"],["N2",m.a+" ou nul"],["O15","+1,5 but"],["O25","+2,5 buts"],["O35","+3,5 buts"],["BO","Les deux marquent"]].map(([k,n])=>`<span>${E(n)} <b>${pc(m.q[k])}</b></span>`).join("")}<span>Score le plus fréquent <b>${E(m.s)}</b> (${pc(m.sp)})</span><span>Source : ${m.m?"cotes du marché":"modèle, cotes pas encore connues"}</span></div><div class="fi">${der(m.i.h,m.h)}${der(m.i.a,m.a)}<div><h4>Confrontations</h4>${m.i.c.length?`<ol>${m.i.c.map(x=>`<li>${E(jour(x[0]).toLocaleDateString('fr-FR',{month:'short',year:'numeric'}))} : ${E(x[1])} <b>${x[3]}-${x[4]}</b> ${E(x[2])}</li>`).join('')}</ol>`:'<p>Aucune en championnat depuis 2022.</p>'}</div></div></details>`;
-const niv=p=>p>=.75?'confiance forte':p>=.65?'confiance moyenne':'plus risqué';
-const cote=c=>c.c?`${nb(c.c)} chez ${E(c.b)}${c.c*c.p>1?' · bon prix':''}`:`cote juste ${nb(1/c.p)}`;
-const carte=m=>`<article class="m"><div class="eq"><span>${E(m.h)}</span><em>${m.t?E(m.t.replace(':',' h ')):'date à confirmer'}</em><span>${E(m.a)}</span></div>${barre(m)}<div class="ch">${m.c.map(c=>`<div><small>${c.t=='R'?'Résultat':'Buts'}</small><b>${E(c.n)}</b>${pc(c.p)}, ${niv(c.p)}<br><small>${cote(c)}</small></div>`).join('')}</div>${fiche(m)}</article>`;
-const groupe=(l,f)=>Object.keys(L).map(k=>{const x=l.filter(m=>m.l==k);return x.length?`<h3>${L[k]}</h3><div class="cle"><span>Domicile</span><span>Nul</span><span>Extérieur</span></div>${x.map(f).join('')}`:''}).join('');
+const pc=x=>Math.round(x*100)+' %',nb=x=>x.toFixed(2).replace('.',','),plus=(n,s)=>n+' '+s+(n>1?'s':'');
+const jour=s=>{const[a,b,c]=s.split('-');return new Date(a,b-1,c)},dit=(s,o)=>jour(s).toLocaleDateString('fr-FR',o),long={weekday:'long',day:'numeric',month:'long'},hh=t=>E(t.replace(':','\u00a0h\u00a0'));
+const TZ={timeZone:'Europe/Paris'},auj=new Date().toLocaleDateString('sv-SE',TZ),heure=new Date().toLocaleTimeString('fr-FR',{...TZ,hour:'2-digit',minute:'2-digit'});
+const F=D.futurs.filter(m=>m.d>=auj),J=[...new Set(F.map(m=>m.d))];if(!J.includes(auj))J.unshift(auj);
+F.forEach((m,i)=>{m.id=i;m.fini=m.d==auj&&m.t&&m.t<=heure;m.top=m.c[0].p>=m.c[1].p?0:1});
+let sel=F.some(m=>m.d==auj)?auj:(J[1]||auj),lig='',tri=0,vue='matchs',pris=[],msg='';
+const mail=n=>{const[a,b]=K[n]||['888','fff'];return`<svg class="mail" viewBox="0 0 46 42" aria-hidden="true"><g stroke="#00000055" stroke-width="1.2" stroke-linejoin="round"><path fill="#${b}" d="M15 3 5 8 1 20l9 3 3-7zM31 3l10 5 4 12-9 3-3-7z"/><path fill="#${a}" d="M15 3q8 7 16 0l5 4-2 14v18H12V21L10 7z"/></g></svg>`};
+const cote=c=>c.c?`Cote ${nb(c.c)} chez ${E(c.b)}${c.c*c.p>1?', bon prix':''}`:`Cote minimale ${nb(1/c.p)}`;
+const eqs=(m,c)=>`<div class="eq"><div>${mail(m.h)}${E(m.h)}</div>${c}<div>${mail(m.a)}${E(m.a)}</div></div>`;
+const barre=m=>`<div class="bar" aria-hidden="true">${m.p.map(p=>`<i style="width:${p*100}%"></i>`).join('')}</div><div class="leg"><span>${E(m.h)} <b>${pc(m.p[0])}</b></span><span>Nul <b>${pc(m.p[1])}</b></span><span>${E(m.a)} <b>${pc(m.p[2])}</b></span></div>`;
+const pick=(c,top)=>`<div class="pick${top?' top':''}"><div><small>${top?c.p<.65?'Le meilleur choix, mais risqué':'À jouer en premier':'Deuxième choix'}</small><div class="t">${E(c.n)}</div><small>${cote(c)}</small></div><b>${pc(c.p)}</b></div>`;
+const der=(e,n)=>e?`<div><h4>${E(n)}</h4><ol>${e.f.map(x=>`<li><b class="r${x[0]}">${x[0]}</b> ${E(x[1])} ${E(x[2])} (${x[3]})</li>`).join('')}</ol><p class="s">${plus(e.n,'dernier match').replace('dernier matchs','derniers matchs')} : ${nb(e.bp)} buts marqués, ${nb(e.bc)} encaissés par match. xG ${nb(e.xp)} pour, ${nb(e.xc)} contre. Repos : ${e.j} j.</p></div>`:`<div><h4>${E(n)}</h4><p>Pas d’historique.</p></div>`;
+const plusinfo=m=>`<details><summary>Autres paris, forme et confrontations</summary><div class="d">${[['1N',m.h+' ou nul'],['N2',m.a+' ou nul'],['O15','+1,5 but'],['O25','+2,5 buts'],['O35','+3,5 buts'],['BO','Les deux marquent']].map(([k,n])=>`<span>${E(n)} <b>${pc(m.q[k])}</b></span>`).join('')}<span>Score le plus fréquent <b>${E(m.s)}</b> (${pc(m.sp)})</span></div><div class="fi">${der(m.i.h,m.h)}${der(m.i.a,m.a)}<div><h4>Confrontations</h4>${m.i.c.length?`<ol>${m.i.c.map(x=>`<li>${E(x[1])} <b>${x[3]}-${x[4]}</b> ${E(x[2])} <small>${E(jour(x[0]).toLocaleDateString('fr-FR',{month:'short',year:'numeric'}))}</small></li>`).join('')}</ol>`:'<p>Aucune en championnat depuis 2022.</p>'}</div></div><p class="s">${m.m?'Chances tirées des cotes du marché.':'Chances tirées du modèle, cotes pas encore connues.'}</p></details>`;
+const carte=m=>`<article class="card">${eqs(m,`<em>${m.t?hh(m.t):'–'}<small>${m.fini?'commencé':m.t?E(L[m.l]):'date à confirmer'}</small></em>`)}<div class="picks">${pick(m.c[m.top],1)}${pick(m.c[1-m.top],0)}</div>${barre(m)}${plusinfo(m)}</article>`;
+const groupe=(l,f)=>Object.keys(L).map(k=>{const x=l.filter(m=>m.l==k);return x.length?`<h3>${L[k]}</h3><div class="grille">${x.map(f).join('')}</div>`:''}).join('');
+// combiné : une seule sélection par match
+const dispo=()=>F.filter(m=>m.d==sel&&!m.fini),meilleurs=n=>dispo().map(m=>[m.id,m.top]).sort((a,b)=>F[b[0]].c[b[1]].p-F[a[0]].c[a[1]].p).slice(0,n),pick2=x=>F[x[0]].c[x[1]],prod=l=>l.reduce((a,x)=>a*pick2(x).p,1);
+const btn=(k,v,on,t)=>`<button data-${k}="${v}" aria-pressed="${on}">${t}</button>`;
 function rendre(){
- $('jours').innerHTML=J.map(j=>`<button data-j="${j}" aria-pressed="${j==sel}">${j==auj?'Aujourd’hui':E(dit(j,{weekday:'short',day:'numeric',month:'short'}))}<b>${(n=>n?n+(n>1?' matchs':' match'):'aucun match')(F.filter(m=>m.d==j).length)}</b></button>`).join('');
- const T=F.filter(m=>m.d==sel);
- $('titre').textContent=sel==auj?'Matchs du jour':'Matchs du '+dit(sel,long);
- $('sous').textContent=sel==auj?dit(auj,{...long,year:'numeric'}):F.some(m=>m.d==auj)?'':'Pas de match aujourd’hui dans les cinq championnats.';
+ const T=F.filter(m=>m.d==sel),R=vue=='resultats';
+ for(const v of ['matchs','combine','resultats'])$('v-'+v).hidden=v!=vue;
+ for(const a of $('onglets').children)a.hash=='#'+vue?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
+ $('titre').textContent=R?'Résultats':vue=='combine'?'Combiné du jour':sel==auj?'Matchs du jour':'Matchs à venir';
+ $('sous').textContent=R?'Ce que donnent vraiment les choix du site.':(s=>s[0].toUpperCase()+s.slice(1))(dit(sel,long))+(sel!=auj&&!F.some(m=>m.d==auj)?'. Pas de match aujourd’hui.':'');
+ $('jours').hidden=R;
+ $('jours').innerHTML=J.map(j=>btn('j',j,j==sel,`${j==auj?'Aujourd’hui':E(dit(j,{weekday:'short',day:'numeric',month:'short'}))}<b>${(n=>n?plus(n,'match'):'aucun match')(F.filter(m=>m.d==j).length)}</b>`)).join('');
+ // matchs
  const ls=Object.keys(L).filter(k=>T.some(m=>m.l==k));if(!ls.includes(lig))lig='';
- $('ligues').innerHTML=ls.length>1?['',...ls].map(k=>`<button data-l="${k}" aria-pressed="${k==lig}">${k?L[k]:'Tous'}</button>`).join(''):'';
+ const c3=meilleurs(3);$('pub').hidden=c3.length<2;$('pub').innerHTML=`<span><span class="t">Combiné du jour</span><small>${c3.length} paris : ${c3.map(x=>E(F[x[0]].h+' – '+F[x[0]].a)).join(', ')}</small></span><b>${pc(prod(c3))}</b>`;
+ $('filtres').innerHTML=T.length>1?btn('tri',1-tri,!!tri,'Les plus sûrs d’abord')+(ls.length>1?['',...ls].map(k=>btn('l',k,k==lig,k?L[k]:'Tous')).join(''):''):'';
  const V=T.filter(m=>!lig||m.l==lig);
- $('liste').innerHTML=V.length?groupe(V,carte):'<p>Aucun match ce jour-là.</p>';
- const v=T.flatMap(m=>m.c.map(c=>({m,c}))).filter(x=>!typ||x.c.t==typ).sort((a,b)=>b.c.p-a.c.p).slice(0,5);
- $('pris').innerHTML=v.length?`<ul>${v.map(({m,c})=>`<li><span><strong>${E(c.n)}</strong><br>${E(m.h)} – ${E(m.a)}${m.t?', '+E(m.t.replace(':',' h ')):''}</span><span class="g">${pc(c.p)}<small>${cote(c)}</small></span></li>`).join('')}</ul>`:'<p>Aucun match ce jour-là. Choisis un autre jour.</p>';
+ $('liste').innerHTML=!V.length?'<div class="vide">Aucun match ce jour-là. Choisis un autre jour en haut.</div>':tri?`<h3>Les plus sûrs d’abord</h3><div class="grille">${[...V].sort((a,b)=>b.c[b.top].p-a.c[a.top].p).map(carte).join('')}</div>`:groupe(V,carte);
+ // combiné
+ const n=dispo().length,p=prod(pris);
+ $('nb').innerHTML=n<2?'':[2,3,4,5].filter(k=>k<=n).map(k=>btn('n',k,JSON.stringify(pris)==JSON.stringify(meilleurs(k)),`${k} sélections`)).join('');
+ const suiv=J.find(j=>j>sel&&F.filter(m=>m.d==j).length>1);
+ $('billet').innerHTML=n<2?`<div class="vide"><p>Il faut au moins deux matchs à venir ce jour-là pour faire un combiné.</p>${suiv?`<button data-j="${suiv}" style="background:var(--or);color:#201a00">Voir ${E(dit(suiv,long))}</button>`:''}</div>`:pris.length?`<div class="billet"><ul>${pris.map((x,i)=>{const m=F[x[0]],c=pick2(x);return`<li><div><div class="t">${E(c.n)}</div><small>${E(m.h)} – ${E(m.a)}${m.t?', '+hh(m.t):''}<br>${cote(c)}</small></div><b>${pc(c.p)}</b><button class="x" data-x="${i}" aria-label="Retirer ${E(c.n)}">×</button></li>`}).join('')}</ul><div class="pied"><div><b>${pc(p)}</b>de chances que tout passe</div><div><b>${nb(1/p)}</b>cote totale minimale</div><button id="copier">${msg||'Copier le combiné'}</button></div></div>`:'<div class="vide">Aucune sélection. Choisis un nombre au-dessus ou ajoute des paris ci-dessous.</div>';
+ const opt=n<2?[]:dispo().flatMap(m=>m.c.map((c,i)=>[m.id,i])).filter(x=>!pris.some(y=>y[0]==x[0])).sort((a,b)=>pick2(b).p-pick2(a).p).slice(0,10);
+ $('plus').innerHTML=opt.length?`<h2>Ajouter un pari</h2><div class="aj">${opt.map(x=>{const m=F[x[0]],c=pick2(x);return`<button data-a="${x}"><span><span class="t">${E(c.n)}</span><small>${E(m.h)} – ${E(m.a)}. ${cote(c)}</small></span><b>${pc(c.p)}</b></button>`}).join('')}</div>`:'';
 }
-$('jours').onclick=e=>{const b=e.target.closest('button');if(b){sel=b.dataset.j;rendre();$('jours').querySelector('[aria-pressed=true]').focus()}};
-$('ligues').onclick=e=>{const b=e.target.closest('button');if(b){lig=b.dataset.l;rendre();$('ligues').querySelector('[aria-pressed=true]')?.focus()}};
-$('types').onclick=e=>{const b=e.target.closest('button');if(b){typ=b.dataset.t;for(const x of $('types').children)x.setAttribute('aria-pressed',x==b);rendre()}};
-const R=D.passes,res=m=>m.r[0]>m.r[1]?0:m.r[0]==m.r[1]?1:2,ok=R.flatMap(m=>m.c),tx=t=>{const x=ok.filter(c=>c.t==t);return `${x.filter(c=>c.g).length} sur ${x.length}`};
-$('bilan').textContent=`Dernière journée de chaque championnat, recalculée comme avant le match. Choix réussis : ${tx('R')} pour le résultat, ${tx('B')} pour les buts.`;
-$('passes').innerHTML=groupe(R,m=>`<article class="m"><div class="eq"><span>${E(m.h)}</span><em class="r">${m.r.join(' – ')}</em><span>${E(m.a)}</span></div>${barre(m)}<div class="d"><span>${E(dit(m.d,{day:'numeric',month:'long'}))}</span>${m.c.map(c=>`<span>${E(c.n)} (${pc(c.p)}) <b class="${c.g?'ok':'ko'}">${c.g?'Réussi':'Raté'}</b></span>`).join('')}</div></article>`);
+const jourSel=j=>{sel=j;pris=meilleurs(3);msg=''};
+document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.j)jourSel(d.j);else if('l'in d)lig=d.l;else if(d.tri)tri=+d.tri;else if(d.n){pris=meilleurs(+d.n);msg=''}else if(d.x){pris.splice(+d.x,1);msg=''}else if(d.a){pris.push(d.a.split(',').map(Number));msg=''}
+ else if(b.id=='copier'){try{await navigator.clipboard.writeText(pris.map(x=>`${F[x[0]].h} - ${F[x[0]].a} : ${pick2(x).n} (${pc(pick2(x).p)})`).join('\n')+`\nChances : ${pc(prod(pris))}, cote totale minimale ${nb(1/prod(pris))}`);msg='Copié'}catch{msg='Copie impossible ici'}}
+ const q=d.j?`#jours [data-j="${d.j}"]`:'l'in d?`[data-l="${d.l}"]`:d.tri?'[data-tri]':d.n?`[data-n="${d.n}"]`:b.id?'#copier':'',x=$('jours').scrollLeft,y=$('filtres').scrollLeft;rendre();$('jours').scrollLeft=x;$('filtres').scrollLeft=y;if(q)document.querySelector(q)?.focus({preventScroll:true})});
+const route=()=>{const h=location.hash.slice(1);vue=['combine','resultats'].includes(h)?h:'matchs';rendre();scrollTo(0,0)};addEventListener('hashchange',route);
+// résultats
+const P=D.passes,ok=P.flatMap(m=>m.c),tx=t=>{const x=ok.filter(c=>c.t==t);return`${x.filter(c=>c.g).length} sur ${x.length}`};
+$('bilan').textContent=`Recalculée comme avant le match. Choix réussis : ${tx('R')} pour le résultat, ${tx('B')} pour les buts.`;
+$('passes').innerHTML=groupe(P,m=>`<article class="card">${eqs(m,`<em class="r">${m.r.join(' – ')}<small>${E(dit(m.d,{day:'numeric',month:'short'}))}</small></em>`)}<div style="margin-top:8px">${m.c.map(c=>`<div class="li"><span>${E(c.n)} <small>${pc(c.p)}</small></span><span class="${c.g?'ok':'ko'}">${c.g?'Réussi':'Raté'}</span></div>`).join('')}</div></article>`);
 const S=D.suivi,fini=S.filter(x=>x.s=='gagne'||x.s=='perdu'),mot={attente:'En attente',gagne:'Réussi',perdu:'Raté',annule:'Reporté'};
-const taux=(t,n)=>{const x=fini.filter(c=>c.t==t),k=x.filter(c=>c.s=='gagne').length;return`<div><b>${x.length?pc(k/x.length):'–'}</b>${n} : ${k} réussi${k>1?'s':''} sur ${x.length}</div>`};
+const taux=(t,n)=>{const x=fini.filter(c=>c.t==t),k=x.filter(c=>c.s=='gagne').length;return`<div><b>${x.length?pc(k/x.length):'–'}</b>${n} : ${x.length?`${plus(k,'réussi')} sur ${x.length}`:'aucun terminé'}</div>`};
 const jc=fini.filter(x=>x.c),gt=jc.reduce((a,x)=>a+(x.s=='gagne'?x.c-1:-1),0);
-$('suivi').innerHTML=S.length?`<div class="faits">${taux('R','Résultat')}${taux('B','Buts')}<div><b>${jc.length?(gt>=0?'+':'−')+nb(Math.abs(gt)):'–'}</b>gain ou perte en misant 1 sur chaque choix dont la cote est connue (${jc.length})</div></div><div style="margin-top:20px">${S.slice(0,30).map(x=>`<article class="m d"><b>${E(x.n)}</b><span>${E(x.h)} – ${E(x.a)}, ${E(dit(x.d,{day:'numeric',month:'short'}))}</span><span>${pc(x.p)}${x.c?', cote '+nb(x.c):''}</span><span class="${x.s=='gagne'?'ok':x.s=='perdu'?'ko':''}">${mot[x.s]}</span></article>`).join('')}</div>${S.length>30?`<p class="s">Les 30 plus récents sur ${S.length}.</p>`:''}`:'<p>Rien pour l’instant : le suivi commence au prochain jour de match.</p>';
-const age=(Date.now()-new Date(D.maj))/864e5;
-$('oa').hidden=!F.some(m=>m.c.some(c=>c.c));$('maj').textContent='Mis à jour le '+new Date(D.maj).toLocaleString('fr-FR',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})+'. Heures de Paris.';
-if(age>2){$('alerte').hidden=false;$('alerte').textContent=`Données vieilles de ${Math.floor(age)} jours : résultats et cotes récents manquants.`}
-rendre();
+$('suivi').innerHTML=S.length?`<div class="faits">${taux('R','Résultat')}${taux('B','Buts')}<div><b>${jc.length?(gt>=0?'+':'−')+nb(Math.abs(gt)):'–'}</b>${jc.length?`en misant 1 sur ${plus(jc.length,'choix').replace('choixs','choix')} dont la cote est connue`:'gain ou perte, dès les premiers résultats'}</div></div><div class="card" style="margin-top:14px">${S.slice(0,30).map(x=>`<div class="li"><span><b>${E(x.n)}</b> <small>${pc(x.p)}${x.c?', cote '+nb(x.c):''}<br>${E(x.h)} – ${E(x.a)}, ${E(dit(x.d,{day:'numeric',month:'short'}))}</small></span><span class="${x.s=='gagne'?'ok':x.s=='perdu'?'ko':'s'}">${mot[x.s]}</span></div>`).join('')}</div>${S.length>30?`<p class="s">Les 30 plus récents sur ${S.length}.</p>`:''}`:'<div class="vide">Rien pour l’instant : le suivi commence au prochain jour de match.</div>';
+// combinés de 3 déduits du suivi, jours entièrement terminés
+const cj=[...new Set(S.map(x=>x.d))].map(d=>{const M={};S.filter(x=>x.d==d).forEach(x=>{const k=x.h+x.a;if(!M[k]||x.p>M[k].p)M[k]=x});return Object.values(M).sort((a,b)=>b.p-a.p).slice(0,3)}).filter(l=>l.length==3&&l.every(x=>x.s=='gagne'||x.s=='perdu')),cg=cj.filter(l=>l.every(x=>x.s=='gagne')).length;
+$('hc').innerHTML=cj.length?`Depuis le lancement du site : <b>${plus(cg,'combiné')} de 3 réussi${cg>1?'s':''} sur ${cj.length}</b>.`:'Le bilan des combinés du site s’affichera ici après les premiers résultats.';
+const age=(Date.now()-new Date(D.maj))/864e5;$('oa').hidden=!F.some(m=>m.c.some(c=>c.c));
+$('maj').textContent='Mis à jour le '+new Date(D.maj).toLocaleString('fr-FR',{...TZ,day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})+'. Heures de Paris.';
+if(age>2){$('alerte').hidden=false;$('alerte').textContent=`Données vieilles de ${Math.floor(age)} jours : elles ne sont plus à jour.`}
+pris=meilleurs(3);route();
 }</script></body></html>
