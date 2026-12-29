@@ -11,11 +11,20 @@ VRAI = {'Paris Saint Germain':'Paris SG','Paris FC':'Paris FC','AS Monaco':'Mona
 for l in LIGUES:
     _, nom = calendrier(l, charger(l)); r = c.relier(set(API[l]), {v: k for k, v in nom.items()})
     faux = {n: r.get(n) for n in API[l] if r.get(n) != VRAI.get(n, n)}; print(l, len(r), 'équipes reliées', faux or 'ok'); assert not faux
-def ev(h, a, t, eu, fr): return dict(home_team=h, away_team=a, commence_time=t, bookmakers=[dict(key=k, title=n, markets=[dict(key='h2h', outcomes=[dict(name=h, price=o[0]), dict(name=a, price=o[2]), dict(name='Draw', price=o[1])])]) for k, n, o in [(f'b{i}', f'B{i}', eu) for i in range(6)]+fr])
-FAUX = [ev('Everton','Manchester City','2026-12-29T20:15:00Z',(4.6,3.9,1.75),[('winamax_fr','Winamax (FR)',(4.4,3.8,1.82)),('betclic_fr','Betclic (FR)',(4.7,3.7,1.70))]),
+def ev(h, a, t, eu, fr, buts=(1.9, 1.95)):
+    tot = lambda o: dict(key='totals', outcomes=[dict(name='Over', price=o[0], point=2.5), dict(name='Under', price=o[1], point=2.5), dict(name='Over', price=9, point=4.5)])
+    return dict(home_team=h, away_team=a, commence_time=t, bookmakers=[dict(key=k, title=n, markets=[dict(key='h2h', outcomes=[dict(name=h, price=o[0]), dict(name=a, price=o[2]), dict(name='Draw', price=o[1])]), tot(buts)]) for k, n, o in [(f'b{i}', f'B{i}', eu) for i in range(4)]+fr])
+FAUX = [ev('Everton','Manchester City','2026-12-29T20:15:00Z',(4.6,3.9,1.75),[('winamax_fr','Winamax (FR)',(4.4,3.8,1.82)),('betclic_fr','Betclic (FR)',(4.7,3.7,1.70))], (1.6, 2.4)),
         ev('Hull City','Leeds United','2026-12-29T19:30:00Z',(2.6,3.3,2.7),[('pmu_fr','PMU (FR)',(2.45,3.1,2.5))])]
 if __name__ == '__main__':
-    c.demander = lambda l: FAUX if l == 'E0' else []
-    r = c.lire('E0', {'Everton':'Everton FC','Man City':'Manchester City FC','Hull':'Hull City AFC','Leeds':'Leeds United FC'}, pd.Timestamp('2026-12-29 21:00', tz='Europe/Paris'))
-    assert set(r) == {('Everton','Man City')}, 'match commencé ignoré'
-    assert r['Everton','Man City']['fr'] == [(4.7,'Betclic'),(3.8,'Winamax'),(1.82,'Winamax')]; print('lecture des cotes : ok')
+    r = {(m['dom'], m['ext']): m for m in c.extraire(FAUX, {'Everton':'Everton FC','Man City':'Manchester City FC','Hull':'Hull City AFC','Leeds':'Leeds United FC'})}
+    e = r['Everton','Man City']; assert e['fr'] == [[4.7,'Betclic'],[3.8,'Winamax'],[1.82,'Winamax']] and e['fr_buts'][0][0] == 1.6 and [round(v, 2) for v in e['buts']] == [1.6, 2.4]; print('lecture des cotes : ok')
+    # cache : un relevé récent n'est pas redemandé, une panne garde l'ancien
+    import tempfile, os; c.CACHE = os.path.join(tempfile.mkdtemp(), 'c.json'); n = []; E = {'Everton':'Everton FC','Man City':'Manchester City FC','Hull':'Hull City AFC','Leeds':'Leeds United FC'}
+    c.demander = lambda l: n.append(1) or FAUX; T = lambda h: pd.Timestamp('2026-12-29 06:00', tz='Europe/Paris') + pd.Timedelta(hours=h)
+    assert len(c.lire('E0', E, T(0))) == 2 and len(c.lire('E0', E, T(10))) == 2 and len(n) == 1
+    c.demander = lambda l: None; assert len(c.lire('E0', E, T(24))) == 2 and c.lire('E0', E, T(60)) == {}; print('cache des cotes : ok')
+    # suivi
+    import suivi; now = T(6); b = lambda dom, t, k, h=20: dict(ligue='E0', date='2026-12-29', dom=dom, ext='X', type=t, choix=k, proba=.7, cote=1.5, book='PMU', envoi=T(h-6))
+    s = suivi.inscrire(pd.DataFrame(columns=suivi.COLS), [b('A','R','1'), b('A','B','O25'), b('B','R','N2'), b('Z','R','1', 11)], now); s = suivi.inscrire(s, [b('A','R','2')], now); assert list(s.choix) == ['1','O25','N2']
+    s = suivi.regler(s, {('E0','A','X'): (pd.Timestamp('2026-12-29'), 1, 0), ('E0','B','X'): (pd.Timestamp('2027-01-20'), 1, 1)}); assert list(s.statut) == ['gagne','perdu','annule']; print('suivi : ok')

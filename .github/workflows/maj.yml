@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths-ignore: [suivi.csv]
+    paths-ignore: [suivi.csv, cotes.json]
 permissions:
   contents: write
   pages: write
@@ -29,13 +29,14 @@ jobs:
       - run: python generer_site.py
         env:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}   # facultatif
-      - name: Enregistrer le suivi des paris fictifs
+      - name: Enregistrer le suivi et les cotes
         run: |
           git add suivi.csv
+          [ -f cotes.json ] && git add cotes.json
           git diff --cached --quiet && exit 0
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'Suivi des paris fictifs'
+          git commit -m 'Suivi des choix'
           git push
       - uses: actions/upload-pages-artifact@v3
         with: { path: site }

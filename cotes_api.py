@@ -1,20 +1,23 @@
-"""Cotes des bookmakers français (the-odds-api.com, offre gratuite de 500 crédits/mois).
-Clé lue dans la variable ODDS_API_KEY ; sans clé, le site utilise football-data.co.uk.
-Coût : 2 crédits par championnat et par passage (régions eu + fr), demandés seulement si un match approche."""
+"""Cotes 1N2 et plus/moins de 2,5 buts, dont celles des bookmakers français (the-odds-api.com, 500 crédits/mois gratuits).
+Clé lue dans ODDS_API_KEY ; sans clé, le site utilise football-data.co.uk. Coût : 2 crédits par championnat et par
+jour, seulement si un match approche. Le relevé est gardé dans cotes.json et réutilisé au passage suivant."""
 import difflib, json, os, re, unicodedata, urllib.error, urllib.parse, urllib.request
 import numpy as np, pandas as pd
 from scipy.optimize import linear_sum_assignment
 SPORT = {'F1':'soccer_france_ligue_one','E0':'soccer_epl','SP1':'soccer_spain_la_liga','D1':'soccer_germany_bundesliga','I1':'soccer_italy_serie_a'}
-MIN_BOOKS = 5  # nombre minimal de bookmakers européens pour calculer un prix juste
+FR = ['winamax_fr','betclic_fr','unibet_fr','pmu_fr','netbet_fr']
+EU = ['pinnacle','marathonbet','onexbet','williamhill','betsson']  # référence ; 10 bookmakers = le prix d'une seule région
+MIN_BOOKS = 3
+CACHE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'cotes.json')
 
 def demander(ligue):
-    q = urllib.parse.urlencode(dict(apiKey=os.environ['ODDS_API_KEY'], regions='eu,fr', markets='h2h', oddsFormat='decimal'))
+    q = urllib.parse.urlencode(dict(apiKey=os.environ['ODDS_API_KEY'], bookmakers=','.join(EU+FR), markets='h2h,totals', oddsFormat='decimal'))
     try:
         with urllib.request.urlopen(f'https://api.the-odds-api.com/v4/sports/{SPORT[ligue]}/odds?{q}', timeout=30) as r:
             print(f'cotes {ligue} : crédits restants', r.headers.get('x-requests-remaining')); return json.load(r)
     except urllib.error.HTTPError as e: print(f'cotes {ligue} indisponibles (HTTP {e.code})')   # ne jamais afficher l'adresse : elle contient la clé
     except (urllib.error.URLError, TimeoutError, ValueError) as e: print(f'cotes {ligue} indisponibles ({type(e).__name__})')
-    return []
+    return None
 
 VIDE = {'fc','cf','ac','as','sc','sv','rc','rcd','cd','ca','ud','us','ss','ssc','ogc','aj','es','afc','bc','cfc','vfb','vfl','tsg','fsv','losc','osc','club','de','calcio','and','the'}
 def norme(n):
@@ -34,19 +37,32 @@ def relier(noms, equipes):
         if n not in ok: print('équipe non reconnue, match ignoré :', n)
     return ok
 
-def lire(ligue, equipes, now):
-    """{(dom, ext): dict(moy, fr=[(cote, book)]*3, envoi)} pour les matchs pas encore commencés."""
-    ev = demander(ligue); nom = relier({n for e in ev for n in (e['home_team'], e['away_team'])}, equipes); out = {}
+def extraire(ev, equipes):
+    nom = relier({n for e in ev for n in (e['home_team'], e['away_team'])}, equipes); out = []
+    moy = lambda L, n: [float(np.mean([c[i] for c, _ in L])) for i in range(n)] if len(L) >= MIN_BOOKS else None
+    top = lambda L, n: [list(max((c[i], b) for c, b in L)) for i in range(n)] if L else None
     for e in ev:
-        t = pd.Timestamp(e['commence_time']).tz_convert('Europe/Paris'); d, x = nom.get(e['home_team']), nom.get(e['away_team'])
-        if t <= now or not d or not x: continue
-        eu, fr = [], []
+        d, x = nom.get(e['home_team']), nom.get(e['away_team'])
+        if not d or not x: continue
+        V = {('h2h', 0): [], ('h2h', 1): [], ('totals', 0): [], ('totals', 1): []}
         for b in e['bookmakers']:
             for m in b['markets']:
-                if m['key'] != 'h2h': continue
-                p = {o['name']: float(o['price']) for o in m['outcomes']}; c = [p.get(e['home_team']), p.get('Draw'), p.get(e['away_team'])]
+                if m['key'] == 'h2h': p = {o['name']: float(o['price']) for o in m['outcomes']}; c = [p.get(e['home_team']), p.get('Draw'), p.get(e['away_team'])]
+                elif m['key'] == 'totals': p = {o['name']: float(o['price']) for o in m['outcomes'] if o.get('point') == 2.5}; c = [p.get('Over'), p.get('Under')]
+                else: continue
                 if None in c or min(c) <= 1: continue
-                (fr if b['key'].endswith('_fr') else eu).append((c, b['title'].replace(' (FR)', '')))
-        if len(eu) < MIN_BOOKS: continue
-        out[d, x] = dict(moy=[float(np.mean([c[i] for c, _ in eu])) for i in range(3)], fr=[max((c[i], b) for c, b in fr) for i in range(3)] if fr else None, envoi=t)
+                V[m['key'], int(b['key'].endswith('_fr'))].append((c, b['title'].replace(' (FR)', '')))
+        r = dict(dom=d, ext=x, envoi=e['commence_time'], moy=moy(V['h2h', 0], 3), fr=top(V['h2h', 1], 3), buts=moy(V['totals', 0], 2), fr_buts=top(V['totals', 1], 2))
+        if r['moy']: out.append(r)
     return out
+
+def lire(ligue, equipes, now):
+    """{(dom, ext): relevé} ; un relevé de moins de 20 h est réutilisé, un plus vieux ne sert que si le service est en panne."""
+    C = json.load(open(CACHE)) if os.path.exists(CACHE) else {}
+    v = C.get(ligue); age = (now - pd.Timestamp(v['le'])).total_seconds()/3600 if v else 1e9
+    if age > 20:
+        ev = demander(ligue)
+        if ev is not None:
+            v = C[ligue] = dict(le=now.isoformat(), matchs=extraire(ev, equipes)); json.dump(C, open(CACHE, 'w'), ensure_ascii=False, indent=0)
+        elif age > 48: v = None
+    return {(m['dom'], m['ext']): {**m, 'envoi': pd.Timestamp(m['envoi']).tz_convert('Europe/Paris')} for m in (v or {}).get('matchs', [])}

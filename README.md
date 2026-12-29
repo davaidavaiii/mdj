@@ -1,6 +1,7 @@
 # Matchs du jour
-Probabilités des matchs des 5 grands championnats, et suivi de paris fictifs. Le site est régénéré deux fois par jour par GitHub Actions.
+Pour chaque match des 5 grands championnats, un choix de résultat et un choix de buts, avec leur probabilité et un suivi de leur réussite. Le site est régénéré deux fois par jour par GitHub Actions.
 
+- `choix.py` : règles de choix (réussite passée : `test_choix.py`)
 - `modele.py` : Dixon-Coles sur buts et xG
 - `generer_site.py` : crée `site/index.html` ; `suivi.py` tient `suivi.csv`
 - `etude.py`, `robustesse.py`, `test_*.py`, `strategie_marche.py` : tests hors échantillon

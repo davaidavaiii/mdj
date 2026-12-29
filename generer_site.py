@@ -1,10 +1,11 @@
-"""Génère site/index.html : matchs à venir (21 jours), paris retenus, derniers résultats."""
+"""Génère site/index.html : matchs à venir (21 jours), choix par match, suivi, derniers résultats."""
 import json
 import numpy as np, pandas as pd
 from scipy.optimize import brentq
 from modele import *
 from pronos import calendrier
 import suivi, cotes_api
+from choix import MARCHES, caler, choisir, gagne, probas
 NOM = {'Ein Frankfurt':'Eintracht Francfort',"M'gladbach":'Mönchengladbach','Ath Madrid':'Atlético Madrid','Ath Bilbao':'Athletic Bilbao','Sociedad':'Real Sociedad','Vallecano':'Rayo Vallecano','Espanol':'Espanyol','La Coruna':'La Corogne',"Nott'm Forest":'Nottingham Forest','Man City':'Manchester City','Man United':'Manchester United','FC Koln':'Cologne','Bayern Munich':'Bayern Munich','Alaves':'Alavés','Malaga':'Málaga','Santander':'Racing Santander','Celta':'Celta Vigo','Betis':'Betis Séville','Sevilla':'Séville FC','Barcelona':'Barcelone','Valencia':'Valence','Hamburg':'Hambourg','Mainz':'Mayence','Freiburg':'Fribourg','Augsburg':'Augsbourg','Roma':'AS Rome','Venezia':'Venise','Bologna':'Bologne','Genoa':'Genoa'}
 UK = lambda j, h: pd.Timestamp(f'{j:%Y-%m-%d} {h}', tz='Europe/London').tz_convert('Europe/Paris')
 
@@ -12,15 +13,18 @@ def juste(o):
     """Probabilités du marché : cotes moyennes, marge retirée (méthode puissance)."""
     q = 1/np.asarray(o, float); return q**brentq(lambda k: (q**k).sum()-1, .5, 5)
 
-COTE_MAX = 2.5  # au-delà, la règle n'a rien rapporté (voir etude.py et robustesse.py)
-def paris(moy, mx):
-    """Issues cotées sous 2,5 dont la meilleure cote dépasse la cote juste du marché."""
-    p = juste(moy); return [{'i': int(i), 'c': float(mx[i]), 'j': round(1/p[i], 2), 'p': round(float(p[i]), 3)} for i in range(3) if p[i]*mx[i] > 1 and mx[i] < COTE_MAX]
-
-def ligne(m, l, dom, ext):
-    p = m.predire(dom, ext); M, *_ = m.scores(dom, ext)
-    return {'l': l, 'h': NOM.get(dom, dom), 'a': NOM.get(ext, ext), 'p': [round(float(p[k]), 3) for k in '1N2'],
-            'o': round(float(p['+2.5']), 3), 'b': round(float(p['BTTS']), 3), 's': p['score'], 'sp': round(float(M.max()), 3)}
+def ligne(m, l, dom, ext, moy=None, buts=None, fr=None, fr_buts=None, fixes=None):
+    """Probabilités et choix. fixes : choix déjà inscrits au suivi, qui ne changent plus."""
+    _, a, b = m.scores(dom, ext); q = juste(moy) if moy is not None else None
+    M = caler(a, b, m.rho, q, juste(buts)[0] if buts is not None else None); p = probas(M, q); s = np.unravel_index(M.argmax(), M.shape)
+    h_, a_ = NOM.get(dom, dom), NOM.get(ext, ext); C = []
+    for t, k in zip('RB', fixes or choisir(p)):
+        c = {'t': t, 'k': k, 'n': MARCHES[k][1].format(h=h_, a=a_), 'p': round(p[k], 3)}
+        f = fr['1N2'.index(k)] if fr and k in ('1', 'N', '2') else fr_buts[k == 'U25'] if fr_buts and k in ('O25', 'U25') else None
+        if f: c['c'], c['b'] = f
+        C.append(c)
+    return {'l': l, 'h': h_, 'a': a_, 'p': [round(p[k], 3) for k in '1N2'], 's': f'{s[0]}-{s[1]}', 'sp': round(float(M.max()), 3), 'c': C,
+            'q': {k: round(p[k], 3) for k in ('1N', 'N2', 'O15', 'O25', 'O35', 'U25', 'U35', 'BO')}}
 
 def fiche(d, dom, ext, date):
     """Forme, moyennes et confrontations, d'après les matchs joués avant `date`. Informatif : n'entre pas dans le calcul."""
@@ -40,43 +44,45 @@ def main():
     now = pd.Timestamp.now(tz='Europe/Paris'); auj = now.tz_localize(None).normalize()
     F = pd.read_csv(f'{ICI}/fdco/fixtures.csv', encoding='utf-8-sig', encoding_errors='replace')
     F['Date'] = pd.to_datetime(F.Date, dayfirst=True); cotes = {(r['Div'], r['HomeTeam'], r['AwayTeam']): r for _, r in F.iterrows()}
-    futurs, passes, frais, nouveaux, res = [], [], {}, [], {}
+    futurs, passes, frais, nouveaux, res, s = [], [], {}, [], {}, suivi.lire()
+    pris = {(l, d, h, a): list(g.sort_values('type', ascending=False).choix) for (l, d, h, a), g in s.groupby(['ligue','date','dom','ext'])}
     for l in LIGUES:
         d = ajouter_xg(charger(l), l); eq, pr = contexte(d, '2627'); frais[l] = f'{d.date.max():%Y-%m-%d}'
         res.update({(l, x.dom, x.ext): (x.date, x.hg, x.ag) for x in d[d.saison == '2627'].itertuples()})
         m = DixonColes().fit(d, auj, eq, pr); c, _ = calendrier(l, d)
         cle = bool(os.environ.get('ODDS_API_KEY')); api = {}
-        if cle and ((c.date >= auj) & (c.date <= auj + pd.Timedelta(days=2))).any(): api = cotes_api.lire(l, {v: k for k, v in _.items()}, now)
+        if cle and ((c.date >= auj) & (c.date <= auj + pd.Timedelta(days=1))).any(): api = cotes_api.lire(l, {v: k for k, v in _.items()}, now)
         for x in c.itertuples():
             f = cotes.get((l, x.dom, x.ext)); f = f if f is not None and f['Date'] >= auj else None
             z = api.get((x.dom, x.ext))
             date, h = (z['envoi'].tz_localize(None).normalize(), None) if z else (f['Date'], f['Time']) if f is not None else (x.date, x.heure if l == 'E0' else None)
             if not auj <= date < auj + pd.Timedelta(days=21): continue
-            r = ligne(m, l, x.dom, x.ext); r['i'] = fiche(d, x.dom, x.ext, date)
-            if z: r['d'], r['t'] = f"{z['envoi']:%Y-%m-%d}", f"{z['envoi']:%H:%M}"
-            elif isinstance(h, str): t = UK(date, h); r['d'], r['t'] = f'{t:%Y-%m-%d}', f'{t:%H:%M}'
-            else: r['d'], r['t'] = f'{date:%Y-%m-%d}', x.heure if isinstance(x.heure, str) else None
-            if z:  # cotes jouables en France, comparées au prix juste européen
-                r['m'] = [round(v, 2) for v in z['moy']]; r['p'] = [round(float(v), 3) for v in juste(z['moy'])]; r['fr'] = z['fr']
-                r['v'] = [{**v, 'b': z['fr'][v['i']][1]} for v in paris(z['moy'], [c_ for c_, b_ in z['fr']])] if z['fr'] else []
-                nouveaux += [dict(ligue=l, date=r['d'], dom=x.dom, ext=x.ext, issue=v['i'], cote=v['c'], book=v['b'], juste=v['j'], proba=v['p'], envoi=z['envoi']) for v in r['v']]
-            elif f is not None and f[COTES[:6]].notna().all():
-                r['m'] = [float(f[k]) for k in COTES[:3]]; r['x'] = [float(f[k]) for k in COTES[3:6]]; r['v'] = paris(r['m'], r['x']); r['p'] = [round(float(v), 3) for v in juste(r['m'])]
-                nouveaux += [dict(ligue=l, date=f'{date:%Y-%m-%d}', dom=x.dom, ext=x.ext, issue=v['i'], cote=v['c'], book='marché', juste=v['j'], proba=v['p'], envoi=UK(date, h)) for v in r['v'] if isinstance(h, str) and not cle]
+            if z: t = z['envoi']; k = dict(moy=z['moy'], buts=z['buts'], fr=z['fr'], fr_buts=z['fr_buts'])
+            else:
+                t = UK(date, h) if isinstance(h, str) else None; k = {}
+                if f is not None and f[COTES[:3]].notna().all():
+                    k = dict(moy=[float(f[v]) for v in COTES[:3]], buts=[float(f['Avg>2.5']), float(f['Avg<2.5'])] if f[['Avg>2.5','Avg<2.5']].notna().all() else None)
+            j = f'{t if t is not None else date:%Y-%m-%d}'
+            r = ligne(m, l, x.dom, x.ext, **k, fixes=pris.get((l, j, x.dom, x.ext))); r['i'] = fiche(d, x.dom, x.ext, date)
+            r['d'], r['t'], r['m'] = j, f'{t:%H:%M}' if t is not None else x.heure if isinstance(x.heure, str) else None, bool(k)
+            if j == f'{auj:%Y-%m-%d}':
+                envoi = t if t is not None else pd.Timestamp(f'{j} 12:00', tz='Europe/Paris')
+                nouveaux += [dict(ligue=l, date=j, dom=x.dom, ext=x.ext, type=c_['t'], choix=c_['k'], proba=c_['p'], cote=c_.get('c'), book=c_.get('b'), envoi=envoi) for c_ in r['c']]
             futurs.append(r)
         # derniers résultats, prédits comme avant le match (données antérieures au lundi de la semaine)
         rec = d[d.date > d.date.max() - pd.Timedelta(days=4)]
         for sem, g in rec.groupby(rec.date.dt.to_period('W')):
             mm = DixonColes().fit(d, sem.start_time, eq, pr)
             for x in g.itertuples():
-                r = ligne(mm, l, x.dom, x.ext); r['d'] = f'{x.date:%Y-%m-%d}'; r['r'] = [int(x.hg), int(x.ag)]; o = [getattr(x, k) for k in COTES[:6]]
-                r['v'] = paris(o[:3], o[3:]) if not pd.isna(o).any() else []; passes.append(r)
+                o = [getattr(x, k) for k in COTES[:3]]; r = ligne(mm, l, x.dom, x.ext, moy=None if pd.isna(o).any() else o)
+                r['d'] = f'{x.date:%Y-%m-%d}'; r['r'] = [int(x.hg), int(x.ag)]; r['c'] = [{**c_, 'g': gagne(c_['k'], x.hg, x.ag)} for c_ in r['c']]; passes.append(r)
     futurs.sort(key=lambda r: (r['d'], list(LIGUES).index(r['l']), r['t'] or '99')); passes.sort(key=lambda r: r['d'], reverse=True)
-    s = suivi.regler(suivi.inscrire(suivi.lire(), nouveaux, now), res); s.to_csv(suivi.FICHIER, index=False)
-    S = [{'l': x.ligue, 'd': x.date, 'h': NOM.get(x.dom, x.dom), 'a': NOM.get(x.ext, x.ext), 'i': int(x.issue), 'c': float(x.cote), 'b': x.book, 'j': float(x.juste), 's': x.statut, 'g': float(x.gain)} for x in s.sort_values('date', ascending=False, kind='stable').itertuples()]
+    s = suivi.regler(suivi.inscrire(s, nouveaux, now), res); s.to_csv(suivi.FICHIER, index=False)
+    S = [{'d': x.date, 'h': NOM.get(x.dom, x.dom), 'a': NOM.get(x.ext, x.ext), 't': x.type, 'n': MARCHES[x.choix][1].format(h=NOM.get(x.dom, x.dom), a=NOM.get(x.ext, x.ext)),
+          'p': float(x.proba), 'c': None if pd.isna(x.cote) else float(x.cote), 's': x.statut} for x in s.sort_values('date', ascending=False, kind='stable').itertuples()]
     D = {'maj': now.isoformat(timespec='minutes'), 'frais': frais, 'futurs': futurs, 'passes': passes, 'suivi': S}
     h = open(f'{ICI}/gabarit.html', encoding='utf-8').read().replace('/*DONNEES*/null', json.dumps(D, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c'))
     os.makedirs(f'{ICI}/site', exist_ok=True)
     open(f'{ICI}/site/index.html', 'w', encoding='utf-8').write(h)
-    print(len(futurs), 'à venir,', sum('m' in r for r in futurs), 'avec cotes,', len(passes), 'résultats,', len(S), 'paris fictifs,', len(h)//1024, 'Ko', frais)
+    print(len(futurs), 'à venir,', sum(r['m'] for r in futurs), 'avec cotes,', len(passes), 'résultats,', len(S), 'choix suivis,', len(h)//1024, 'Ko', frais)
 if __name__ == '__main__': main()
