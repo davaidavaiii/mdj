@@ -709,5 +709,2136 @@
 "fr_buts": null
 }
 ]
+},
+"cal": {
+"F1": {
+"le": "2026-12-29T12:10:32.988780+01:00",
+"matchs": [
+[
+"Brest",
+"Marseille",
+"2027-01-02T16:00:00Z"
+],
+[
+"Monaco",
+"Nice",
+"2027-01-02T20:00:00Z"
+],
+[
+"Toulouse",
+"Angers",
+"2027-01-02T20:00:00Z"
+],
+[
+"Lorient",
+"Auxerre",
+"2027-01-02T20:00:00Z"
+],
+[
+"Troyes",
+"Rennes",
+"2027-01-02T20:00:00Z"
+],
+[
+"Le Mans",
+"Lyon",
+"2027-01-03T14:00:00Z"
+],
+[
+"Paris FC",
+"Le Havre",
+"2027-01-03T16:15:00Z"
+],
+[
+"Lille",
+"Strasbourg",
+"2027-01-03T16:15:00Z"
+],
+[
+"Lens",
+"Paris SG",
+"2027-01-03T19:45:00Z"
+],
+[
+"Marseille",
+"Lille",
+"2027-01-15T19:45:00Z"
+],
+[
+"Angers",
+"Paris SG",
+"2027-01-16T16:15:00Z"
+],
+[
+"Auxerre",
+"Troyes",
+"2027-01-16T19:45:00Z"
+],
+[
+"Nice",
+"Le Havre",
+"2027-01-16T19:45:00Z"
+],
+[
+"Strasbourg",
+"Le Mans",
+"2027-01-16T19:45:00Z"
+],
+[
+"Rennes",
+"Lens",
+"2027-01-16T19:45:00Z"
+],
+[
+"Paris FC",
+"Toulouse",
+"2027-01-17T14:00:00Z"
+],
+[
+"Monaco",
+"Brest",
+"2027-01-17T16:15:00Z"
+],
+[
+"Lyon",
+"Lorient",
+"2027-01-17T19:45:00Z"
+]
+]
+},
+"E0": {
+"le": "2026-12-29T12:10:32.988780+01:00",
+"matchs": [
+[
+"Tottenham",
+"Brighton",
+"2026-12-29T19:30:00Z"
+],
+[
+"Hull",
+"Leeds",
+"2026-12-29T19:30:00Z"
+],
+[
+"Everton",
+"Man City",
+"2026-12-29T20:15:00Z"
+],
+[
+"Fulham",
+"Arsenal",
+"2026-12-30T19:30:00Z"
+],
+[
+"Crystal Palace",
+"Bournemouth",
+"2026-12-30T19:30:00Z"
+],
+[
+"Coventry",
+"Brentford",
+"2026-12-30T19:30:00Z"
+],
+[
+"Man United",
+"Sunderland",
+"2026-12-30T19:30:00Z"
+],
+[
+"Newcastle",
+"Nott'm Forest",
+"2026-12-30T19:30:00Z"
+],
+[
+"Aston Villa",
+"Liverpool",
+"2026-12-30T20:15:00Z"
+],
+[
+"Ipswich",
+"Chelsea",
+"2026-12-30T20:15:00Z"
+],
+[
+"Leeds",
+"Everton",
+"2027-01-01T20:00:00Z"
+],
+[
+"Brighton",
+"Man United",
+"2027-01-02T12:30:00Z"
+],
+[
+"Arsenal",
+"Ipswich",
+"2027-01-02T15:00:00Z"
+],
+[
+"Brentford",
+"Crystal Palace",
+"2027-01-02T15:00:00Z"
+],
+[
+"Liverpool",
+"Coventry",
+"2027-01-02T15:00:00Z"
+],
+[
+"Nott'm Forest",
+"Fulham",
+"2027-01-02T15:00:00Z"
+],
+[
+"Sunderland",
+"Hull",
+"2027-01-02T15:00:00Z"
+],
+[
+"Bournemouth",
+"Aston Villa",
+"2027-01-02T17:30:00Z"
+],
+[
+"Chelsea",
+"Newcastle",
+"2027-01-03T14:00:00Z"
+],
+[
+"Man City",
+"Tottenham",
+"2027-01-03T16:30:00Z"
+]
+]
+},
+"SP1": {
+"le": "2026-12-29T12:10:32.988780+01:00",
+"matchs": [
+[
+"Vallecano",
+"Ath Madrid",
+"2027-01-02T13:00:00Z"
+],
+[
+"Levante",
+"Valencia",
+"2027-01-02T15:15:00Z"
+],
+[
+"Sociedad",
+"Osasuna",
+"2027-01-02T17:30:00Z"
+],
+[
+"Espanol",
+"Barcelona",
+"2027-01-02T20:00:00Z"
+],
+[
+"Villarreal",
+"Sevilla",
+"2027-01-03T13:00:00Z"
+],
+[
+"Real Madrid",
+"Getafe",
+"2027-01-03T15:15:00Z"
+],
+[
+"Santander",
+"Ath Bilbao",
+"2027-01-03T17:30:00Z"
+],
+[
+"Malaga",
+"Elche",
+"2027-01-03T17:30:00Z"
+],
+[
+"Celta",
+"La Coruna",
+"2027-01-03T20:00:00Z"
+],
+[
+"Betis",
+"Alaves",
+"2027-01-04T20:00:00Z"
+],
+[
+"Elche",
+"Getafe",
+"2027-01-08T20:00:00Z"
+],
+[
+"Ath Madrid",
+"Santander",
+"2027-01-09T13:00:00Z"
+],
+[
+"La Coruna",
+"Vallecano",
+"2027-01-09T15:15:00Z"
+],
+[
+"Real Madrid",
+"Levante",
+"2027-01-09T20:00:00Z"
+],
+[
+"Alaves",
+"Sociedad",
+"2027-01-10T13:00:00Z"
+],
+[
+"Espanol",
+"Betis",
+"2027-01-10T15:15:00Z"
+],
+[
+"Valencia",
+"Malaga",
+"2027-01-10T15:15:00Z"
+],
+[
+"Ath Bilbao",
+"Villarreal",
+"2027-01-10T17:30:00Z"
+],
+[
+"Osasuna",
+"Barcelona",
+"2027-01-10T20:00:00Z"
+],
+[
+"Sevilla",
+"Celta",
+"2027-01-11T20:00:00Z"
+]
+]
+},
+"D1": {
+"le": "2026-12-29T12:10:32.988780+01:00",
+"matchs": [
+[
+"Dortmund",
+"Mainz",
+"2027-01-08T19:30:00Z"
+],
+[
+"FC Koln",
+"Freiburg",
+"2027-01-09T14:30:00Z"
+],
+[
+"Stuttgart",
+"Augsburg",
+"2027-01-09T14:30:00Z"
+],
+[
+"Ein Frankfurt",
+"Schalke 04",
+"2027-01-09T14:30:00Z"
+],
+[
+"Hoffenheim",
+"Elversberg",
+"2027-01-09T14:30:00Z"
+],
+[
+"Paderborn",
+"RB Leipzig",
+"2027-01-09T14:30:00Z"
+],
+[
+"M'gladbach",
+"Bayern Munich",
+"2027-01-09T17:30:00Z"
+],
+[
+"Werder Bremen",
+"Union Berlin",
+"2027-01-10T14:30:00Z"
+],
+[
+"Hamburg",
+"Leverkusen",
+"2027-01-10T16:30:00Z"
+],
+[
+"RB Leipzig",
+"Stuttgart",
+"2027-01-12T17:30:00Z"
+],
+[
+"FC Koln",
+"Dortmund",
+"2027-01-12T19:30:00Z"
+],
+[
+"Augsburg",
+"M'gladbach",
+"2027-01-12T19:30:00Z"
+],
+[
+"Mainz",
+"Hoffenheim",
+"2027-01-12T19:30:00Z"
+],
+[
+"Elversberg",
+"Ein Frankfurt",
+"2027-01-13T17:30:00Z"
+],
+[
+"Bayern Munich",
+"Leverkusen",
+"2027-01-13T19:30:00Z"
+],
+[
+"Freiburg",
+"Hamburg",
+"2027-01-13T19:30:00Z"
+],
+[
+"Union Berlin",
+"Paderborn",
+"2027-01-13T19:30:00Z"
+],
+[
+"Schalke 04",
+"Werder Bremen",
+"2027-01-14T19:30:00Z"
+]
+]
+},
+"I1": {
+"le": "2026-12-29T12:10:32.988780+01:00",
+"matchs": [
+[
+"Cagliari",
+"Genoa",
+"2027-01-02T11:30:00Z"
+],
+[
+"Fiorentina",
+"Lazio",
+"2027-01-02T14:00:00Z"
+],
+[
+"Torino",
+"Venezia",
+"2027-01-02T14:00:00Z"
+],
+[
+"Roma",
+"Frosinone",
+"2027-01-02T17:00:00Z"
+],
+[
+"Monza",
+"Milan",
+"2027-01-02T19:45:00Z"
+],
+[
+"Inter",
+"Sassuolo",
+"2027-01-03T11:30:00Z"
+],
+[
+"Udinese",
+"Atalanta",
+"2027-01-03T14:00:00Z"
+],
+[
+"Como",
+"Lecce",
+"2027-01-03T14:00:00Z"
+],
+[
+"Parma",
+"Napoli",
+"2027-01-03T17:00:00Z"
+],
+[
+"Bologna",
+"Juventus",
+"2027-01-03T19:45:00Z"
+],
+[
+"Venezia",
+"Roma",
+"2027-01-05T17:30:00Z"
+],
+[
+"Genoa",
+"Monza",
+"2027-01-05T17:30:00Z"
+],
+[
+"Milan",
+"Fiorentina",
+"2027-01-05T19:45:00Z"
+],
+[
+"Juventus",
+"Torino",
+"2027-01-06T11:30:00Z"
+],
+[
+"Frosinone",
+"Bologna",
+"2027-01-06T14:00:00Z"
+],
+[
+"Lecce",
+"Parma",
+"2027-01-06T14:00:00Z"
+],
+[
+"Atalanta",
+"Como",
+"2027-01-06T17:00:00Z"
+],
+[
+"Lazio",
+"Inter",
+"2027-01-06T19:45:00Z"
+],
+[
+"Sassuolo",
+"Udinese",
+"2027-01-07T17:30:00Z"
+],
+[
+"Napoli",
+"Cagliari",
+"2027-01-07T19:45:00Z"
+]
+]
+},
+"F2": {
+"le": "2026-12-29T12:10:32.988780+01:00",
+"matchs": [
+[
+"Dunkerque",
+"Boulogne",
+"2027-01-02T18:00:00Z"
+],
+[
+"Clermont",
+"Pau FC",
+"2027-01-02T18:00:00Z"
+],
+[
+"Dijon",
+"Nantes",
+"2027-01-02T18:00:00Z"
+],
+[
+"Grenoble",
+"Sochaux",
+"2027-01-02T18:00:00Z"
+],
+[
+"Montpellier",
+"Guingamp",
+"2027-01-02T18:00:00Z"
+],
+[
+"Rodez",
+"Red Star",
+"2027-01-02T18:00:00Z"
+],
+[
+"Annecy",
+"St Etienne",
+"2027-01-04T19:45:00Z"
+],
+[
+"Metz",
+"Nancy",
+"2027-01-04T19:45:00Z"
+],
+[
+"Reims",
+"Laval",
+"2027-01-04T19:45:00Z"
+]
+]
+},
+"E1": {
+"le": "2026-12-29T12:10:32.988780+01:00",
+"matchs": [
+[
+"Wrexham",
+"Blackburn",
+"2026-12-29T18:00:00Z"
+],
+[
+"Middlesbrough",
+"Bolton",
+"2026-12-29T19:45:00Z"
+],
+[
+"Bristol City",
+"Stoke",
+"2026-12-29T19:45:00Z"
+],
+[
+"Burnley",
+"Lincoln",
+"2026-12-29T19:45:00Z"
+],
+[
+"Norwich",
+"Charlton",
+"2026-12-29T19:45:00Z"
+],
+[
+"Derby",
+"Sheffield United",
+"2026-12-29T19:45:00Z"
+],
+[
+"Millwall",
+"Portsmouth",
+"2026-12-29T19:45:00Z"
+],
+[
+"West Brom",
+"Preston",
+"2026-12-29T19:45:00Z"
+],
+[
+"Swansea",
+"QPR",
+"2026-12-29T19:45:00Z"
+],
+[
+"Watford",
+"Wolves",
+"2026-12-29T19:45:00Z"
+],
+[
+"Birmingham",
+"Cardiff",
+"2026-12-29T20:00:00Z"
+],
+[
+"Southampton",
+"West Ham",
+"2026-12-29T20:15:00Z"
+],
+[
+"Millwall",
+"Wolves",
+"2027-01-01T12:30:00Z"
+],
+[
+"Birmingham",
+"Portsmouth",
+"2027-01-01T15:00:00Z"
+],
+[
+"Derby",
+"Blackburn",
+"2027-01-01T15:00:00Z"
+],
+[
+"Wrexham",
+"Bolton",
+"2027-01-01T15:00:00Z"
+],
+[
+"Bristol City",
+"West Ham",
+"2027-01-01T15:00:00Z"
+],
+[
+"Southampton",
+"Cardiff",
+"2027-01-01T15:00:00Z"
+],
+[
+"Swansea",
+"Charlton",
+"2027-01-01T15:00:00Z"
+],
+[
+"Norwich",
+"Lincoln",
+"2027-01-01T15:00:00Z"
+],
+[
+"Middlesbrough",
+"Preston",
+"2027-01-01T15:00:00Z"
+],
+[
+"Watford",
+"QPR",
+"2027-01-01T15:00:00Z"
+],
+[
+"West Brom",
+"Stoke",
+"2027-01-01T15:00:00Z"
+],
+[
+"Burnley",
+"Sheffield United",
+"2027-01-01T17:30:00Z"
+]
+]
+},
+"SP2": {
+"le": "2026-12-29T12:10:32.988780+01:00",
+"matchs": [
+[
+"Eibar",
+"Sociedad B",
+"2027-01-02T13:00:00Z"
+],
+[
+"Girona",
+"Sabadell",
+"2027-01-02T15:15:00Z"
+],
+[
+"Valladolid",
+"Burgos",
+"2027-01-02T17:30:00Z"
+],
+[
+"Granada",
+"Almeria",
+"2027-01-02T20:00:00Z"
+],
+[
+"Cordoba",
+"Andorra",
+"2027-01-03T13:00:00Z"
+],
+[
+"Cadiz",
+"Albacete",
+"2027-01-03T15:15:00Z"
+],
+[
+"Oviedo",
+"Castellon",
+"2027-01-03T17:30:00Z"
+],
+[
+"Las Palmas",
+"Tenerife",
+"2027-01-03T17:30:00Z"
+],
+[
+"Mallorca",
+"Sp Gijon",
+"2027-01-03T20:00:00Z"
+],
+[
+"Leganes",
+"Celta B",
+"2027-01-04T18:00:00Z"
+],
+[
+"Eldense",
+"Ceuta",
+"2027-01-04T20:00:00Z"
+]
+]
+},
+"D2": {
+"le": "2026-12-29T12:10:32.988780+01:00",
+"matchs": [
+[
+"Bielefeld",
+"Hannover",
+"2027-01-15T17:30:00Z"
+],
+[
+"Greuther Furth",
+"Karlsruhe",
+"2027-01-15T17:30:00Z"
+],
+[
+"Magdeburg",
+"Heidenheim",
+"2027-01-16T12:00:00Z"
+],
+[
+"Braunschweig",
+"St Pauli",
+"2027-01-16T12:00:00Z"
+],
+[
+"Holstein Kiel",
+"Bochum",
+"2027-01-16T12:00:00Z"
+],
+[
+"Hertha",
+"Nurnberg",
+"2027-01-16T19:30:00Z"
+],
+[
+"Kaiserslautern",
+"Cottbus",
+"2027-01-17T12:30:00Z"
+],
+[
+"Osnabruck",
+"Darmstadt",
+"2027-01-17T12:30:00Z"
+]
+]
+},
+"I2": {
+"le": "2026-12-29T12:10:32.988780+01:00",
+"matchs": [
+[
+"Sudtirol",
+"Benevento",
+"2027-01-09T14:00:00Z"
+],
+[
+"Mantova",
+"Carrarese",
+"2027-01-09T14:00:00Z"
+],
+[
+"Cesena",
+"Modena",
+"2027-01-09T14:00:00Z"
+],
+[
+"Padova",
+"Cremonese",
+"2027-01-09T14:00:00Z"
+],
+[
+"Juve Stabia",
+"Sampdoria",
+"2027-01-09T14:00:00Z"
+],
+[
+"Vicenza",
+"Virtus Entella",
+"2027-01-09T14:00:00Z"
+],
+[
+"Palermo",
+"Empoli",
+"2027-01-09T16:15:00Z"
+],
+[
+"Arezzo",
+"Verona",
+"2027-01-09T18:30:00Z"
+],
+[
+"Ascoli",
+"Catanzaro",
+"2027-01-10T14:00:00Z"
+],
+[
+"Pisa",
+"Avellino",
+"2027-01-10T16:15:00Z"
+]
+]
+},
+"N1": {
+"le": "2026-12-29T12:10:32.988780+01:00",
+"matchs": [
+[
+"Twente",
+"For Sittard",
+"2027-01-08T19:00:00Z"
+],
+[
+"Sparta Rotterdam",
+"Excelsior",
+"2027-01-09T15:30:00Z"
+],
+[
+"Zwolle",
+"Utrecht",
+"2027-01-09T17:45:00Z"
+],
+[
+"Willem II",
+"Ajax",
+"2027-01-09T19:00:00Z"
+],
+[
+"AZ Alkmaar",
+"Heerenveen",
+"2027-01-09T20:00:00Z"
+],
+[
+"Nijmegen",
+"Cambuur",
+"2027-01-10T11:15:00Z"
+],
+[
+"Den Haag",
+"Telstar",
+"2027-01-10T13:30:00Z"
+],
+[
+"Feyenoord",
+"PSV Eindhoven",
+"2027-01-10T13:30:00Z"
+],
+[
+"Groningen",
+"Go Ahead Eagles",
+"2027-01-10T15:45:00Z"
+]
+]
+},
+"P1": {
+"le": "2026-12-29T12:10:32.988780+01:00",
+"matchs": [
+[
+"Casa Pia",
+"Famalicao",
+"2026-12-29T18:45:00Z"
+],
+[
+"Benfica",
+"Sp Lisbon",
+"2026-12-29T20:45:00Z"
+],
+[
+"Estoril",
+"Alverca",
+"2026-12-30T20:15:00Z"
+],
+[
+"Sp Lisbon",
+"Santa Clara",
+"2027-01-02T20:30:00Z"
+],
+[
+"Moreirense",
+"Academico Viseu",
+"2027-01-03T15:30:00Z"
+],
+[
+"Guimaraes",
+"Rio Ave",
+"2027-01-03T20:30:00Z"
+],
+[
+"Estoril",
+"Maritimo",
+"2027-01-04T20:15:00Z"
+]
+]
+},
+"B1": {
+"le": "2026-12-29T12:10:32.988780+01:00",
+"matchs": [
+[
+"Beveren",
+"Club Brugge",
+"2027-01-15T19:45:00Z"
+],
+[
+"Lommel SK",
+"Anderlecht",
+"2027-01-16T15:00:00Z"
+],
+[
+"St. Gilloise",
+"RAAL La Louviere",
+"2027-01-16T17:15:00Z"
+],
+[
+"Westerlo",
+"Kortrijk",
+"2027-01-16T19:45:00Z"
+],
+[
+"Antwerp",
+"Mechelen",
+"2027-01-16T19:45:00Z"
+],
+[
+"Charleroi",
+"Gent",
+"2027-01-17T17:30:00Z"
+],
+[
+"Waregem",
+"Oud-Heverlee Leuven",
+"2027-01-17T18:15:00Z"
+]
+]
+},
+"T1": {
+"le": "2026-12-29T12:10:32.988780+01:00",
+"matchs": [
+[
+"Gaziantep",
+"Galatasaray",
+"2027-01-15T17:00:00Z"
+],
+[
+"Corum",
+"Konyaspor",
+"2027-01-16T13:00:00Z"
+],
+[
+"Fenerbahce",
+"Amedspor",
+"2027-01-16T16:00:00Z"
+],
+[
+"Rizespor",
+"Genclerbirligi",
+"2027-01-17T10:30:00Z"
+],
+[
+"Kocaelispor",
+"Kasimpasa",
+"2027-01-17T10:30:00Z"
+],
+[
+"Alanyaspor",
+"Buyuksehyr",
+"2027-01-17T13:00:00Z"
+],
+[
+"Erzurumspor",
+"Trabzonspor",
+"2027-01-17T13:00:00Z"
+],
+[
+"Eyupspor",
+"Samsunspor",
+"2027-01-17T13:00:00Z"
+],
+[
+"Goztep",
+"Besiktas",
+"2027-01-17T16:00:00Z"
+]
+]
+},
+"G1": {
+"le": "2026-12-29T12:10:32.988780+01:00",
+"matchs": []
+},
+"SC0": {
+"le": "2026-12-29T12:10:32.988780+01:00",
+"matchs": [
+[
+"Aberdeen",
+"Motherwell",
+"2026-12-30T19:45:00Z"
+],
+[
+"Dundee United",
+"Celtic",
+"2026-12-30T19:45:00Z"
+],
+[
+"Rangers",
+"Dundee",
+"2026-12-30T19:45:00Z"
+],
+[
+"Kilmarnock",
+"Falkirk",
+"2026-12-30T19:45:00Z"
+],
+[
+"St Johnstone",
+"Hearts",
+"2026-12-30T19:45:00Z"
+],
+[
+"Hibernian",
+"St Mirren",
+"2026-12-30T19:45:00Z"
+],
+[
+"Dundee",
+"Dundee United",
+"2027-01-02T12:30:00Z"
+],
+[
+"Falkirk",
+"Hibernian",
+"2027-01-02T15:00:00Z"
+],
+[
+"Hearts",
+"Kilmarnock",
+"2027-01-02T15:00:00Z"
+],
+[
+"Motherwell",
+"St Johnstone",
+"2027-01-02T15:00:00Z"
+],
+[
+"Rangers",
+"Celtic",
+"2027-01-03T12:00:00Z"
+],
+[
+"St Mirren",
+"Aberdeen",
+"2027-01-03T14:30:00Z"
+]
+]
+}
+},
+"E1": {
+"le": "2026-12-29T12:10:32.988780+01:00",
+"matchs": [
+{
+"dom": "Wrexham",
+"ext": "Blackburn",
+"envoi": "2026-12-29T18:00:00Z",
+"moy": [
+1.8020000000000003,
+3.5,
+4.4799999999999995
+],
+"fr": [
+[
+1.74,
+"Betclic"
+],
+[
+3.43,
+"Betclic"
+],
+[
+4.3,
+"Betclic"
+]
+],
+"buts": [
+2.0566666666666666,
+1.7333333333333332
+],
+"fr_buts": [
+[
+1.85,
+"PMU"
+],
+[
+1.68,
+"PMU"
+]
+]
+},
+{
+"dom": "Middlesbrough",
+"ext": "Bolton",
+"envoi": "2026-12-29T19:45:00Z",
+"moy": [
+1.384,
+5.090000000000001,
+6.974000000000001
+],
+"fr": [
+[
+1.36,
+"Betclic"
+],
+[
+4.9,
+"PMU"
+],
+[
+7.5,
+"PMU"
+]
+],
+"buts": null,
+"fr_buts": null
+},
+{
+"dom": "Bristol City",
+"ext": "Stoke",
+"envoi": "2026-12-29T19:45:00Z",
+"moy": [
+3.066,
+3.314,
+2.304
+],
+"fr": [
+[
+2.97,
+"Betclic"
+],
+[
+3.25,
+"Betclic"
+],
+[
+2.2,
+"Betclic"
+]
+],
+"buts": [
+2.033333333333333,
+1.7433333333333334
+],
+"fr_buts": [
+[
+1.88,
+"PMU"
+],
+[
+1.64,
+"PMU"
+]
+]
+},
+{
+"dom": "Burnley",
+"ext": "Lincoln",
+"envoi": "2026-12-29T19:45:00Z",
+"moy": [
+2.226,
+3.318,
+3.2
+],
+"fr": [
+[
+2.12,
+"Betclic"
+],
+[
+3.27,
+"Betclic"
+],
+[
+3.1,
+"Betclic"
+]
+],
+"buts": [
+1.895,
+1.895
+],
+"fr_buts": [
+[
+1.73,
+"PMU"
+],
+[
+1.79,
+"PMU"
+]
+]
+},
+{
+"dom": "Norwich",
+"ext": "Charlton",
+"envoi": "2026-12-29T19:45:00Z",
+"moy": [
+1.5339999999999998,
+4.327999999999999,
+5.506
+],
+"fr": [
+[
+1.49,
+"Betclic"
+],
+[
+4.2,
+"Betclic"
+],
+[
+5.4,
+"PMU"
+]
+],
+"buts": [
+1.61,
+2.263333333333333
+],
+"fr_buts": [
+[
+1.48,
+"PMU"
+],
+[
+2.18,
+"PMU"
+]
+]
+},
+{
+"dom": "Derby",
+"ext": "Sheffield United",
+"envoi": "2026-12-29T19:45:00Z",
+"moy": [
+3.268,
+3.2299999999999995,
+2.2300000000000004
+],
+"fr": [
+[
+3.15,
+"Betclic"
+],
+[
+3.23,
+"Betclic"
+],
+[
+2.12,
+"Betclic"
+]
+],
+"buts": [
+2.01,
+1.7666666666666666
+],
+"fr_buts": [
+[
+1.83,
+"PMU"
+],
+[
+1.7,
+"PMU"
+]
+]
+},
+{
+"dom": "Millwall",
+"ext": "Portsmouth",
+"envoi": "2026-12-29T19:45:00Z",
+"moy": [
+1.888,
+3.4240000000000004,
+4.078
+],
+"fr": [
+[
+1.87,
+"PMU"
+],
+[
+3.4,
+"Betclic"
+],
+[
+4.0,
+"Betclic"
+]
+],
+"buts": [
+2.0366666666666666,
+1.7466666666666668
+],
+"fr_buts": [
+[
+1.83,
+"PMU"
+],
+[
+1.68,
+"PMU"
+]
+]
+},
+{
+"dom": "West Brom",
+"ext": "Preston",
+"envoi": "2026-12-29T19:45:00Z",
+"moy": [
+1.418,
+4.582,
+7.008
+],
+"fr": [
+[
+1.38,
+"Betclic"
+],
+[
+4.5,
+"Betclic"
+],
+[
+7.0,
+"PMU"
+]
+],
+"buts": [
+1.7,
+2.1033333333333335
+],
+"fr_buts": [
+[
+1.6,
+"PMU"
+],
+[
+1.95,
+"PMU"
+]
+]
+},
+{
+"dom": "Swansea",
+"ext": "QPR",
+"envoi": "2026-12-29T19:45:00Z",
+"moy": [
+1.9759999999999998,
+3.6439999999999997,
+3.526
+],
+"fr": [
+[
+1.96,
+"Betclic"
+],
+[
+3.55,
+"Betclic"
+],
+[
+3.25,
+"Betclic"
+]
+],
+"buts": [
+1.6300000000000001,
+2.223333333333333
+],
+"fr_buts": [
+[
+1.62,
+"PMU"
+],
+[
+1.93,
+"PMU"
+]
+]
+},
+{
+"dom": "Watford",
+"ext": "Wolves",
+"envoi": "2026-12-29T19:45:00Z",
+"moy": [
+4.814,
+4.112,
+1.634
+],
+"fr": [
+[
+4.75,
+"PMU"
+],
+[
+4.0,
+"Betclic"
+],
+[
+1.57,
+"Betclic"
+]
+],
+"buts": [
+1.6499999999999997,
+2.1833333333333336
+],
+"fr_buts": [
+[
+1.56,
+"PMU"
+],
+[
+2.0,
+"PMU"
+]
+]
+},
+{
+"dom": "Birmingham",
+"ext": "Cardiff",
+"envoi": "2026-12-29T20:00:00Z",
+"moy": [
+1.904,
+4.1,
+3.402
+],
+"fr": [
+[
+1.83,
+"Betclic"
+],
+[
+4.05,
+"Betclic"
+],
+[
+3.55,
+"PMU"
+]
+],
+"buts": null,
+"fr_buts": null
+},
+{
+"dom": "Southampton",
+"ext": "West Ham",
+"envoi": "2026-12-29T20:15:00Z",
+"moy": [
+2.518,
+3.6439999999999997,
+2.542
+],
+"fr": [
+[
+2.48,
+"Betclic"
+],
+[
+3.63,
+"Betclic"
+],
+[
+2.37,
+"Betclic"
+]
+],
+"buts": null,
+"fr_buts": [
+[
+1.48,
+"PMU"
+],
+[
+2.18,
+"PMU"
+]
+]
+},
+{
+"dom": "Millwall",
+"ext": "Wolves",
+"envoi": "2027-01-01T12:30:00Z",
+"moy": [
+4.1825,
+3.6725000000000003,
+1.7850000000000001
+],
+"fr": [
+[
+3.95,
+"Betclic"
+],
+[
+3.5,
+"Unibet"
+],
+[
+1.81,
+"PMU"
+]
+],
+"buts": [
+1.8133333333333335,
+1.95
+],
+"fr_buts": [
+[
+1.62,
+"PMU"
+],
+[
+1.93,
+"PMU"
+]
+]
+},
+{
+"dom": "Birmingham",
+"ext": "Portsmouth",
+"envoi": "2027-01-01T15:00:00Z",
+"moy": [
+1.7675,
+3.4625000000000004,
+4.6425
+],
+"fr": [
+[
+1.71,
+"PMU"
+],
+[
+3.35,
+"PMU"
+],
+[
+4.5,
+"Unibet"
+]
+],
+"buts": [
+2.0833333333333335,
+1.7133333333333332
+],
+"fr_buts": [
+[
+1.79,
+"PMU"
+],
+[
+1.73,
+"PMU"
+]
+]
+},
+{
+"dom": "Derby",
+"ext": "Blackburn",
+"envoi": "2027-01-01T15:00:00Z",
+"moy": [
+2.1425,
+3.3774999999999995,
+3.2525
+],
+"fr": [
+[
+2.2,
+"PMU"
+],
+[
+3.2,
+"Winamax"
+],
+[
+3.2,
+"Unibet"
+]
+],
+"buts": [
+1.8933333333333333,
+1.8666666666666665
+],
+"fr_buts": [
+[
+1.8,
+"PMU"
+],
+[
+1.72,
+"PMU"
+]
+]
+},
+{
+"dom": "Bristol City",
+"ext": "West Ham",
+"envoi": "2027-01-01T15:00:00Z",
+"moy": [
+4.824999999999999,
+3.88,
+1.65
+],
+"fr": [
+[
+4.6,
+"Unibet"
+],
+[
+3.65,
+"Betclic"
+],
+[
+1.64,
+"PMU"
+]
+],
+"buts": [
+1.78,
+1.99
+],
+"fr_buts": [
+[
+1.56,
+"PMU"
+],
+[
+2.02,
+"PMU"
+]
+]
+},
+{
+"dom": "Southampton",
+"ext": "Cardiff",
+"envoi": "2027-01-01T15:00:00Z",
+"moy": [
+1.7933333333333332,
+4.066666666666666,
+3.7099999999999995
+],
+"fr": [
+[
+1.7,
+"PMU"
+],
+[
+3.85,
+"PMU"
+],
+[
+3.6,
+"Unibet"
+]
+],
+"buts": null,
+"fr_buts": null
+},
+{
+"dom": "Swansea",
+"ext": "Charlton",
+"envoi": "2027-01-01T15:00:00Z",
+"moy": [
+1.6499999999999997,
+3.8666666666666667,
+4.846666666666667
+],
+"fr": [
+[
+1.55,
+"Betclic"
+],
+[
+3.7,
+"PMU"
+],
+[
+4.8,
+"PMU"
+]
+],
+"buts": null,
+"fr_buts": [
+[
+1.63,
+"PMU"
+],
+[
+1.91,
+"PMU"
+]
+]
+},
+{
+"dom": "Norwich",
+"ext": "Lincoln",
+"envoi": "2027-01-01T15:00:00Z",
+"moy": [
+1.58,
+4.0875,
+5.1675
+],
+"fr": [
+[
+1.49,
+"Betclic"
+],
+[
+3.95,
+"PMU"
+],
+[
+5.2,
+"PMU"
+]
+],
+"buts": [
+1.6433333333333333,
+2.1966666666666668
+],
+"fr_buts": [
+[
+1.5,
+"PMU"
+],
+[
+2.14,
+"PMU"
+]
+]
+},
+{
+"dom": "Middlesbrough",
+"ext": "Preston",
+"envoi": "2027-01-01T15:00:00Z",
+"moy": [
+1.2075,
+6.324999999999999,
+11.55
+],
+"fr": [
+[
+1.18,
+"Winamax"
+],
+[
+6.0,
+"PMU"
+],
+[
+10.5,
+"PMU"
+]
+],
+"buts": null,
+"fr_buts": null
+},
+{
+"dom": "Watford",
+"ext": "QPR",
+"envoi": "2027-01-01T15:00:00Z",
+"moy": [
+3.3733333333333335,
+3.513333333333333,
+2.0533333333333332
+],
+"fr": [
+[
+3.3,
+"PMU"
+],
+[
+3.35,
+"PMU"
+],
+[
+1.89,
+"PMU"
+]
+],
+"buts": [
+1.8133333333333335,
+1.95
+],
+"fr_buts": [
+[
+1.62,
+"PMU"
+],
+[
+1.93,
+"PMU"
+]
+]
+},
+{
+"dom": "West Brom",
+"ext": "Stoke",
+"envoi": "2027-01-01T15:00:00Z",
+"moy": [
+1.8433333333333335,
+3.373333333333333,
+4.3500000000000005
+],
+"fr": [
+[
+1.81,
+"PMU"
+],
+[
+3.2,
+"PMU"
+],
+[
+4.15,
+"Betclic"
+]
+],
+"buts": [
+2.31,
+1.5866666666666667
+],
+"fr_buts": [
+[
+1.92,
+"PMU"
+],
+[
+1.63,
+"PMU"
+]
+]
+}
+]
+},
+"P1": {
+"le": "2026-12-29T12:10:32.988780+01:00",
+"matchs": [
+{
+"dom": "Casa Pia",
+"ext": "Famalicao",
+"envoi": "2026-12-29T18:45:00Z",
+"moy": [
+2.815,
+3.12,
+2.5425
+],
+"fr": [
+[
+2.82,
+"Betclic"
+],
+[
+3.25,
+"Betclic"
+],
+[
+2.4,
+"Winamax"
+]
+],
+"buts": null,
+"fr_buts": [
+[
+1.93,
+"PMU"
+],
+[
+1.62,
+"PMU"
+]
+]
+},
+{
+"dom": "Benfica",
+"ext": "Sp Lisbon",
+"envoi": "2026-12-29T20:45:00Z",
+"moy": [
+1.66,
+3.8875,
+4.8225
+],
+"fr": [
+[
+1.63,
+"Betclic"
+],
+[
+3.98,
+"Betclic"
+],
+[
+4.6,
+"Betclic"
+]
+],
+"buts": null,
+"fr_buts": [
+[
+1.42,
+"PMU"
+],
+[
+2.32,
+"PMU"
+]
+]
+},
+{
+"dom": "Estoril",
+"ext": "Alverca",
+"envoi": "2026-12-30T20:15:00Z",
+"moy": [
+2.5124999999999997,
+3.3075,
+2.6900000000000004
+],
+"fr": [
+[
+2.43,
+"PMU"
+],
+[
+3.28,
+"Betclic"
+],
+[
+2.62,
+"Betclic"
+]
+],
+"buts": [
+1.8433333333333335,
+1.9333333333333333
+],
+"fr_buts": [
+[
+1.75,
+"PMU"
+],
+[
+1.77,
+"PMU"
+]
+]
+},
+{
+"dom": "Sp Lisbon",
+"ext": "Santa Clara",
+"envoi": "2027-01-02T20:30:00Z",
+"moy": [
+1.2566666666666666,
+5.183333333333334,
+10.15
+],
+"fr": [
+[
+1.25,
+"Winamax"
+],
+[
+5.4,
+"Winamax"
+],
+[
+9.5,
+"Betclic"
+]
+],
+"buts": null,
+"fr_buts": [
+[
+1.51,
+"PMU"
+],
+[
+2.08,
+"PMU"
+]
+]
+},
+{
+"dom": "Moreirense",
+"ext": "Academico Viseu",
+"envoi": "2027-01-03T15:30:00Z",
+"moy": [
+2.55,
+3.13,
+2.76
+],
+"fr": [
+[
+2.57,
+"Betclic"
+],
+[
+3.2,
+"Winamax"
+],
+[
+2.55,
+"NetBet"
+]
+],
+"buts": null,
+"fr_buts": [
+[
+1.89,
+"PMU"
+],
+[
+1.64,
+"PMU"
+]
+]
+},
+{
+"dom": "Guimaraes",
+"ext": "Rio Ave",
+"envoi": "2027-01-03T20:30:00Z",
+"moy": [
+1.5375,
+4.1125,
+5.4325
+],
+"fr": [
+[
+1.52,
+"Winamax"
+],
+[
+4.1,
+"PMU"
+],
+[
+5.75,
+"PMU"
+]
+],
+"buts": null,
+"fr_buts": [
+[
+1.57,
+"PMU"
+],
+[
+2.0,
+"PMU"
+]
+]
+},
+{
+"dom": "Estoril",
+"ext": "Maritimo",
+"envoi": "2027-01-04T20:15:00Z",
+"moy": [
+2.06,
+3.283333333333333,
+3.4566666666666666
+],
+"fr": [
+[
+1.98,
+"Winamax"
+],
+[
+3.35,
+"Winamax"
+],
+[
+3.4,
+"Betclic"
+]
+],
+"buts": null,
+"fr_buts": [
+[
+1.85,
+"PMU"
+],
+[
+1.67,
+"PMU"
+]
+]
+}
+]
 }
 }

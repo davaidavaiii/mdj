@@ -5,3 +5,31 @@ pris_le,ligue,date,dom,ext,type,choix,proba,cote,book,statut
 2026-12-29 11:19,E0,2026-12-29,Tottenham,Brighton,B,O15,0.783,,,attente
 2026-12-29 11:19,E0,2026-12-29,Everton,Man City,R,2,0.602,1.57,Unibet,attente
 2026-12-29 11:19,E0,2026-12-29,Everton,Man City,B,O25,0.605,1.48,PMU,attente
+2026-12-29 12:10,E1,2026-12-29,Wrexham,Blackburn,R,1N,0.798,,,attente
+2026-12-29 12:10,E1,2026-12-29,Wrexham,Blackburn,B,U35,0.761,,,attente
+2026-12-29 12:10,E1,2026-12-29,West Brom,Preston,R,1,0.685,1.38,Betclic,attente
+2026-12-29 12:10,E1,2026-12-29,West Brom,Preston,B,O15,0.791,,,attente
+2026-12-29 12:10,E1,2026-12-29,Derby,Sheffield United,R,N2,0.715,,,attente
+2026-12-29 12:10,E1,2026-12-29,Derby,Sheffield United,B,U35,0.752,,,attente
+2026-12-29 12:10,E1,2026-12-29,Swansea,QPR,R,1N,0.738,,,attente
+2026-12-29 12:10,E1,2026-12-29,Swansea,QPR,B,O25,0.583,1.62,PMU,attente
+2026-12-29 12:10,E1,2026-12-29,Watford,Wolves,R,2,0.592,1.57,Betclic,attente
+2026-12-29 12:10,E1,2026-12-29,Watford,Wolves,B,O15,0.803,,,attente
+2026-12-29 12:10,E1,2026-12-29,Norwich,Charlton,R,1,0.632,1.49,Betclic,attente
+2026-12-29 12:10,E1,2026-12-29,Norwich,Charlton,B,O25,0.592,1.48,PMU,attente
+2026-12-29 12:10,E1,2026-12-29,Burnley,Lincoln,R,1N,0.709,,,attente
+2026-12-29 12:10,E1,2026-12-29,Burnley,Lincoln,B,O15,0.749,,,attente
+2026-12-29 12:10,E1,2026-12-29,Birmingham,Cardiff,R,1N,0.728,,,attente
+2026-12-29 12:10,E1,2026-12-29,Birmingham,Cardiff,B,O25,0.676,,,attente
+2026-12-29 12:10,E1,2026-12-29,Middlesbrough,Bolton,R,1,0.704,1.36,Betclic,attente
+2026-12-29 12:10,E1,2026-12-29,Middlesbrough,Bolton,B,O25,0.647,,,attente
+2026-12-29 12:10,E1,2026-12-29,Bristol City,Stoke,R,N2,0.695,,,attente
+2026-12-29 12:10,E1,2026-12-29,Bristol City,Stoke,B,U35,0.757,,,attente
+2026-12-29 12:10,E1,2026-12-29,Millwall,Portsmouth,R,1N,0.777,,,attente
+2026-12-29 12:10,E1,2026-12-29,Millwall,Portsmouth,B,U35,0.757,,,attente
+2026-12-29 12:10,E1,2026-12-29,Southampton,West Ham,R,1N,0.629,,,attente
+2026-12-29 12:10,E1,2026-12-29,Southampton,West Ham,B,O25,0.614,1.48,PMU,attente
+2026-12-29 12:10,P1,2026-12-29,Casa Pia,Famalicao,R,N2,0.668,,,attente
+2026-12-29 12:10,P1,2026-12-29,Casa Pia,Famalicao,B,U35,0.807,,,attente
+2026-12-29 12:10,P1,2026-12-29,Benfica,Sp Lisbon,R,1,0.581,1.63,Betclic,attente
+2026-12-29 12:10,P1,2026-12-29,Benfica,Sp Lisbon,B,O25,0.607,1.42,PMU,attente
