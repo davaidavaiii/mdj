@@ -33,8 +33,20 @@ if __name__ == '__main__':
     t['zj'] = t.zr & t.zb; print('MÊME MATCH (résultat + buts) : annoncé %.1f%%, réussi %.1f%%, simple multiplication %.1f%%' % (100*t.pj.mean(), 100*t.zj.mean(), 100*(t.pr*t.pb).mean()))
     print(t.groupby(pd.cut(t.pj, [0,.4,.45,.5,.55,.6,1])).agg(annonce=('pj','mean'), multiplie=('pr', lambda x: (x*t.loc[x.index,'pb']).mean()), reussi=('zj','mean'), n=('zj','size')).round(3))
     # combinés : le choix le plus sûr de chaque match, puis les n meilleurs du jour
-    t['p'] = t[['pr','pb']].max(axis=1); t['z'] = np.where(t.pr >= t.pb, t.zr, t.zb).astype(bool)
+    t = t.reset_index(drop=True); t['p'] = t[['pr','pb']].max(axis=1); t['z'] = np.where(t.pr >= t.pb, t.zr, t.zb).astype(bool)
     print('COMBINÉS (une sélection par match, les plus sûres du jour, 5 ligues réunies)')
     for n in (2, 3, 4, 5):
         g = [x.nlargest(n, 'p') for _, x in t.groupby('jour') if len(x) >= n]
         a, r = np.array([x.p.prod() for x in g]), np.array([x.z.all() for x in g]); print(f'  {n} sélections : {len(g)} jours, annoncé {a.mean():.1%}, réussi {r.mean():.1%} ± {1.96*r.std()/len(r)**.5:.1%}')
+    print('AVEC MYMATCH (résultat + buts du même match)')
+    for nom, mm, seuls in (('1 MyMatch + 1 pari', 1, 1), ('1 MyMatch + 2 paris', 1, 2), ('2 MyMatch', 2, 0), ('3 sélections, le plus sûr des deux types', 0, 3)):
+        P, Z = [], []
+        for _, x in t.groupby('jour'):
+            if len(x) < max(mm+seuls, 2) or (seuls == 3 and len(x) < 3): continue
+            def un(k):  # le MyMatch k et les paris simples les plus sûrs des autres matchs
+                o = x.drop(k).nlargest(seuls if mm else 1, 'p'); return x.pj[k]*o.p.prod(), x.zj[k] and o.z.all()
+            if mm == 2: o = x.nlargest(2, 'pj'); r = (o.pj.prod(), o.zj.all())
+            else: r = max((un(k) for k in x.index), key=lambda v: v[0])
+            if seuls == 3: o = x.nlargest(3, 'p'); r = max(r, (o.p.prod(), o.z.all()), key=lambda v: v[0])
+            P.append(r[0]); Z.append(bool(r[1]))
+        print(f'  {nom} : {len(P)} jours, annoncé {np.mean(P):.1%}, réussi {np.mean(Z):.1%} ± {1.96*np.std(Z)/len(Z)**.5:.1%}')
