@@ -1,1 +1,7 @@
 pris_le,ligue,date,dom,ext,type,choix,proba,cote,book,statut
+2026-12-29 11:19,E0,2026-12-29,Hull,Leeds,R,N2,0.805,,,attente
+2026-12-29 11:19,E0,2026-12-29,Hull,Leeds,B,U35,0.754,,,attente
+2026-12-29 11:19,E0,2026-12-29,Tottenham,Brighton,R,N2,0.704,,,attente
+2026-12-29 11:19,E0,2026-12-29,Tottenham,Brighton,B,O15,0.783,,,attente
+2026-12-29 11:19,E0,2026-12-29,Everton,Man City,R,2,0.602,1.57,Unibet,attente
+2026-12-29 11:19,E0,2026-12-29,Everton,Man City,B,O25,0.605,1.48,PMU,attente
