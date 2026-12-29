@@ -66,7 +66,7 @@ const F=D.futurs.filter(m=>m.d>=auj),J=[...new Set(F.map(m=>m.d))];if(!J.include
 F.forEach((m,i)=>{m.id=i;m.fini=m.d==auj&&m.t&&m.t<=heure;m.top=m.c[0].p>=m.c[1].p?0:1});
 let sel=F.some(m=>m.d==auj)?auj:(J[1]||auj),lig='',tri=0,vue='matchs',pris=[],msg='';
 const mail=n=>{const[a,b]=K[n]||['888','fff'];return`<svg class="mail" viewBox="0 0 46 42" aria-hidden="true"><g stroke="#00000055" stroke-width="1.2" stroke-linejoin="round"><path fill="#${b}" d="M15 3 5 8 1 20l9 3 3-7zM31 3l10 5 4 12-9 3-3-7z"/><path fill="#${a}" d="M15 3q8 7 16 0l5 4-2 14v18H12V21L10 7z"/></g></svg>`};
-const cote=c=>c.c?`Cote ${nb(c.c)} chez ${E(c.b)}${c.c*c.p>1?', bon prix':''}`:`Cote minimale ${nb(1/c.p)}`;
+const cote=c=>c.c?`Cote ${nb(c.c)} chez ${E(c.b)}${c.c*c.p>1?', bon prix':`, minimum ${nb(1/c.p)}`}`:`Cote minimale ${nb(1/c.p)}`;
 const eqs=(m,c)=>`<div class="eq"><div>${mail(m.h)}${E(m.h)}</div>${c}<div>${mail(m.a)}${E(m.a)}</div></div>`;
 const barre=m=>`<div class="bar" aria-hidden="true">${m.p.map(p=>`<i style="width:${p*100}%"></i>`).join('')}</div><div class="leg"><span>${E(m.h)} <b>${pc(m.p[0])}</b></span><span>Nul <b>${pc(m.p[1])}</b></span><span>${E(m.a)} <b>${pc(m.p[2])}</b></span></div>`;
 const pick=(c,top)=>`<div class="pick${top?' top':''}"><div><small>${top?c.p<.65?'Le meilleur choix, mais risqué':'À jouer en premier':'Deuxième choix'}</small><div class="t">${E(c.n)}</div><small>${cote(c)}</small></div><b>${pc(c.p)}</b></div>`;
