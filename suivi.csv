@@ -33,3 +33,31 @@ pris_le,ligue,date,dom,ext,type,choix,proba,cote,book,statut
 2026-12-29 12:10,P1,2026-12-29,Casa Pia,Famalicao,B,U35,0.807,,,attente
 2026-12-29 12:10,P1,2026-12-29,Benfica,Sp Lisbon,R,1,0.581,1.63,Betclic,attente
 2026-12-29 12:10,P1,2026-12-29,Benfica,Sp Lisbon,B,O25,0.607,1.42,PMU,attente
+2026-12-30 07:09,E0,2026-12-30,Fulham,Arsenal,R,2,0.654,1.45,Winamax,attente
+2026-12-30 07:09,E0,2026-12-30,Fulham,Arsenal,B,O15,0.796,,,attente
+2026-12-30 07:09,E0,2026-12-30,Coventry,Brentford,R,2,0.558,1.72,Winamax,attente
+2026-12-30 07:09,E0,2026-12-30,Coventry,Brentford,B,O25,0.6,1.5,PMU,attente
+2026-12-30 07:09,E0,2026-12-30,Newcastle,Nott'm Forest,R,1N,0.727,,,attente
+2026-12-30 07:09,E0,2026-12-30,Newcastle,Nott'm Forest,B,O15,0.778,,,attente
+2026-12-30 07:09,E0,2026-12-30,Man United,Sunderland,R,1,0.623,1.52,Winamax,attente
+2026-12-30 07:09,E0,2026-12-30,Man United,Sunderland,B,O25,0.589,1.56,PMU,attente
+2026-12-30 07:09,E0,2026-12-30,Crystal Palace,Bournemouth,R,N2,0.732,,,attente
+2026-12-30 07:09,E0,2026-12-30,Crystal Palace,Bournemouth,B,O15,0.813,,,attente
+2026-12-30 07:09,E0,2026-12-30,Aston Villa,Liverpool,R,N2,0.626,,,attente
+2026-12-30 07:09,E0,2026-12-30,Aston Villa,Liverpool,B,O25,0.63,,,attente
+2026-12-30 07:09,E0,2026-12-30,Ipswich,Chelsea,R,2,0.604,1.56,Winamax,attente
+2026-12-30 07:09,E0,2026-12-30,Ipswich,Chelsea,B,O25,0.613,1.47,NetBet,attente
+2026-12-30 07:09,P1,2026-12-30,Estoril,Alverca,R,1N,0.652,,,attente
+2026-12-30 07:09,P1,2026-12-30,Estoril,Alverca,B,O15,0.751,,,attente
+2026-12-30 07:09,SC0,2026-12-30,Aberdeen,Motherwell,R,1N,0.694,,,attente
+2026-12-30 07:09,SC0,2026-12-30,Aberdeen,Motherwell,B,O15,0.772,,,attente
+2026-12-30 07:09,SC0,2026-12-30,Dundee United,Celtic,R,2,0.647,1.42,Unibet,attente
+2026-12-30 07:09,SC0,2026-12-30,Dundee United,Celtic,B,O25,0.612,,,attente
+2026-12-30 07:09,SC0,2026-12-30,Hibernian,St Mirren,R,1,0.552,1.63,Unibet,attente
+2026-12-30 07:09,SC0,2026-12-30,Hibernian,St Mirren,B,O15,0.783,,,attente
+2026-12-30 07:09,SC0,2026-12-30,Kilmarnock,Falkirk,R,1N,0.699,,,attente
+2026-12-30 07:09,SC0,2026-12-30,Kilmarnock,Falkirk,B,O15,0.794,,,attente
+2026-12-30 07:09,SC0,2026-12-30,Rangers,Dundee,R,1,0.884,1.08,Unibet,attente
+2026-12-30 07:09,SC0,2026-12-30,Rangers,Dundee,B,O25,0.725,,,attente
+2026-12-30 07:09,SC0,2026-12-30,St Johnstone,Hearts,R,2,0.61,1.55,PMU,attente
+2026-12-30 07:09,SC0,2026-12-30,St Johnstone,Hearts,B,O25,0.634,,,attente
