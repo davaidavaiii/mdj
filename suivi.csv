@@ -1,63 +1,63 @@
 pris_le,ligue,date,dom,ext,type,choix,proba,cote,book,statut
-2026-12-29 11:19,E0,2026-12-29,Hull,Leeds,R,N2,0.805,,,attente
-2026-12-29 11:19,E0,2026-12-29,Hull,Leeds,B,U35,0.754,,,attente
-2026-12-29 11:19,E0,2026-12-29,Tottenham,Brighton,R,N2,0.704,,,attente
-2026-12-29 11:19,E0,2026-12-29,Tottenham,Brighton,B,O15,0.783,,,attente
-2026-12-29 11:19,E0,2026-12-29,Everton,Man City,R,2,0.602,1.57,Unibet,attente
-2026-12-29 11:19,E0,2026-12-29,Everton,Man City,B,O25,0.605,1.48,PMU,attente
-2026-12-29 12:10,E1,2026-12-29,Wrexham,Blackburn,R,1N,0.798,,,attente
-2026-12-29 12:10,E1,2026-12-29,Wrexham,Blackburn,B,U35,0.761,,,attente
-2026-12-29 12:10,E1,2026-12-29,West Brom,Preston,R,1,0.685,1.38,Betclic,attente
-2026-12-29 12:10,E1,2026-12-29,West Brom,Preston,B,O15,0.791,,,attente
-2026-12-29 12:10,E1,2026-12-29,Derby,Sheffield United,R,N2,0.715,,,attente
-2026-12-29 12:10,E1,2026-12-29,Derby,Sheffield United,B,U35,0.752,,,attente
-2026-12-29 12:10,E1,2026-12-29,Swansea,QPR,R,1N,0.738,,,attente
-2026-12-29 12:10,E1,2026-12-29,Swansea,QPR,B,O25,0.583,1.62,PMU,attente
-2026-12-29 12:10,E1,2026-12-29,Watford,Wolves,R,2,0.592,1.57,Betclic,attente
-2026-12-29 12:10,E1,2026-12-29,Watford,Wolves,B,O15,0.803,,,attente
-2026-12-29 12:10,E1,2026-12-29,Norwich,Charlton,R,1,0.632,1.49,Betclic,attente
-2026-12-29 12:10,E1,2026-12-29,Norwich,Charlton,B,O25,0.592,1.48,PMU,attente
-2026-12-29 12:10,E1,2026-12-29,Burnley,Lincoln,R,1N,0.709,,,attente
-2026-12-29 12:10,E1,2026-12-29,Burnley,Lincoln,B,O15,0.749,,,attente
-2026-12-29 12:10,E1,2026-12-29,Birmingham,Cardiff,R,1N,0.728,,,attente
-2026-12-29 12:10,E1,2026-12-29,Birmingham,Cardiff,B,O25,0.676,,,attente
-2026-12-29 12:10,E1,2026-12-29,Middlesbrough,Bolton,R,1,0.704,1.36,Betclic,attente
-2026-12-29 12:10,E1,2026-12-29,Middlesbrough,Bolton,B,O25,0.647,,,attente
-2026-12-29 12:10,E1,2026-12-29,Bristol City,Stoke,R,N2,0.695,,,attente
-2026-12-29 12:10,E1,2026-12-29,Bristol City,Stoke,B,U35,0.757,,,attente
-2026-12-29 12:10,E1,2026-12-29,Millwall,Portsmouth,R,1N,0.777,,,attente
-2026-12-29 12:10,E1,2026-12-29,Millwall,Portsmouth,B,U35,0.757,,,attente
-2026-12-29 12:10,E1,2026-12-29,Southampton,West Ham,R,1N,0.629,,,attente
-2026-12-29 12:10,E1,2026-12-29,Southampton,West Ham,B,O25,0.614,1.48,PMU,attente
-2026-12-29 12:10,P1,2026-12-29,Casa Pia,Famalicao,R,N2,0.668,,,attente
-2026-12-29 12:10,P1,2026-12-29,Casa Pia,Famalicao,B,U35,0.807,,,attente
-2026-12-29 12:10,P1,2026-12-29,Benfica,Sp Lisbon,R,1,0.581,1.63,Betclic,attente
-2026-12-29 12:10,P1,2026-12-29,Benfica,Sp Lisbon,B,O25,0.607,1.42,PMU,attente
-2026-12-30 07:09,E0,2026-12-30,Fulham,Arsenal,R,2,0.654,1.45,Winamax,attente
-2026-12-30 07:09,E0,2026-12-30,Fulham,Arsenal,B,O15,0.796,,,attente
-2026-12-30 07:09,E0,2026-12-30,Coventry,Brentford,R,2,0.558,1.72,Winamax,attente
-2026-12-30 07:09,E0,2026-12-30,Coventry,Brentford,B,O25,0.6,1.5,PMU,attente
-2026-12-30 07:09,E0,2026-12-30,Newcastle,Nott'm Forest,R,1N,0.727,,,attente
-2026-12-30 07:09,E0,2026-12-30,Newcastle,Nott'm Forest,B,O15,0.778,,,attente
-2026-12-30 07:09,E0,2026-12-30,Man United,Sunderland,R,1,0.623,1.52,Winamax,attente
-2026-12-30 07:09,E0,2026-12-30,Man United,Sunderland,B,O25,0.589,1.56,PMU,attente
-2026-12-30 07:09,E0,2026-12-30,Crystal Palace,Bournemouth,R,N2,0.732,,,attente
-2026-12-30 07:09,E0,2026-12-30,Crystal Palace,Bournemouth,B,O15,0.813,,,attente
-2026-12-30 07:09,E0,2026-12-30,Aston Villa,Liverpool,R,N2,0.626,,,attente
-2026-12-30 07:09,E0,2026-12-30,Aston Villa,Liverpool,B,O25,0.63,,,attente
-2026-12-30 07:09,E0,2026-12-30,Ipswich,Chelsea,R,2,0.604,1.56,Winamax,attente
-2026-12-30 07:09,E0,2026-12-30,Ipswich,Chelsea,B,O25,0.613,1.47,NetBet,attente
-2026-12-30 07:09,P1,2026-12-30,Estoril,Alverca,R,1N,0.652,,,attente
-2026-12-30 07:09,P1,2026-12-30,Estoril,Alverca,B,O15,0.751,,,attente
-2026-12-30 07:09,SC0,2026-12-30,Aberdeen,Motherwell,R,1N,0.694,,,attente
-2026-12-30 07:09,SC0,2026-12-30,Aberdeen,Motherwell,B,O15,0.772,,,attente
-2026-12-30 07:09,SC0,2026-12-30,Dundee United,Celtic,R,2,0.647,1.42,Unibet,attente
-2026-12-30 07:09,SC0,2026-12-30,Dundee United,Celtic,B,O25,0.612,,,attente
-2026-12-30 07:09,SC0,2026-12-30,Hibernian,St Mirren,R,1,0.552,1.63,Unibet,attente
-2026-12-30 07:09,SC0,2026-12-30,Hibernian,St Mirren,B,O15,0.783,,,attente
-2026-12-30 07:09,SC0,2026-12-30,Kilmarnock,Falkirk,R,1N,0.699,,,attente
-2026-12-30 07:09,SC0,2026-12-30,Kilmarnock,Falkirk,B,O15,0.794,,,attente
-2026-12-30 07:09,SC0,2026-12-30,Rangers,Dundee,R,1,0.884,1.08,Unibet,attente
-2026-12-30 07:09,SC0,2026-12-30,Rangers,Dundee,B,O25,0.725,,,attente
-2026-12-30 07:09,SC0,2026-12-30,St Johnstone,Hearts,R,2,0.61,1.55,PMU,attente
-2026-12-30 07:09,SC0,2026-12-30,St Johnstone,Hearts,B,O25,0.634,,,attente
+2026-12-29 11:19,E0,2026-12-29,Hull,Leeds,R,N2,0.805,,,gagne
+2026-12-29 11:19,E0,2026-12-29,Hull,Leeds,B,U35,0.754,,,perdu
+2026-12-29 11:19,E0,2026-12-29,Tottenham,Brighton,R,N2,0.704,,,gagne
+2026-12-29 11:19,E0,2026-12-29,Tottenham,Brighton,B,O15,0.783,,,gagne
+2026-12-29 11:19,E0,2026-12-29,Everton,Man City,R,2,0.602,1.57,Unibet,perdu
+2026-12-29 11:19,E0,2026-12-29,Everton,Man City,B,O25,0.605,1.48,PMU,perdu
+2026-12-29 12:10,E1,2026-12-29,Wrexham,Blackburn,R,1N,0.798,,,perdu
+2026-12-29 12:10,E1,2026-12-29,Wrexham,Blackburn,B,U35,0.761,,,gagne
+2026-12-29 12:10,E1,2026-12-29,West Brom,Preston,R,1,0.685,1.38,Betclic,perdu
+2026-12-29 12:10,E1,2026-12-29,West Brom,Preston,B,O15,0.791,,,gagne
+2026-12-29 12:10,E1,2026-12-29,Derby,Sheffield United,R,N2,0.715,,,gagne
+2026-12-29 12:10,E1,2026-12-29,Derby,Sheffield United,B,U35,0.752,,,perdu
+2026-12-29 12:10,E1,2026-12-29,Swansea,QPR,R,1N,0.738,,,gagne
+2026-12-29 12:10,E1,2026-12-29,Swansea,QPR,B,O25,0.583,1.62,PMU,gagne
+2026-12-29 12:10,E1,2026-12-29,Watford,Wolves,R,2,0.592,1.57,Betclic,perdu
+2026-12-29 12:10,E1,2026-12-29,Watford,Wolves,B,O15,0.803,,,perdu
+2026-12-29 12:10,E1,2026-12-29,Norwich,Charlton,R,1,0.632,1.49,Betclic,gagne
+2026-12-29 12:10,E1,2026-12-29,Norwich,Charlton,B,O25,0.592,1.48,PMU,perdu
+2026-12-29 12:10,E1,2026-12-29,Burnley,Lincoln,R,1N,0.709,,,gagne
+2026-12-29 12:10,E1,2026-12-29,Burnley,Lincoln,B,O15,0.749,,,perdu
+2026-12-29 12:10,E1,2026-12-29,Birmingham,Cardiff,R,1N,0.728,,,perdu
+2026-12-29 12:10,E1,2026-12-29,Birmingham,Cardiff,B,O25,0.676,,,gagne
+2026-12-29 12:10,E1,2026-12-29,Middlesbrough,Bolton,R,1,0.704,1.36,Betclic,gagne
+2026-12-29 12:10,E1,2026-12-29,Middlesbrough,Bolton,B,O25,0.647,,,gagne
+2026-12-29 12:10,E1,2026-12-29,Bristol City,Stoke,R,N2,0.695,,,gagne
+2026-12-29 12:10,E1,2026-12-29,Bristol City,Stoke,B,U35,0.757,,,gagne
+2026-12-29 12:10,E1,2026-12-29,Millwall,Portsmouth,R,1N,0.777,,,gagne
+2026-12-29 12:10,E1,2026-12-29,Millwall,Portsmouth,B,U35,0.757,,,perdu
+2026-12-29 12:10,E1,2026-12-29,Southampton,West Ham,R,1N,0.629,,,perdu
+2026-12-29 12:10,E1,2026-12-29,Southampton,West Ham,B,O25,0.614,1.48,PMU,gagne
+2026-12-29 12:10,P1,2026-12-29,Casa Pia,Famalicao,R,N2,0.668,,,gagne
+2026-12-29 12:10,P1,2026-12-29,Casa Pia,Famalicao,B,U35,0.807,,,perdu
+2026-12-29 12:10,P1,2026-12-29,Benfica,Sp Lisbon,R,1,0.581,1.63,Betclic,gagne
+2026-12-29 12:10,P1,2026-12-29,Benfica,Sp Lisbon,B,O25,0.607,1.42,PMU,gagne
+2026-12-30 07:09,E0,2026-12-30,Fulham,Arsenal,R,2,0.654,1.45,Winamax,gagne
+2026-12-30 07:09,E0,2026-12-30,Fulham,Arsenal,B,O15,0.796,,,gagne
+2026-12-30 07:09,E0,2026-12-30,Coventry,Brentford,R,2,0.558,1.72,Winamax,gagne
+2026-12-30 07:09,E0,2026-12-30,Coventry,Brentford,B,O25,0.6,1.5,PMU,gagne
+2026-12-30 07:09,E0,2026-12-30,Newcastle,Nott'm Forest,R,1N,0.727,,,gagne
+2026-12-30 07:09,E0,2026-12-30,Newcastle,Nott'm Forest,B,O15,0.778,,,gagne
+2026-12-30 07:09,E0,2026-12-30,Man United,Sunderland,R,1,0.623,1.52,Winamax,gagne
+2026-12-30 07:09,E0,2026-12-30,Man United,Sunderland,B,O25,0.589,1.56,PMU,perdu
+2026-12-30 07:09,E0,2026-12-30,Crystal Palace,Bournemouth,R,N2,0.732,,,gagne
+2026-12-30 07:09,E0,2026-12-30,Crystal Palace,Bournemouth,B,O15,0.813,,,gagne
+2026-12-30 07:09,E0,2026-12-30,Aston Villa,Liverpool,R,N2,0.626,,,gagne
+2026-12-30 07:09,E0,2026-12-30,Aston Villa,Liverpool,B,O25,0.63,,,gagne
+2026-12-30 07:09,E0,2026-12-30,Ipswich,Chelsea,R,2,0.604,1.56,Winamax,gagne
+2026-12-30 07:09,E0,2026-12-30,Ipswich,Chelsea,B,O25,0.613,1.47,NetBet,gagne
+2026-12-30 07:09,P1,2026-12-30,Estoril,Alverca,R,1N,0.652,,,gagne
+2026-12-30 07:09,P1,2026-12-30,Estoril,Alverca,B,O15,0.751,,,gagne
+2026-12-30 07:09,SC0,2026-12-30,Aberdeen,Motherwell,R,1N,0.694,,,gagne
+2026-12-30 07:09,SC0,2026-12-30,Aberdeen,Motherwell,B,O15,0.772,,,gagne
+2026-12-30 07:09,SC0,2026-12-30,Dundee United,Celtic,R,2,0.647,1.42,Unibet,gagne
+2026-12-30 07:09,SC0,2026-12-30,Dundee United,Celtic,B,O25,0.612,,,gagne
+2026-12-30 07:09,SC0,2026-12-30,Hibernian,St Mirren,R,1,0.552,1.63,Unibet,gagne
+2026-12-30 07:09,SC0,2026-12-30,Hibernian,St Mirren,B,O15,0.783,,,perdu
+2026-12-30 07:09,SC0,2026-12-30,Kilmarnock,Falkirk,R,1N,0.699,,,gagne
+2026-12-30 07:09,SC0,2026-12-30,Kilmarnock,Falkirk,B,O15,0.794,,,gagne
+2026-12-30 07:09,SC0,2026-12-30,Rangers,Dundee,R,1,0.884,1.08,Unibet,gagne
+2026-12-30 07:09,SC0,2026-12-30,Rangers,Dundee,B,O25,0.725,,,gagne
+2026-12-30 07:09,SC0,2026-12-30,St Johnstone,Hearts,R,2,0.61,1.55,PMU,perdu
+2026-12-30 07:09,SC0,2026-12-30,St Johnstone,Hearts,B,O25,0.634,,,perdu
