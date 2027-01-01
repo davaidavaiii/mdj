@@ -34,11 +34,13 @@ Sans ce réglage, iOS change de jour quand il veut, parfois bien après minuit. 
 1. Ouvre l'app **Raccourcis** > onglet **Automatisation** > **+**.
 2. Choisis **Heure de la journée**, règle **00:00**, répétition **tous les jours**.
 3. Coche **Exécuter immédiatement**, puis **Suivant**.
-4. Choisis une automatisation vierge, cherche **Scriptable** et prends l'action **Run Script**.
-5. Choisis le script `defi365`. Déplie l'action avec la flèche, puis :
-   - **Parameter** : écris `minuit`
-   - **Run in App** et **Show When Run** : désactivés
-6. Valide.
+4. Touche **Créer un raccourci**, cherche **Scriptable** et prends l'action **Run Script**.
+5. Choisis le script `defi365`. Déplie l'action avec la petite flèche, puis :
+   - **Input Type** : laisse **None**
+   - **Allow Long Running** : désactivé
+   - **Afficher lors de l'exécution** : désactivé
+   - **Ouvrir à l'exécution** : désactivé
+6. Touche **▶** pour tester, puis la coche bleue pour enregistrer.
 
 L'heure est celle de l'iPhone : réglé sur la France, c'est minuit heure française, été comme hiver.
 
