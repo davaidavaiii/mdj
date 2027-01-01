@@ -6,7 +6,7 @@ const { Appareil } = require("./faux_scriptable.js");
 
 const FONCTIONS = "numeroDuJour, cleDuJour, numeroDeCle, dateEnFrancais, phaseDuDefi, "
   + "prochainRafraichissement, calculerStats, prochainPalier, donneesVides, formaterNombre, "
-  + "formaterTaille, nomDeBase, cheminDepuisUrl, OBJECTIF_ANNUEL, pluriel";
+  + "OBJECTIF_ANNUEL, pluriel";
 const outils = () => new Appareil().lancer("2027-01-01T10:00", [], { exporter: FONCTIONS });
 
 /** Lance, et vérifie que le scénario s'est déroulé exactement comme prévu. */
@@ -106,12 +106,7 @@ test("séries : journée en cours, trou, après le défi", async () => {
 test("paliers et textes", async () => {
   const o = await outils();
   assert.deepEqual([1, 50, 51, 200, 301, 365].map(o.prochainPalier), [50, 50, 100, 200, 365, 365]);
-  assert.equal(o.nomDeBase(1), "2027-01-01_jour-001");
-  assert.equal(o.nomDeBase(365), "2027-12-31_jour-365");
   assert.equal(o.pluriel(1, "pompe"), "1 pompe");
-  assert.equal(o.formaterTaille(1234567), "1,23 Go");
-  assert.equal(o.cheminDepuisUrl("file:///a/mon%20film.mov"), "/a/mon film.mov");
-  assert.equal(o.cheminDepuisUrl("/a/100%.mov"), "/a/100%.mov");
 });
 
 // ---------------- Menu : pompes ----------------
@@ -256,103 +251,34 @@ test("réinstallation : les données iCloud existantes sont retrouvées", async 
   assert.equal(app.donnees("icloud").jours["2027-01-01"].pompes, 10);
 });
 
-// ---------------- Vidéos ----------------
+// ---------------- Consulter ----------------
 
-test("vidéo reçue par Partager : rangée, renommée, original intact", async () => {
-  const app = await installe();
-  const source = app.fausseVideo("IMG 0001.MOV");
-  const url = `file://${source.replace(" ", "%20")}`;
-  const j = await jouer(app, "2027-01-01T10:00", ["Aujourd'hui"], { args: { fileURLs: [url] } });
-  sansErreur(j);
-  assert.deepEqual(app.videos(), ["2027-01-01_jour-001.MOV"]);
-  assert.ok(fs.existsSync(source));
-  assert.match(j.alertes.at(-1), /50 Ko.*\n.*total utilisé : 50 Ko/);
-  assert.equal(app.donnees().jours["2027-01-01"].video.tailleKo, 50);
-});
-
-test("vidéo reçue par l'app Raccourcis, et photo refusée", async () => {
-  const app = await installe();
-  await jouer(app, "2027-01-01T10:00", ["Aujourd'hui"],
-    { args: { shortcutParameter: app.fausseVideo("a.mp4") } });
-  assert.deepEqual(app.videos(), ["2027-01-01_jour-001.mp4"]);
-  const j = await jouer(app, "2027-01-01T10:00", [], { args: { fileURLs: [app.fausseVideo("b.jpg")] } });
-  assert.match(j.alertes[0], /pas une vidéo reconnue/);
-});
-
-test("remplacement : confirmation, nouvelle extension, panne sans perte", async () => {
-  const app = await installe();
-  const ajouter = (nom, ko) => ["Ajouter ou remplacer", "Aujourd'hui", { fichier: app.fausseVideo(nom, ko) }, null];
-  await jouer(app, "2027-01-01T10:00", ajouter("a.mov", 50));
-  await jouer(app, "2027-01-01T10:00", ["Ajouter ou remplacer", "Aujourd'hui", "Annuler", null]);
-  const remplacer = (nom, ko) => { const r = ajouter(nom, ko); r.splice(2, 0, "Remplacer"); return r; };
-
-  app.panneCopie = true;
-  const j = await jouer(app, "2027-01-01T10:00", remplacer("b.mp4", 80));
-  assert.match(j.alertes.at(-1), /rien n'a été remplacé/);
-  assert.deepEqual(app.videos(), ["2027-01-01_jour-001.mov"]);
-  app.panneCopie = false;
-
-  app.panneDeplacement = /jour-001\.mp4$/; // échoue juste après la mise de côté
-  await jouer(app, "2027-01-01T10:00", remplacer("b.mp4", 80));
-  assert.deepEqual(app.videos(), ["2027-01-01_jour-001.mov"]);
-  app.panneDeplacement = null;
-
-  sansErreur(await jouer(app, "2027-01-01T10:00", remplacer("b.mp4", 80)));
-  assert.deepEqual(app.videos(), ["2027-01-01_jour-001.mp4"]);
-  sansErreur(await jouer(app, "2027-01-01T10:00", remplacer("c.mp4", 90)));
-  assert.equal(app.donnees().jours["2027-01-01"].video.tailleKo, 90);
-  assert.deepEqual(app.videos(), ["2027-01-01_jour-001.mp4"]);
-});
-
-test("remplacement coupé net : l'ancienne vidéo revient au lancement", async () => {
-  const app = await installe();
-  await jouer(app, "2027-01-01T10:00", ["Ajouter ou remplacer", "Aujourd'hui", { fichier: app.fausseVideo("a.mov") }, null]);
-  const d = app.chemin("local", "Defi365", "videos");
-  fs.renameSync(`${d}/2027-01-01_jour-001.mov`, `${d}/2027-01-01_jour-001_ancienne.mov`);
-  fs.writeFileSync(`${d}/2027-01-01_jour-001_en-cours.mp4`, "bout");
-  await jouer(app, "2027-01-01T10:00", [null]);
-  assert.ok(app.videos().includes("2027-01-01_jour-001.mov"));
-});
-
-test("jours sans vidéo, lecture, 7 derniers jours", async () => {
+test("7 derniers jours : réussis grâce aux pompes seules", async () => {
   const app = await installe("2027-01-09T10:00");
-  let j = await jouer(app, "2027-01-09T10:00", ["Jours sans vidéo", "Jour 3",
-    { fichier: app.fausseVideo("a.mov") }, "Jours sans vidéo", null, "Voir la vidéo", "Jour 3", "Lire", null]);
-  sansErreur(j);
-  assert.deepEqual(app.videos(), ["2027-01-03_jour-003.mov"]);
-  const listes = j.tableaux.filter((t) => / sans vidéo \|/.test(t[0]));
-  assert.deepEqual(listes.map((t) => t.length), [10, 9]);
-  assert.match(listes[0][1], /Jour 9 \(aujourd'hui\)/);
-  assert.match(j.lectures[0], /jour-003\.mov$/);
-  j = await jouer(app, "2027-01-09T10:00", ["Voir les 7", null, null]);
-  const sept = j.tableaux.find((t) => t[0].startsWith("Les 7"));
+  const j = await jouer(app, "2027-01-09T10:00",
+    ["Objectif du jour terminé", "Voir les 7", null, null]);
+  const sept = j.tableaux.find((l) => l[0].startsWith("Les 7"));
   assert.equal(sept.length, 8);
-  assert.match(sept[1], /Jour 9/);
-  assert.match(sept[7], /Jour 3 : 0 \/ 3 \| 3 janvier · vidéo ajoutée/);
+  assert.equal(sept[1], "✅ Jour 9 : 9 / 9 | 9 janvier");
+  assert.equal(sept[7], "▫️ Jour 3 : 0 / 3 | 3 janvier");
 });
 
-test("vidéo restée dans iCloud : comptée, avec sa taille", async () => {
-  const app = new Appareil();
-  await jouer(app, "2027-01-01T10:00", ["iCloud Drive", "Ajouter ou remplacer", "Aujourd'hui",
-    { fichier: app.fausseVideo("a.mov", 2500) }, null]);
-  const d = app.chemin("icloud", "Defi365", "videos");
-  fs.renameSync(`${d}/2027-01-01_jour-001.mov`, `${d}/.2027-01-01_jour-001.mov.icloud`);
-  const j = await jouer(app, "2027-01-01T10:00", ["Voir la vidéo", "Jour 1", "Lire", null]);
-  assert.match(j.tableaux[0].at(-1), /1 vidéo · 2,5 Mo/);
-  assert.ok(fs.existsSync(j.lectures[0]), "téléchargée avant lecture");
-});
-
-test("copie vers un dossier pour le PC, puis mise à jour", async () => {
+test("aucune trace de vidéo, et rien n'est effacé d'une ancienne version", async () => {
   const app = await installe();
-  const copier = ["Copier vers un dossier", { fichier: app.chemin("usb") }, null];
-  await jouer(app, "2027-01-01T10:00", ["Ajouter ou remplacer", "Aujourd'hui", { fichier: app.fausseVideo("a.mov") }, ...copier]);
-  assert.ok(fs.existsSync(app.chemin("usb", "Defi365", "videos", "2027-01-01_jour-001.mov")));
-  let j = await jouer(app, "2027-01-01T10:00", ["+5 pompes", "Copier vers un dossier", { fichier: app.chemin("usb", "Defi365") }, null]);
-  assert.match(j.alertes.at(-1), /copiées : 0/);
-  assert.equal(app.donnees("usb").jours["2027-01-01"].pompes, 5);
-  j = await jouer(app, "2027-01-01T10:00", ["Copier vers un dossier", { fichier: app.chemin("local") }, null]);
-  assert.match(j.alertes.at(-1), /déjà le dossier du défi/);
-  assert.equal(app.videos().length, 1);
+  const video = app.chemin("local", "Defi365", "videos", "2027-01-01_jour-001.mov");
+  fs.mkdirSync(app.chemin("local", "Defi365", "videos"));
+  fs.writeFileSync(video, "film");
+  const donnees = app.donnees();
+  donnees.jours["2027-01-01"] = { pompes: 1, video: { fichier: "2027-01-01_jour-001.mov" } };
+  fs.writeFileSync(fichier(app), JSON.stringify(donnees));
+  const j = await jouer(app, "2027-01-01T10:00", ["+5 pompes", null]);
+  assert.ok(!/vidéo/i.test(JSON.stringify([j.tableaux, j.alertes])));
+  for (const f of ["small", "medium"]) {
+    assert.ok(!/vid/i.test((await app.widget("2027-01-01T10:00", f)).textes().join()));
+  }
+  assert.ok(fs.existsSync(video));
+  assert.equal(app.donnees().jours["2027-01-01"].video.fichier, "2027-01-01_jour-001.mov");
+  assert.equal(app.donnees().jours["2027-01-01"].pompes, 6);
 });
 
 // ---------------- Widgets ----------------
@@ -360,17 +286,17 @@ test("copie vers un dossier pour le PC, puis mise à jour", async () => {
 test("widgets : contenu des trois tailles", async () => {
   const app = await installe("2027-02-09T10:00");
   await jouer(app, "2027-02-09T10:00", ["Corriger un jour", "Hier", { bouton: "Valider", texte: "39" },
-    "+25 pompes", "Ajouter ou remplacer", "Aujourd'hui", { fichier: app.fausseVideo("a.mov") }, null]);
+    "+25 pompes", null]);
   const textes = async (f, q = "2027-02-09T10:00") => (await app.widget(q, f)).textes().join(" ");
   const avant = app.ecritures;
-  assert.equal(await textes("small"), "JOUR 40 [video.fill] 25  / 40 Encore 15 pompes");
-  assert.match(await textes("medium"), /TOTAL ANNUEL 64 sur 66\u202f795 Série 1 jour Palier 50 dans 10 j Vidéos 1 \/ 40/);
+  assert.equal(await textes("small"), "JOUR 40 25  / 40 Encore 15 pompes");
+  assert.match(await textes("medium"), /TOTAL ANNUEL 64 sur 66\u202f795 Série 1 jour Palier 50 dans 10 j$/);
   assert.equal(await textes("accessoryCircular"), "15 à faire");
   assert.equal(app.ecritures, avant, "le widget n'écrit jamais");
   await jouer(app, "2027-02-09T10:00", ["Objectif du jour", null]);
   assert.match(await textes("small"), /Objectif atteint/);
   assert.equal(await textes("accessoryCircular"), "[checkmark]");
-  assert.match(await textes("small", "2027-02-10T00:01"), /JOUR 41 \[video.slash\] 0  \/ 41/);
+  assert.match(await textes("small", "2027-02-10T00:01"), /JOUR 41 0  \/ 41/);
   assert.match(await textes("medium", "2027-02-19T10:00"), /Palier 50 aujourd'hui/);
   assert.match(await textes("small", "2026-12-31T10:00"), /J-1 /);
   assert.match(await textes("medium", "2028-01-01T10:00"), /Défi terminé 79 pompes 2 \/ 365/);

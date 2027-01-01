@@ -22,26 +22,16 @@ class Appareil {
   constructor() {
     this.racine = fs.mkdtempSync(path.join(os.tmpdir(), "defi365-"));
     process.on("exit", () => fs.rmSync(this.racine, { recursive: true, force: true }));
-    for (const d of ["local", "icloud", "biblio", "photos", "usb"]) fs.mkdirSync(this.chemin(d));
+    for (const d of ["local", "icloud", "biblio"]) fs.mkdirSync(this.chemin(d));
     this.icloudActif = true;
     this.telechargementEchoue = false;
     this.ecritures = 0;
-    this.panneCopie = false;
-    this.panneDeplacement = null; // motif du fichier d'arrivée qui échoue
   }
 
   chemin(...morceaux) { return path.join(this.racine, ...morceaux); }
 
   donnees(lieu = "local") {
     return JSON.parse(fs.readFileSync(this.chemin(lieu, "Defi365", "defi365.json"), "utf8"));
-  }
-
-  videos(lieu = "local") { return fs.readdirSync(this.chemin(lieu, "Defi365", "videos")).sort(); }
-
-  fausseVideo(nom, ko = 50) {
-    const chemin = this.chemin("photos", nom);
-    fs.writeFileSync(chemin, Buffer.alloc(ko * 1000, nom));
-    return chemin;
   }
 
   gestionnaire(lieu) {
@@ -63,11 +53,9 @@ class Appareil {
       remove: (p) => fs.unlinkSync(p),
       copy: (a, b) => {
         if (fs.existsSync(b)) throw new Error("la destination existe déjà");
-        if (app.panneCopie) { fs.writeFileSync(b, "x"); throw new Error("disque plein"); }
         fs.copyFileSync(a, b);
       },
       move: (a, b) => {
-        if (app.panneDeplacement && app.panneDeplacement.test(b)) throw new Error("panne");
         if (fs.existsSync(b)) throw new Error("la destination existe déjà");
         fs.renameSync(a, b);
       },
@@ -85,11 +73,11 @@ class Appareil {
    *  reponses  ce que l'utilisateur touche, dans l'ordre :
    *            "texte d'une ligne ou d'un bouton", null pour fermer,
    *            { bouton, texte } pour un champ, { date } pour le calendrier,
-   *            { fichier } pour Fichiers, { alors } pour agir entre deux écrans
+   *            { alors } pour agir entre deux écrans
    */
   async lancer(quand, reponses = [], options = {}) {
     const app = this;
-    const journal = { alertes: [], tableaux: [], widget: null, lectures: [], imprevus: [] };
+    const journal = { alertes: [], tableaux: [], widget: null, imprevus: [] };
     const suite = [...reponses];
     let maintenant = new Date(quand).getTime();
     const DateFixe = class extends Date {
@@ -184,15 +172,8 @@ class Appareil {
     const Font = new Proxy({}, { get: (_, nom) => (taille) => ({ nom, taille }) });
 
     const faux = {
-      config: { runsInWidget: false, runsInActionExtension: false, widgetFamily: null, ...options.config },
-      args: { fileURLs: [], shortcutParameter: null, ...options.args },
+      config: { runsInWidget: false, widgetFamily: null, ...options.config },
       FileManager: { local: () => app.gestionnaire("local"), iCloud: () => app.gestionnaire("icloud") },
-      DocumentPicker: {
-        open: async () => { const r = suivante("Fichiers"); if (!r) throw new Error("annulé"); return [r.fichier]; },
-        openFolder: async () => { const r = suivante("dossier"); if (!r) throw new Error("annulé"); return r.fichier; },
-      },
-      QuickLook: { present: async (p) => { journal.lectures.push(p); } },
-      WebView: { loadFile: async (p) => { journal.lectures.push(p); } },
       Script: { setWidget: (w) => { journal.widget = w; }, complete: () => { journal.fini = true; } },
       SFSymbol: { named: (nom) => ({ image: { symbole: nom } }) },
       Path: class { addRoundedRect(rect) { this.rect = rect; } },

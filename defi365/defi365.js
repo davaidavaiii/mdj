@@ -1,19 +1,18 @@
 // Variables used by Scriptable.
 // These must be at the very top of the file. Do not edit.
-// always-run-in-app: true; icon-color: orange;
-// icon-glyph: dumbbell; share-sheet-inputs: file-url;
+// icon-color: orange; icon-glyph: dumbbell;
 
 // ============================================================
 //  DÉFI 365 : 1 pompe le 1er janvier 2027, 365 le 31 décembre.
 //
 //  Ce fichier fait tout :
 //   - sur l'écran d'accueil ou verrouillé, il dessine le widget ;
-//   - quand tu touches le widget, il ouvre le menu ;
-//   - depuis le menu Partager, il range la vidéo reçue.
+//   - quand tu touches le widget, il ouvre le menu.
+//
+//  Une journée est réussie quand les pompes sont faites.
 //
 //  Plan : 1. Réglages   2. Dates      3. Calculs   4. Sauvegarde
-//         5. Vidéos     6. Widget     7. Fenêtres  8. Menu
-//         9. Démarrage
+//         5. Widget     6. Fenêtres   7. Menu      8. Démarrage
 // ============================================================
 
 
@@ -32,8 +31,6 @@ const NOM_DOSSIER = "Defi365";
 const NOM_DONNEES = "defi365.json";
 const NOM_SECOURS = "defi365.secours.json"; // copie de la version précédente
 const NOM_REGLAGES = "defi365-reglages.json"; // retient : local ou iCloud
-
-const EXTENSIONS_VIDEO = ["mov", "mp4", "m4v", "3gp", "avi", "mkv", "webm"];
 
 const ORANGE = new Color("#FF9F0A");
 const VERT = new Color("#30D158");
@@ -151,20 +148,12 @@ function pluriel(nombre, mot) {
   return `${formaterNombre(nombre)} ${mot}${nombre > 1 ? "s" : ""}`;
 }
 
-/** Taille lisible à partir de kilo-octets. */
-function formaterTaille(ko) {
-  if (ko < 1000) return `${Math.round(ko)} Ko`;
-  if (ko < 1000000) return `${(ko / 1000).toFixed(1).replace(".", ",")} Mo`;
-  return `${(ko / 1000000).toFixed(2).replace(".", ",")} Go`;
-}
-
 
 // ============================================================
 //  4. SAUVEGARDE
 //  Dossier Defi365 :
 //    defi365.json           les données
 //    defi365.secours.json   la version précédente
-//    videos/                les vidéos
 // ============================================================
 
 // ---- Choix du stockage (gardé à part, sur l'iPhone) ----
@@ -191,17 +180,16 @@ function ecrireReglages(reglages) {
 function ouvrirStockage(type) {
   try {
     const fm = type === "icloud" ? FileManager.iCloud() : FileManager.local();
-    const dossier = fm.joinPath(fm.documentsDirectory(), NOM_DOSSIER);
-    return { type, fm, dossier, dossierVideos: fm.joinPath(dossier, "videos") };
+    return { type, fm, dossier: fm.joinPath(fm.documentsDirectory(), NOM_DOSSIER) };
   } catch (erreur) {
     throw new Error("iCloud Drive n'est pas disponible. Active-le dans Réglages > "
       + "ton nom > iCloud, et autorise Scriptable.");
   }
 }
 
-function creerDossiers(stockage) {
-  if (!stockage.fm.fileExists(stockage.dossierVideos)) {
-    stockage.fm.createDirectory(stockage.dossierVideos, true);
+function creerDossier(stockage) {
+  if (!stockage.fm.fileExists(stockage.dossier)) {
+    stockage.fm.createDirectory(stockage.dossier, true);
   }
 }
 
@@ -305,7 +293,7 @@ async function charger(stockage) {
  * pendant l'écriture, un des deux fichiers reste bon.
  */
 function enregistrer(stockage, donnees, textePrecedent) {
-  creerDossiers(stockage);
+  creerDossier(stockage);
   const fm = stockage.fm;
   const chemin = fm.joinPath(stockage.dossier, NOM_DONNEES);
   if (textePrecedent) {
@@ -378,183 +366,7 @@ function annulerDerniere(donnees) {
 
 
 // ============================================================
-//  5. VIDÉOS
-//  C'est le contenu du dossier "videos" qui fait foi. Les fichiers
-//  sont copiés par iOS : ils ne passent jamais par la mémoire du script.
-// ============================================================
-
-/** "2027-01-01_jour-001" */
-function nomDeBase(numero) {
-  return `${cleDuJour(numero)}_jour-${String(numero).padStart(3, "0")}`;
-}
-
-/** Vidéos rangées par numéro de jour : Map(numéro -> liste de fichiers). */
-function listerVideos(stockage) {
-  const videos = new Map();
-  for (const fichier of listerDossier(stockage, stockage.dossierVideos)) {
-    const morceaux = /^(.+_jour-(\d{3}))\.([a-z0-9]+)$/i.exec(fichier.nom);
-    if (!morceaux) continue;
-    const numero = Number(morceaux[2]);
-    if (phaseDuDefi(numero) !== "pendant" || nomDeBase(numero) !== morceaux[1]) continue;
-    if (!EXTENSIONS_VIDEO.includes(morceaux[3].toLowerCase())) continue;
-    videos.set(numero, [...(videos.get(numero) || []), fichier]);
-  }
-  return videos;
-}
-
-/** Jours passés (et aujourd'hui) qui n'ont pas de vidéo. */
-function joursSansVideo(videos, aujourdhui) {
-  const manquants = [];
-  for (let n = 1; n <= Math.min(aujourdhui, NB_JOURS); n++) {
-    if (!videos.has(n)) manquants.push(n);
-  }
-  return manquants;
-}
-
-/** Espace occupé par toutes les vidéos, en kilo-octets. */
-function espaceUtilise(stockage, donnees, videos) {
-  let total = 0;
-  for (const [numero, fichiers] of videos) {
-    for (const fichier of fichiers) {
-      if (fichier.fantome) {
-        // Vidéo restée dans iCloud : on reprend la taille notée à l'ajout.
-        const fiche = donnees.jours[cleDuJour(numero)];
-        total += (fiche && fiche.video && fiche.video.tailleKo) || 0;
-      } else {
-        total += stockage.fm.fileSize(
-          stockage.fm.joinPath(stockage.dossierVideos, fichier.nom)) || 0;
-      }
-    }
-  }
-  return total;
-}
-
-/** iOS donne parfois "file:///mon%20fichier.mov" : on en fait un chemin. */
-function cheminDepuisUrl(url) {
-  if (!url.startsWith("file://")) return url;
-  const chemin = url.slice("file://".length);
-  try {
-    return decodeURIComponent(chemin);
-  } catch (erreur) {
-    return chemin;
-  }
-}
-
-function extensionVideo(chemin) {
-  const morceaux = /\.([a-z0-9]+)$/i.exec(chemin);
-  if (!morceaux || !EXTENSIONS_VIDEO.includes(morceaux[1].toLowerCase())) {
-    throw new Error("Ce fichier n'est pas une vidéo reconnue ("
-      + EXTENSIONS_VIDEO.join(", ") + ").");
-  }
-  return morceaux[1];
-}
-
-/**
- * Copie une vidéo dans le dossier du défi. L'ancienne vidéo du jour n'est
- * supprimée qu'une fois la nouvelle copiée en entier et vérifiée.
- */
-async function rangerVideo(stockage, source, numero) {
-  creerDossiers(stockage);
-  const fm = stockage.fm;
-  const chemin = (nom) => fm.joinPath(stockage.dossierVideos, nom);
-  const extension = extensionVideo(source);
-  const base = nomDeBase(numero);
-  const provisoire = chemin(`${base}_en-cours.${extension}`);
-  const cible = chemin(`${base}.${extension}`);
-
-  // Enlève les restes d'une copie interrompue.
-  for (const { nom } of listerDossier(stockage, stockage.dossierVideos)) {
-    if (nom.includes("_en-cours.")) fm.remove(chemin(nom));
-  }
-
-  const anciennes = listerVideos(stockage).get(numero) || [];
-  for (const ancienne of anciennes) {
-    if (ancienne.fantome) await fm.downloadFileFromiCloud(chemin(ancienne.nom));
-  }
-
-  const misesDeCote = [];
-  try {
-    fm.copy(source, provisoire);
-    if (!fm.fileExists(provisoire) || !fm.fileSize(provisoire)
-        || Math.abs(fm.fileSize(provisoire) - fm.fileSize(source)) > 1) {
-      throw new Error("la copie est incomplète");
-    }
-    for (const { nom } of anciennes) {
-      const deCote = nom.replace(/\.([^.]+)$/, "_ancienne.$1");
-      fm.move(chemin(nom), chemin(deCote));
-      misesDeCote.push([nom, deCote]);
-    }
-    fm.move(provisoire, cible);
-  } catch (erreur) {
-    // On remet tout comme avant.
-    for (const [nom, deCote] of misesDeCote) fm.move(chemin(deCote), chemin(nom));
-    if (fm.fileExists(provisoire)) fm.remove(provisoire);
-    throw new Error("La vidéo n'a pas pu être copiée, rien n'a été remplacé. "
-      + `Vérifie la place libre sur l'iPhone. (${erreur.message || erreur})`);
-  }
-  for (const [, deCote] of misesDeCote) fm.remove(chemin(deCote));
-
-  const tailleKo = Math.round(fm.fileSize(cible));
-  await modifier(stockage, (donnees) => {
-    ficheDuJour(donnees, numero).video = {
-      fichier: `${base}.${extension}`, tailleKo, ajouteeLe: new Date().toISOString(),
-    };
-  });
-  return tailleKo;
-}
-
-/** Si un remplacement a été coupé au milieu, remet l'ancienne vidéo en place. */
-function reparerVideos(stockage) {
-  const fm = stockage.fm;
-  const videos = listerVideos(stockage);
-  for (const { nom } of listerDossier(stockage, stockage.dossierVideos)) {
-    const morceaux = /^.+_jour-(\d{3})_ancienne\.[a-z0-9]+$/i.exec(nom);
-    if (!morceaux) continue;
-    const chemin = fm.joinPath(stockage.dossierVideos, nom);
-    if (videos.has(Number(morceaux[1]))) fm.remove(chemin);
-    else fm.move(chemin, fm.joinPath(stockage.dossierVideos, nom.replace("_ancienne", "")));
-  }
-}
-
-/**
- * Copie les données et les vidéos dans un dossier choisi (clé USB, iCloud
- * Drive...). Les vidéos déjà copiées sont sautées.
- */
-async function copierVersDossier(stockage, dossierChoisi) {
-  const fm = stockage.fm;
-  const sansPrive = (chemin) => chemin.replace(/^\/private/, "").replace(/\/+$/, "");
-  // Si on choisit directement une copie existante, on la met à jour.
-  const destination = sansPrive(dossierChoisi).endsWith(`/${NOM_DOSSIER}`)
-    ? dossierChoisi : fm.joinPath(dossierChoisi, NOM_DOSSIER);
-  if (sansPrive(destination) === sansPrive(stockage.dossier)) {
-    throw new Error("C'est déjà le dossier du défi. Choisis un autre dossier.");
-  }
-  const destinationVideos = fm.joinPath(destination, "videos");
-  if (!fm.fileExists(destinationVideos)) fm.createDirectory(destinationVideos, true);
-
-  const { texte } = await charger(stockage);
-  fm.writeString(fm.joinPath(destination, NOM_DONNEES), texte);
-
-  let copiees = 0;
-  for (const fichiers of listerVideos(stockage).values()) {
-    for (const { nom } of fichiers) {
-      const source = fm.joinPath(stockage.dossierVideos, nom);
-      const cible = fm.joinPath(destinationVideos, nom);
-      if (stockage.type === "icloud") await fm.downloadFileFromiCloud(source);
-      if (fm.fileExists(cible)) {
-        if (fm.fileSize(cible) === fm.fileSize(source)) continue;
-        fm.remove(cible); // ancienne copie : l'original reste dans le défi
-      }
-      fm.copy(source, cible);
-      copiees++;
-    }
-  }
-  return copiees;
-}
-
-
-// ============================================================
-//  6. WIDGET
+//  5. WIDGET
 // ============================================================
 
 /** Ajoute un texte à un widget ou à une pile. */
@@ -598,16 +410,11 @@ function dessinerBarre(parent, part, couleur) {
 
 /** Partie commune au petit et au moyen widget : la journée en cours. */
 function dessinerJournee(pile, infos) {
-  const { numero, pompes, videos } = infos;
+  const { numero, pompes } = infos;
   const atteint = pompes >= numero;
   const couleur = atteint ? VERT : ORANGE;
-  const aVideo = videos.has(numero);
 
-  const haut = pile.addStack();
-  haut.centerAlignContent();
-  ecrire(haut, `JOUR ${numero}`, Font.boldSystemFont(13), couleur);
-  haut.addSpacer();
-  dessinerSymbole(haut, aVideo ? "video.fill" : "video.slash", 20, aVideo ? VERT : GRIS);
+  ecrire(pile, `JOUR ${numero}`, Font.boldSystemFont(13), couleur);
 
   pile.addSpacer();
   const nombres = pile.addStack();
@@ -650,7 +457,7 @@ function dessinerPetit(widget, infos) {
 }
 
 function dessinerMoyen(widget, infos) {
-  const { numero, stats, videos } = infos;
+  const { numero, stats } = infos;
   const colonnes = widget.addStack();
 
   const gauche = colonnes.addStack();
@@ -671,8 +478,6 @@ function dessinerMoyen(widget, infos) {
   dessinerLigne(droite, "Série", pluriel(stats.serie, "jour"), stats.serie ? ORANGE : GRIS);
   droite.addSpacer(4);
   dessinerLigne(droite, `Palier ${palier}`, attente, BLANC);
-  droite.addSpacer(4);
-  dessinerLigne(droite, "Vidéos", `${videos.size} / ${numero}`, BLANC);
 }
 
 /** Écran verrouillé : pompes restantes, ou une coche. */
@@ -711,7 +516,6 @@ async function rassemblerInfos(stockage, maintenant) {
     phase,
     pompes: phase === "pendant" ? pompesDuJour(lecture.donnees, numero) : 0,
     stats: calculerStats(lecture.donnees, numero),
-    videos: listerVideos(stockage),
   };
 }
 
@@ -760,7 +564,6 @@ async function construireWidget(famille) {
     dessinerMessage(widget, "Défi terminé", [
       pluriel(infos.stats.total, "pompe"),
       `${infos.stats.reussis} / ${NB_JOURS} jours réussis`,
-      pluriel(infos.videos.size, "vidéo"),
     ], infos.stats.reussis === NB_JOURS ? VERT : ORANGE);
   } else if (famille === "small") {
     dessinerPetit(widget, infos);
@@ -772,7 +575,7 @@ async function construireWidget(famille) {
 
 
 // ============================================================
-//  7. FENÊTRES (questions et messages)
+//  6. FENÊTRES (questions et messages)
 // ============================================================
 
 async function informer(titre, message) {
@@ -906,7 +709,7 @@ async function choisirDansListe(elements) {
 
 
 // ============================================================
-//  8. MENU
+//  7. MENU
 // ============================================================
 
 // ---- Pompes ----
@@ -975,110 +778,21 @@ async function actionCorriger(stockage) {
   await modifier(stockage, (d) => definirPompes(d, numero, pompes, "correction"));
 }
 
-// ---- Vidéos ----
-
-/**
- * Ajoute ou remplace une vidéo.
- * source : fichier reçu par le menu Partager, sinon null (on ouvre Fichiers).
- * jour : déjà connu, sinon null (on le demande).
- */
-async function actionAjouterVideo(stockage, source = null, jour = null) {
-  if (source) extensionVideo(source); // refuse tout de suite une photo
-  const numero = jour === null ? await choisirJour("Vidéo de quel jour ?") : jour;
-  if (numero === null) return;
-
-  if (listerVideos(stockage).has(numero)) {
-    const accord = await confirmer("Remplacer la vidéo ?",
-      `Le jour ${numero} (${dateEnFrancais(numero)}) a déjà une vidéo. `
-      + "L'ancienne sera supprimée du défi.", "Remplacer");
-    if (!accord) return;
-  }
-
-  let fichier = source;
-  if (!fichier) {
-    try {
-      [fichier] = await DocumentPicker.open(["public.movie"]);
-    } catch (erreur) {
-      console.log(`Aucun fichier choisi : ${erreur}`);
-    }
-    if (!fichier) return;
-    fichier = cheminDepuisUrl(fichier);
-  }
-
-  const taille = await rangerVideo(stockage, fichier, numero);
-  const { donnees } = await charger(stockage);
-  const total = espaceUtilise(stockage, donnees, listerVideos(stockage));
-  await informer("Vidéo ajoutée",
-    `Jour ${numero}, ${dateEnFrancais(numero)} (${formaterTaille(taille)}).\n`
-    + `Espace total utilisé : ${formaterTaille(total)}.`);
-}
-
-async function actionVoirVideo(stockage) {
-  const videos = listerVideos(stockage);
-  if (!videos.size) {
-    await informer("Aucune vidéo", "Tu n'as pas encore ajouté de vidéo.");
-    return;
-  }
-  const jours = [...videos.keys()].sort((a, b) => b - a);
-  const numero = await choisirDansListe([
-    { titre: "Voir la vidéo d'un jour", entete: true },
-    ...jours.map((n) => ({ titre: `Jour ${n}`, sousTitre: dateEnFrancais(n), valeur: n })),
-  ]);
-  if (numero === null) return;
-
-  const chemin = stockage.fm.joinPath(stockage.dossierVideos, videos.get(numero)[0].nom);
-  if (stockage.type === "icloud") await stockage.fm.downloadFileFromiCloud(chemin);
-  const lecteur = await demander(`Jour ${numero}`, dateEnFrancais(numero),
-    ["Lire la vidéo", "Autre lecteur (si l'écran reste vide)"]);
-  if (lecteur === 0) await QuickLook.present(chemin, true);
-  if (lecteur === 1) await WebView.loadFile(chemin, undefined, true);
-}
-
-async function actionJoursSansVideo(stockage) {
-  const aujourdhui = numeroDuJour(new Date());
-  const manquants = joursSansVideo(listerVideos(stockage), aujourdhui);
-  if (!manquants.length) {
-    await informer("Tout est là", "Aucune vidéo ne manque.");
-    return;
-  }
-  const numero = await choisirDansListe([
-    { titre: pluriel(manquants.length, "jour") + " sans vidéo",
-      sousTitre: "Touche un jour pour ajouter sa vidéo", entete: true },
-    ...manquants.reverse().map((n) => ({
-      titre: n === aujourdhui ? `Jour ${n} (aujourd'hui)` : `Jour ${n}`,
-      sousTitre: dateEnFrancais(n), valeur: n,
-    })),
-  ]);
-  if (numero !== null) await actionAjouterVideo(stockage, null, numero);
-}
+// ---- Consulter ----
 
 async function actionSeptJours(stockage) {
   const { donnees } = await charger(stockage);
-  const videos = listerVideos(stockage);
   const dernier = Math.min(numeroDuJour(new Date()), NB_JOURS);
   const lignes = [{ titre: "Les 7 derniers jours", entete: true }];
   for (let n = dernier; n >= Math.max(1, dernier - 6); n--) {
     const reussi = estReussi(donnees, n);
     lignes.push({
       titre: `${reussi ? "✅" : "▫️"} Jour ${n} : ${pompesDuJour(donnees, n)} / ${n}`,
-      sousTitre: `${dateEnFrancais(n)} · ${videos.has(n) ? "vidéo ajoutée" : "pas de vidéo"}`,
+      sousTitre: dateEnFrancais(n),
       couleur: reussi ? VERT : undefined,
     });
   }
   await choisirDansListe(lignes);
-}
-
-async function actionCopierVersDossier(stockage) {
-  let dossier = null;
-  try {
-    dossier = await DocumentPicker.openFolder();
-  } catch (erreur) {
-    console.log(`Aucun dossier choisi : ${erreur}`);
-  }
-  if (!dossier) return;
-  const copiees = await copierVersDossier(stockage, cheminDepuisUrl(dossier));
-  await informer("Copie terminée",
-    `Nouvelles vidéos copiées : ${copiees}.\nTout est dans le dossier ${NOM_DOSSIER}.`);
 }
 
 // ---- Affichage du menu ----
@@ -1086,8 +800,7 @@ async function actionCopierVersDossier(stockage) {
 async function afficherMenu(stockage) {
   while (true) {
     const infos = await rassemblerInfos(stockage, new Date());
-    const { numero, phase, pompes, stats, videos, donnees } = infos;
-    const espace = formaterTaille(espaceUtilise(stockage, donnees, videos));
+    const { numero, phase, pompes, stats } = infos;
     const lieu = stockage.type === "icloud" ? "iCloud Drive" : "iPhone";
     const lignes = [];
 
@@ -1096,8 +809,7 @@ async function afficherMenu(stockage) {
       lignes.push(
         { titre: `Jour ${numero} : ${pompes} / ${numero}`, entete: true,
           couleur: atteint ? VERT : ORANGE,
-          sousTitre: `${atteint ? "Objectif atteint" : `Encore ${numero - pompes}`} · `
-            + (videos.has(numero) ? "vidéo ajoutée" : "vidéo manquante") },
+          sousTitre: atteint ? "Objectif atteint" : `Encore ${numero - pompes}` },
         { titre: "+5 pompes", valeur: () => actionAjouter(stockage, numero, 5) },
         { titre: "+10 pompes", valeur: () => actionAjouter(stockage, numero, 10) },
         { titre: "+25 pompes", valeur: () => actionAjouter(stockage, numero, 25) },
@@ -1115,19 +827,11 @@ async function afficherMenu(stockage) {
       lignes.push(
         { titre: "Annuler le dernier ajout", valeur: () => actionAnnuler(stockage) },
         { titre: "Corriger un jour passé", valeur: () => actionCorriger(stockage) },
-        { titre: "Ajouter ou remplacer une vidéo", sousTitre: "Depuis l'app Fichiers",
-          valeur: () => actionAjouterVideo(stockage) },
-        { titre: "Voir la vidéo d'un jour", valeur: () => actionVoirVideo(stockage) },
-        { titre: "Jours sans vidéo",
-          sousTitre: pluriel(joursSansVideo(videos, numero).length, "jour"),
-          valeur: () => actionJoursSansVideo(stockage) },
         { titre: "Voir les 7 derniers jours", valeur: () => actionSeptJours(stockage) });
     }
     lignes.push(
-      { titre: "Copier vers un dossier pour le PC", sousTitre: "Vidéos et données",
-        valeur: () => actionCopierVersDossier(stockage) },
       { titre: `Total : ${formaterNombre(stats.total)} / ${formaterNombre(OBJECTIF_ANNUEL)}`,
-        sousTitre: `${pluriel(videos.size, "vidéo")} · ${espace} · stockage : ${lieu}` });
+        sousTitre: `Jours réussis : ${stats.reussis} · stockage : ${lieu}` });
 
     const action = await choisirDansListe(lignes);
     if (!action) return; // menu fermé
@@ -1137,7 +841,7 @@ async function afficherMenu(stockage) {
 
 
 // ============================================================
-//  9. DÉMARRAGE
+//  8. DÉMARRAGE
 // ============================================================
 
 /** Y a-t-il déjà des données à cet endroit ? */
@@ -1160,13 +864,12 @@ async function preparerStockage() {
   const existants = types.map(contientDonnees);
   const noms = ["iCloud Drive", "Sur cet iPhone"]
     .map((nom, i) => (existants[i] ? `${nom} (données trouvées)` : nom));
-  const reponse = await demander("Où ranger tes vidéos ?",
-    "iCloud Drive : tes vidéos arrivent toutes seules sur ton PC, mais l'offre "
-    + "gratuite est limitée à 5 Go.\n\nSur cet iPhone : pas de limite iCloud, mais "
-    + "supprimer Scriptable efface tout. Pense à copier souvent vers le PC.", noms);
+  const reponse = await demander("Où garder tes données ?",
+    "iCloud Drive (conseillé) : tu gardes tout si tu changes d'iPhone.\n\n"
+    + "Sur cet iPhone : supprimer Scriptable efface tout.", noms);
   if (reponse === -1) return null;
   const stockage = ouvrirStockage(types[reponse]);
-  creerDossiers(stockage);
+  creerDossier(stockage);
   ecrireReglages({ stockage: stockage.type, dejaUtilise: existants[reponse] });
   return stockage;
 }
@@ -1203,18 +906,7 @@ async function verifierDonnees(stockage) {
   if (!reglages || !reglages.dejaUtilise) {
     ecrireReglages({ stockage: stockage.type, dejaUtilise: true });
   }
-  reparerVideos(stockage);
   return true;
-}
-
-/** Fichiers reçus du menu Partager ou de l'app Raccourcis. */
-function fichiersRecus() {
-  const recus = [...(args.fileURLs || [])];
-  if (!recus.length && args.shortcutParameter) {
-    recus.push(...[args.shortcutParameter].flat().filter(
-      (x) => typeof x === "string" && /^(file:\/\/)?\//.test(x)));
-  }
-  return recus.map(cheminDepuisUrl);
 }
 
 async function principal() {
@@ -1226,17 +918,7 @@ async function principal() {
   await sansPlanter(async () => {
     const stockage = await preparerStockage();
     if (!stockage || !(await verifierDonnees(stockage))) return;
-    const recus = fichiersRecus();
-    if (recus.length) {
-      for (const fichier of recus) {
-        await sansPlanter(() => actionAjouterVideo(stockage, fichier));
-      }
-    } else if (config.runsInActionExtension) {
-      await informer("Aucune vidéo reçue", "Dans Photos, choisis Partager > Enregistrer "
-        + "dans Fichiers. Puis touche le widget et « Ajouter ou remplacer une vidéo ».");
-    } else {
-      await afficherMenu(stockage);
-    }
+    await afficherMenu(stockage);
     Script.setWidget(await construireWidget("medium"));
   });
   Script.complete();
