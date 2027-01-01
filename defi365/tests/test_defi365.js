@@ -68,7 +68,7 @@ test("dates : hors 2027 et rafraîchissement après minuit", async () => {
   const midi = o.prochainRafraichissement(new Date(2027, 2, 27, 12, 0));
   assert.deepEqual([midi.getHours(), midi.getMinutes()], [12, 15]);
   const fini = o.prochainRafraichissement(new Date(2027, 2, 27, 12, 0), true);
-  assert.deepEqual([fini.getHours(), fini.getMinutes()], [13, 0]);
+  assert.deepEqual([fini.getDate(), fini.getHours(), fini.getMinutes()], [28, 0, 0]);
   assert.equal(o.dateEnFrancais(1), "1er janvier");
   assert.equal(o.dateEnFrancais(365), "31 décembre");
 });
@@ -198,6 +198,21 @@ test("1 pompe le jour 1 : le widget est prévenu et passe à 1/1", async () => {
     assert.match(j.envois[0], /JOUR 1 1  \/ 1 Objectif atteint/);
     assert.match((await app.widget("2027-01-01T10:00", "small")).textes().join(" "), /JOUR 1 1  \/ 1/);
   }
+});
+
+test("minuit : passage au jour suivant, en silence depuis Raccourcis", async () => {
+  const app = await installe();
+  await jouer(app, "2027-01-01T20:00", ["Objectif du jour terminé"]);
+  const soir = await app.widget("2027-01-01T23:59:59", "small");
+  assert.match(soir.textes().join(" "), /JOUR 1 1  \/ 1/);
+  assert.equal(soir.refreshAfterDate.getTime(), new Date("2027-01-02T00:00:05").getTime());
+  const avant = fs.readFileSync(fichier(app), "utf8");
+  for (const options of [{ config: { runsWithSiri: true } }, { args: { shortcutParameter: "minuit" } }]) {
+    const j = await jouer(app, "2027-01-02T00:00:00", [], options);
+    assert.match(j.envois[0], /JOUR 2 0  \/ 2 Encore 2 pompes/);
+    assert.deepEqual([j.tableaux, j.alertes], [[], []]);
+  }
+  assert.equal(fs.readFileSync(fichier(app), "utf8"), avant, "les données ne changent pas");
 });
 
 test("menu laissé ouvert : le widget est déjà prévenu", async () => {

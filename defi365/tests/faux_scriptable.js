@@ -173,7 +173,8 @@ class Appareil {
     const Font = new Proxy({}, { get: (_, nom) => (taille) => ({ nom, taille }) });
 
     const faux = {
-      config: { runsInWidget: false, widgetFamily: null, ...options.config },
+      config: { runsInWidget: false, runsWithSiri: false, widgetFamily: null, ...options.config },
+      args: { shortcutParameter: null, ...options.args },
       FileManager: { local: () => app.gestionnaire("local"), iCloud: () => app.gestionnaire("icloud") },
       Script: { setWidget: (w) => { journal.widget = w; journal.envois.push(w.textes().join(" ")); }, complete: () => { journal.fini = true; } },
       SFSymbol: { named: (nom) => ({ image: { symbole: nom } }) },

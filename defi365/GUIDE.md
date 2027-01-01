@@ -27,7 +27,24 @@ Tu avais déjà installé une première version ? Remplace simplement tout le te
 2. Touche la zone sous l'heure, choisis **Scriptable**, puis le rond.
 3. Touche le rond et fais les mêmes réglages.
 
-## 3. L'utiliser
+## 3. Passer au jour suivant à minuit
+
+Sans ce réglage, iOS change de jour quand il veut, parfois bien après minuit. À faire une seule fois :
+
+1. Ouvre l'app **Raccourcis** > onglet **Automatisation** > **+**.
+2. Choisis **Heure de la journée**, règle **00:00**, répétition **tous les jours**.
+3. Coche **Exécuter immédiatement**, puis **Suivant**.
+4. Choisis une automatisation vierge, cherche **Scriptable** et prends l'action **Run Script**.
+5. Choisis le script `defi365`. Déplie l'action avec la flèche, puis :
+   - **Parameter** : écris `minuit`
+   - **Run in App** et **Show When Run** : désactivés
+6. Valide.
+
+L'heure est celle de l'iPhone : réglé sur la France, c'est minuit heure française, été comme hiver.
+
+**Si le widget est encore en retard le lendemain**, ajoute dans la même automatisation l'action Scriptable **Refresh All Widgets**. Elle est plus directe, mais elle ouvre Scriptable à l'écran.
+
+## 4. L'utiliser
 
 Touche le widget et note tes pompes. Il passe au vert quand l'objectif du jour est atteint.
 

@@ -7,7 +7,8 @@
 //
 //  Ce fichier fait tout :
 //   - sur l'écran d'accueil ou verrouillé, il dessine le widget ;
-//   - quand tu touches le widget, il ouvre le menu.
+//   - quand tu touches le widget, il ouvre le menu ;
+//   - lancé à minuit par l'app Raccourcis, il passe au jour suivant.
 //
 //  Une journée est réussie quand les pompes sont faites.
 //
@@ -88,14 +89,16 @@ function dateLocale(numero) {
 }
 
 /**
- * Quand redessiner le widget : dans 15 min tant qu'il reste des pompes, dans
- * 1 h une fois l'objectif atteint, et toujours juste après minuit. iOS limite
- * le nombre de mises à jour par jour : demander plus souvent le ralentirait.
+ * Quand redessiner le widget : dans 15 min tant qu'il reste des pompes, et
+ * toujours à minuit. Une fois l'objectif atteint, on ne demande plus rien
+ * avant minuit : iOS limite le nombre de mises à jour par jour, autant les
+ * garder pour le changement de jour.
  */
 function prochainRafraichissement(maintenant, termine) {
   const apresMinuit = new Date(maintenant.getFullYear(), maintenant.getMonth(),
-    maintenant.getDate() + 1, 0, 0, 30);
-  const bientot = new Date(maintenant.getTime() + (termine ? 60 : 15) * 60 * 1000);
+    maintenant.getDate() + 1, 0, 0, 5);
+  if (termine) return apresMinuit;
+  const bientot = new Date(maintenant.getTime() + 15 * 60 * 1000);
   return bientot < apresMinuit ? bientot : apresMinuit;
 }
 
@@ -928,6 +931,12 @@ async function verifierDonnees(stockage) {
 async function principal() {
   if (config.runsInWidget) {
     Script.setWidget(await construireWidget(config.widgetFamily));
+    Script.complete();
+    return;
+  }
+  if (config.runsWithSiri || args.shortcutParameter) {
+    // Lancé par l'app Raccourcis : on redessine en silence, sans menu ni question.
+    Script.setWidget(await construireWidget("medium"));
     Script.complete();
     return;
   }
