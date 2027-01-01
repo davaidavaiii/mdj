@@ -224,6 +224,72 @@ test("menu laissé ouvert : le widget est déjà prévenu", async () => {
   assert.ok(j.fini);
 });
 
+// ---------------- Rappels ----------------
+
+const rappelsDu = (app, n) => [...app.rappels.values()]
+  .filter((r) => r.identifier.startsWith(`defi365-${n}-`))
+  .map((r) => `${r.nextTriggerDate.getHours()} h ${r.title}`);
+
+test("rappels : 8 h, 12 h, 16 h et 20 h, mis à jour puis annulés", async () => {
+  const app = await installe("2027-02-09T07:00"); // jour 40
+  assert.deepEqual(rappelsDu(app, 40),
+    [8, 12, 16, 20].map((h) => `${h} h Jour 40 : 40 pompes à faire`));
+  assert.deepEqual(rappelsDu(app, 53).length, 4);
+  assert.equal(app.rappels.size, 56);
+  const un = app.rappels.get("defi365-40-8");
+  assert.deepEqual([un.sound, un.openURL], ["default", "scriptable:///run/defi365"]);
+
+  // À 13 h, 25 pompes : restent 16 h et 20 h, avec le bon nombre.
+  app.programmations = 0;
+  app.rappels.delete("defi365-40-8"); // déjà partis
+  app.rappels.delete("defi365-40-12");
+  app.affiches.set("defi365-40-12", { identifier: "defi365-40-12" });
+  let j = await jouer(app, "2027-02-09T13:00", ["+25 pompes", null]);
+  assert.deepEqual(rappelsDu(app, 40), [16, 20].map((h) => `${h} h Jour 40 : encore 15 pompes`));
+  assert.equal(app.programmations, 2, "les autres jours ne sont pas reprogrammés");
+  assert.equal(app.affiches.size, 0);
+  assert.match(j.tableaux.at(-1).find((l) => l.startsWith("Rappels")),
+    /8 h, 12 h, 16 h, 20 h \| Prochain : 9 février à 16 h/);
+
+  // Objectif atteint : plus rien aujourd'hui, demain reste prévu.
+  await jouer(app, "2027-02-09T14:00", ["Objectif du jour terminé"]);
+  assert.deepEqual(rappelsDu(app, 40), []);
+  assert.equal(rappelsDu(app, 41).length, 4);
+
+  // Annuler remet les rappels restants.
+  await jouer(app, "2027-02-09T14:00", ["Annuler le dernier", "Oui", null]);
+  assert.equal(rappelsDu(app, 40).length, 2);
+});
+
+test("rappels : prolongés à minuit, et les autres scripts sont respectés", async () => {
+  const app = await installe("2027-02-09T07:00");
+  app.rappels.set("autre-script", { identifier: "autre-script" });
+  await jouer(app, "2027-02-10T00:00", [], { config: { runsWithSiri: true } });
+  assert.deepEqual([rappelsDu(app, 40).length, rappelsDu(app, 41).length, rappelsDu(app, 54).length], [0, 4, 4]);
+  assert.ok(app.rappels.has("autre-script"));
+});
+
+test("rappels : heure d'été, fin du défi et notifications refusées", async () => {
+  const fuseau = process.env.TZ;
+  try {
+    process.env.TZ = "Europe/Paris";
+    const ete = await installe("2027-03-27T07:00"); // passage à l'heure d'été le 28
+    for (const n of [86, 87, 88]) assert.match(rappelsDu(ete, n)[0], /^8 h/);
+  } finally {
+    if (fuseau === undefined) delete process.env.TZ; else process.env.TZ = fuseau;
+  }
+  const fin = await installe("2027-12-30T21:00");
+  assert.equal(fin.rappels.size, 4, "seulement le 31 décembre");
+  await jouer(fin, "2028-01-01T09:00", [null]);
+  assert.equal(fin.rappels.size, 0);
+
+  const refus = new Appareil();
+  refus.notificationsRefusees = true;
+  const j = await jouer(refus, "2027-01-02T10:00", ["Sur cet iPhone", "Objectif du jour terminé"]);
+  assert.equal(refus.donnees().jours["2027-01-02"].pompes, 2);
+  assert.match(j.tableaux[0].find((l) => l.startsWith("Rappels")), /Réglages > Notifications/);
+});
+
 // ---------------- Fichiers abîmés ----------------
 
 test("fichier abîmé : la copie de secours revient, l'abîmé est gardé", async () => {

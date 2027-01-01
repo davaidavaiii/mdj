@@ -26,6 +26,10 @@ class Appareil {
     this.icloudActif = true;
     this.telechargementEchoue = false;
     this.ecritures = 0;
+    this.rappels = new Map(); // notifications programmées, par identifiant
+    this.affiches = new Map(); // notifications déjà reçues
+    this.programmations = 0;
+    this.notificationsRefusees = false;
   }
 
   chemin(...morceaux) { return path.join(this.racine, ...morceaux); }
@@ -170,6 +174,20 @@ class Appareil {
       fillPath() { this.formes.push({ ...this.forme, couleur: this.couleur.hex }); }
       getImage() { return { barre: this.formes, size: this.size }; }
     }
+    const retirer = (liste) => async (ids) => { ids.forEach((id) => liste.delete(id)); };
+    class Notification {
+      setTriggerDate(date) { this.nextTriggerDate = date; }
+      async schedule() {
+        if (app.notificationsRefusees) throw new Error("refusé");
+        app.programmations++;
+        app.rappels.set(this.identifier, this);
+        if (app.rappels.size > 64) throw new Error("plus de 64 rappels");
+      }
+      static async allPending() { return [...app.rappels.values()]; }
+      static async allDelivered() { return [...app.affiches.values()]; }
+    }
+    Notification.removePending = retirer(app.rappels);
+    Notification.removeDelivered = retirer(app.affiches);
     const Font = new Proxy({}, { get: (_, nom) => (taille) => ({ nom, taille }) });
 
     const faux = {
@@ -184,7 +202,8 @@ class Appareil {
       LinearGradient: Libre,
       console: { log() {}, warn() {}, error() {} },
       Date: DateFixe,
-      Alert, UITable, UITableRow, DatePicker, ListWidget, Color, DrawContext, Font,
+      Alert, UITable, UITableRow, DatePicker, ListWidget, Color, DrawContext, Font, Notification,
+      URLScheme: { forRunningScript: () => "scriptable:///run/defi365" },
     };
     let code = SOURCE;
     if (options.exporter) {

@@ -52,6 +52,14 @@ Touche le widget et note tes pompes. Il passe au vert quand l'objectif du jour e
 
 Une fois l'objectif atteint, le menu se ferme tout seul. iOS décide seul du moment où il redessine un widget : après un ajout ou après minuit, le changement peut prendre un quart d'heure, parfois plus. Le menu, lui, est toujours à jour.
 
+## 5. Les rappels
+
+Chaque jour à **8 h, 12 h, 16 h et 20 h**, une notification indique les pompes qu'il reste. Dès que l'objectif est atteint, ceux du reste de la journée sont annulés. Toucher un rappel ouvre le menu.
+
+- Au premier lancement, **autorise les notifications** de Scriptable.
+- Les rappels sont prévus 14 jours à l'avance, et prolongés à chaque ouverture du menu.
+- Un mode Concentration (Sommeil, par exemple) peut les rendre silencieux. Pour les laisser passer : Réglages > Concentration > ton mode > Apps > ajoute Scriptable.
+
 ## En cas de souci
 
 | Problème | Solution |
@@ -59,4 +67,5 @@ Une fois l'objectif atteint, le menu se ferme tout seul. iOS décide seul du mom
 | Toucher le widget ouvre Scriptable, pas le menu | **When Interacting** doit être sur **Run Script** |
 | Le widget ne montre pas le défi | Modifier le widget > **Script** : `defi365` |
 | Le widget garde un ancien chiffre | Supprime-le de l'écran et repose-le : il se redessine tout de suite. Tes pompes ne sont pas effacées |
+| Aucun rappel | Réglages > Notifications > Scriptable > autorise-les, puis relance le script |
 | « Données réparées » | Le fichier était abîmé. Vérifie juste ton dernier ajout |

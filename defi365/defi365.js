@@ -8,12 +8,14 @@
 //  Ce fichier fait tout :
 //   - sur l'écran d'accueil ou verrouillé, il dessine le widget ;
 //   - quand tu touches le widget, il ouvre le menu ;
-//   - lancé à minuit par l'app Raccourcis, il passe au jour suivant.
+//   - lancé à minuit par l'app Raccourcis, il passe au jour suivant ;
+//   - il programme les rappels de la journée (notifications).
 //
 //  Une journée est réussie quand les pompes sont faites.
 //
 //  Plan : 1. Réglages   2. Dates      3. Calculs   4. Sauvegarde
-//         5. Widget     6. Fenêtres   7. Menu      8. Démarrage
+//         5. Widget     6. Rappels    7. Fenêtres  8. Menu
+//         9. Démarrage
 // ============================================================
 
 
@@ -25,6 +27,8 @@ const ANNEE = 2027;
 const NB_JOURS = 365;
 const OBJECTIF_ANNUEL = 66795; // 1 + 2 + 3 + ... + 365
 const PALIERS = [50, 100, 200, 300, 365];
+const HEURES_RAPPEL = [8, 12, 16, 20]; // heures des notifications
+const JOURS_DE_RAPPELS = 14; // programmés à l'avance (iOS en garde 64 au plus)
 const MAX_POMPES_PAR_JOUR = 10000; // évite les fautes de frappe
 const MAX_ANNULATIONS = 200; // nombre d'actions que l'on peut annuler
 
@@ -583,7 +587,85 @@ async function construireWidget(famille) {
 
 
 // ============================================================
-//  6. FENÊTRES (questions et messages)
+//  6. RAPPELS (notifications)
+//  Ils sont programmés à l'avance : l'iPhone les envoie à l'heure, même
+//  si Scriptable est fermé. Ceux d'aujourd'hui s'annulent dès que
+//  l'objectif est atteint.
+// ============================================================
+
+const PREFIXE_RAPPEL = "defi365-"; // pour ne jamais toucher aux autres scripts
+
+/** Liste des rappels à prévoir à partir de maintenant. */
+function rappelsAPrevoir(donnees, maintenant) {
+  const aujourdhui = numeroDuJour(maintenant);
+  const premier = Math.max(1, aujourdhui);
+  const dernier = Math.min(NB_JOURS, premier + JOURS_DE_RAPPELS - 1);
+  const rappels = [];
+  for (let n = premier; n <= dernier; n++) {
+    if (estReussi(donnees, n)) continue;
+    const faites = pompesDuJour(donnees, n);
+    for (const heure of HEURES_RAPPEL) {
+      const date = new Date(ANNEE, 0, n, heure, 0, 0);
+      if (date <= maintenant) continue;
+      rappels.push({
+        identifiant: `${PREFIXE_RAPPEL}${n}-${heure}`,
+        titre: faites ? `Jour ${n} : encore ${pluriel(n - faites, "pompe")}`
+          : `Jour ${n} : ${pluriel(n, "pompe")} à faire`,
+        date,
+      });
+    }
+  }
+  return rappels;
+}
+
+/**
+ * Programme, corrige ou annule les rappels selon les pompes notées.
+ * Renvoie le prochain rappel, ou null si aucun n'a pu être programmé.
+ */
+async function mettreAJourRappels(stockage) {
+  try {
+    const { etat, donnees } = await charger(stockage);
+    if (!["ok", "secours"].includes(etat)) return null;
+    const rappels = rappelsAPrevoir(donnees, new Date());
+    const voulus = new Set(rappels.map((rappel) => rappel.identifiant));
+    const lien = URLScheme.forRunningScript(); // toucher le rappel ouvre le menu
+    const estANous = (notification) => String(notification.identifier).startsWith(PREFIXE_RAPPEL);
+
+    const prevus = new Map((await Notification.allPending()).filter(estANous)
+      .map((notification) => [notification.identifier, notification]));
+    const inutiles = [...prevus.keys()].filter((identifiant) => !voulus.has(identifiant));
+    if (inutiles.length) await Notification.removePending(inutiles);
+
+    // Les anciens rappels encore affichés n'ont plus d'intérêt.
+    const affiches = (await Notification.allDelivered()).filter(estANous);
+    if (affiches.length) {
+      await Notification.removeDelivered(affiches.map((notification) => notification.identifier));
+    }
+
+    for (const rappel of rappels) {
+      const prevu = prevus.get(rappel.identifiant);
+      if (prevu && prevu.title === rappel.titre && prevu.openURL === lien) continue;
+      const notification = new Notification();
+      notification.identifier = rappel.identifiant;
+      notification.title = rappel.titre;
+      notification.body = "Touche pour noter tes pompes.";
+      notification.sound = "default";
+      notification.threadIdentifier = "defi365";
+      notification.openURL = lien;
+      notification.setTriggerDate(rappel.date);
+      await notification.schedule();
+    }
+    return rappels[0] || null;
+  } catch (erreur) {
+    // Un souci de notification ne doit jamais empêcher de noter ses pompes.
+    console.error(`Rappels : ${erreur}`);
+    return null;
+  }
+}
+
+
+// ============================================================
+//  7. FENÊTRES (questions et messages)
 // ============================================================
 
 async function informer(titre, message) {
@@ -717,7 +799,7 @@ async function choisirDansListe(elements) {
 
 
 // ============================================================
-//  7. MENU
+//  8. MENU
 // ============================================================
 
 // ---- Pompes ----
@@ -805,6 +887,7 @@ async function actionSeptJours(stockage) {
 // ---- Affichage du menu ----
 
 async function afficherMenu(stockage) {
+  let prochainRappel = await mettreAJourRappels(stockage);
   while (true) {
     const infos = await rassemblerInfos(stockage, new Date());
     const { numero, phase, pompes, stats } = infos;
@@ -836,6 +919,14 @@ async function afficherMenu(stockage) {
         { titre: "Corriger un jour passé", valeur: () => actionCorriger(stockage) },
         { titre: "Voir les 7 derniers jours", valeur: () => actionSeptJours(stockage) });
     }
+    if (phase !== "apres") {
+      const heures = HEURES_RAPPEL.map((heure) => `${heure} h`).join(", ");
+      lignes.push({ titre: `Rappels : ${heures}`,
+        sousTitre: prochainRappel
+          ? `Prochain : ${dateEnFrancais(numeroDuJour(prochainRappel.date))} à `
+            + `${prochainRappel.date.getHours()} h`
+          : "Aucun prévu. Vérifie Réglages > Notifications > Scriptable" });
+    }
     lignes.push(
       { titre: `Total : ${formaterNombre(stats.total)} / ${formaterNombre(OBJECTIF_ANNUEL)}`,
         sousTitre: `Jours réussis : ${stats.reussis} · stockage : ${lieu}` });
@@ -843,6 +934,7 @@ async function afficherMenu(stockage) {
     const action = await choisirDansListe(lignes);
     if (!action) return; // menu fermé
     await sansPlanter(action);
+    prochainRappel = await mettreAJourRappels(stockage);
 
     // On prévient le widget tout de suite, sans attendre la fermeture du menu.
     Script.setWidget(await construireWidget("medium"));
@@ -860,7 +952,7 @@ async function afficherMenu(stockage) {
 
 
 // ============================================================
-//  8. DÉMARRAGE
+//  9. DÉMARRAGE
 // ============================================================
 
 /** Y a-t-il déjà des données à cet endroit ? */
@@ -937,6 +1029,14 @@ async function principal() {
   if (config.runsWithSiri || args.shortcutParameter) {
     // Lancé par l'app Raccourcis : on redessine en silence, sans menu ni question.
     Script.setWidget(await construireWidget("medium"));
+    const reglages = lireReglages();
+    if (reglages) {
+      try {
+        await mettreAJourRappels(ouvrirStockage(reglages.stockage));
+      } catch (erreur) {
+        console.error(String(erreur));
+      }
+    }
     Script.complete();
     return;
   }
