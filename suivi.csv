@@ -61,3 +61,29 @@ pris_le,ligue,date,dom,ext,type,choix,proba,cote,book,statut
 2026-12-30 07:09,SC0,2026-12-30,Rangers,Dundee,B,O25,0.725,,,gagne
 2026-12-30 07:09,SC0,2026-12-30,St Johnstone,Hearts,R,2,0.61,1.55,PMU,perdu
 2026-12-30 07:09,SC0,2026-12-30,St Johnstone,Hearts,B,O25,0.634,,,perdu
+2027-01-01 07:14,E0,2027-01-01,Leeds,Everton,R,1N,0.799,,,attente
+2027-01-01 07:14,E0,2027-01-01,Leeds,Everton,B,U35,0.752,,,attente
+2027-01-01 07:14,E1,2027-01-01,Middlesbrough,Preston,R,1,0.756,1.25,Winamax,attente
+2027-01-01 07:14,E1,2027-01-01,Middlesbrough,Preston,B,O15,0.794,,,attente
+2027-01-01 07:14,E1,2027-01-01,Southampton,Cardiff,R,1N,0.719,,,attente
+2027-01-01 07:14,E1,2027-01-01,Southampton,Cardiff,B,O25,0.732,,,attente
+2027-01-01 07:14,E1,2027-01-01,Watford,QPR,R,N2,0.669,,,attente
+2027-01-01 07:14,E1,2027-01-01,Watford,QPR,B,O15,0.765,,,attente
+2027-01-01 07:14,E1,2027-01-01,Burnley,Sheffield United,R,N2,0.704,,,attente
+2027-01-01 07:14,E1,2027-01-01,Burnley,Sheffield United,B,O15,0.751,,,attente
+2027-01-01 07:14,E1,2027-01-01,Derby,Blackburn,R,1N,0.684,,,attente
+2027-01-01 07:14,E1,2027-01-01,Derby,Blackburn,B,O15,0.75,,,attente
+2027-01-01 07:14,E1,2027-01-01,Birmingham,Portsmouth,R,1N,0.804,,,attente
+2027-01-01 07:14,E1,2027-01-01,Birmingham,Portsmouth,B,U35,0.742,,,attente
+2027-01-01 07:14,E1,2027-01-01,West Brom,Stoke,R,1N,0.723,,,attente
+2027-01-01 07:14,E1,2027-01-01,West Brom,Stoke,B,U35,0.765,,,attente
+2027-01-01 07:14,E1,2027-01-01,Norwich,Lincoln,R,1,0.588,1.59,Betclic,attente
+2027-01-01 07:14,E1,2027-01-01,Norwich,Lincoln,B,O15,0.782,,,attente
+2027-01-01 07:14,E1,2027-01-01,Swansea,Charlton,R,1,0.628,1.5,PMU,attente
+2027-01-01 07:14,E1,2027-01-01,Swansea,Charlton,B,O15,0.792,,,attente
+2027-01-01 07:14,E1,2027-01-01,Wrexham,Bolton,R,1N,0.761,,,attente
+2027-01-01 07:14,E1,2027-01-01,Wrexham,Bolton,B,U35,0.74,,,attente
+2027-01-01 07:14,E1,2027-01-01,Millwall,Wolves,R,N2,0.733,,,attente
+2027-01-01 07:14,E1,2027-01-01,Millwall,Wolves,B,O15,0.758,,,attente
+2027-01-01 07:14,E1,2027-01-01,Bristol City,West Ham,R,2,0.581,1.6,Betclic,attente
+2027-01-01 07:14,E1,2027-01-01,Bristol City,West Ham,B,O15,0.764,,,attente
