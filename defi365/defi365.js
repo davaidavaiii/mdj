@@ -87,11 +87,15 @@ function dateLocale(numero) {
   return new Date(ANNEE, 0, numero, 12, 0, 0);
 }
 
-/** Quand redessiner le widget : dans 30 min, ou juste après minuit. */
-function prochainRafraichissement(maintenant) {
+/**
+ * Quand redessiner le widget : dans 15 min tant qu'il reste des pompes, dans
+ * 1 h une fois l'objectif atteint, et toujours juste après minuit. iOS limite
+ * le nombre de mises à jour par jour : demander plus souvent le ralentirait.
+ */
+function prochainRafraichissement(maintenant, termine) {
   const apresMinuit = new Date(maintenant.getFullYear(), maintenant.getMonth(),
     maintenant.getDate() + 1, 0, 0, 30);
-  const bientot = new Date(maintenant.getTime() + 30 * 60 * 1000);
+  const bientot = new Date(maintenant.getTime() + (termine ? 60 : 15) * 60 * 1000);
   return bientot < apresMinuit ? bientot : apresMinuit;
 }
 
@@ -524,8 +528,6 @@ async function construireWidget(famille) {
   const maintenant = new Date();
   const widget = new ListWidget();
   const circulaire = String(famille).startsWith("accessory");
-  widget.refreshAfterDate = prochainRafraichissement(maintenant);
-
   let infos = null;
   let probleme = null;
   try {
@@ -543,6 +545,9 @@ async function construireWidget(famille) {
     console.error(String(erreur));
     probleme = "Données indisponibles : touche pour voir";
   }
+
+  const termine = Boolean(infos && (infos.phase !== "pendant" || infos.pompes >= infos.numero));
+  widget.refreshAfterDate = prochainRafraichissement(maintenant, termine);
 
   if (circulaire) {
     dessinerCirculaire(widget, infos);
@@ -747,8 +752,7 @@ async function actionTerminer(stockage, jourAffiche) {
     definirPompes(donnees, numero, Math.max(pompes, numero), "ajout");
     return pompes >= numero;
   });
-  await informer(dejaFait ? "Déjà terminé" : "Bravo !",
-    `Jour ${numero} : objectif de ${pluriel(numero, "pompe")} atteint.`);
+  if (dejaFait) await informer("Déjà terminé", `L'objectif du jour ${numero} est atteint.`);
 }
 
 async function actionAnnuler(stockage) {
@@ -836,6 +840,18 @@ async function afficherMenu(stockage) {
     const action = await choisirDansListe(lignes);
     if (!action) return; // menu fermé
     await sansPlanter(action);
+
+    // On prévient le widget tout de suite, sans attendre la fermeture du menu.
+    Script.setWidget(await construireWidget("medium"));
+
+    // Objectif tout juste atteint : on ferme le menu, la journée est faite.
+    if (phase === "pendant" && pompes < numero) {
+      const { donnees } = await charger(stockage);
+      if (estReussi(donnees, numero)) {
+        await informer("Bravo !", `Jour ${numero} : objectif de ${pluriel(numero, "pompe")} atteint.`);
+        return;
+      }
+    }
   }
 }
 

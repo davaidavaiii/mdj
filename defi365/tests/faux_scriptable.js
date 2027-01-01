@@ -77,7 +77,8 @@ class Appareil {
    */
   async lancer(quand, reponses = [], options = {}) {
     const app = this;
-    const journal = { alertes: [], tableaux: [], widget: null, imprevus: [] };
+    const journal = { alertes: [], tableaux: [], widget: null, envois: [], imprevus: [] };
+    app.journal = journal;
     const suite = [...reponses];
     let maintenant = new Date(quand).getTime();
     const DateFixe = class extends Date {
@@ -174,7 +175,7 @@ class Appareil {
     const faux = {
       config: { runsInWidget: false, widgetFamily: null, ...options.config },
       FileManager: { local: () => app.gestionnaire("local"), iCloud: () => app.gestionnaire("icloud") },
-      Script: { setWidget: (w) => { journal.widget = w; }, complete: () => { journal.fini = true; } },
+      Script: { setWidget: (w) => { journal.widget = w; journal.envois.push(w.textes().join(" ")); }, complete: () => { journal.fini = true; } },
       SFSymbol: { named: (nom) => ({ image: { symbole: nom } }) },
       Path: class { addRoundedRect(rect) { this.rect = rect; } },
       Rect: class { constructor(x, y, width, height) { Object.assign(this, { x, y, width, height }); } },

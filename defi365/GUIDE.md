@@ -31,7 +31,7 @@ Tu avais déjà installé une première version ? Remplace simplement tout le te
 
 Touche le widget et note tes pompes. Il passe au vert quand l'objectif du jour est atteint.
 
-iOS décide seul du moment où il redessine un widget : après un ajout ou après minuit, le changement peut prendre quelques minutes.
+Une fois l'objectif atteint, le menu se ferme tout seul. iOS décide seul du moment où il redessine un widget : après un ajout ou après minuit, le changement peut prendre un quart d'heure, parfois plus. Le menu, lui, est toujours à jour.
 
 ## En cas de souci
 
@@ -39,4 +39,5 @@ iOS décide seul du moment où il redessine un widget : après un ajout ou aprè
 |---|---|
 | Toucher le widget ouvre Scriptable, pas le menu | **When Interacting** doit être sur **Run Script** |
 | Le widget ne montre pas le défi | Modifier le widget > **Script** : `defi365` |
+| Le widget garde un ancien chiffre | Supprime-le de l'écran et repose-le : il se redessine tout de suite. Tes pompes ne sont pas effacées |
 | « Données réparées » | Le fichier était abîmé. Vérifie juste ton dernier ajout |

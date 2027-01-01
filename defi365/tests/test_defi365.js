@@ -66,7 +66,9 @@ test("dates : hors 2027 et rafraîchissement après minuit", async () => {
   const tard = o.prochainRafraichissement(new Date(2027, 2, 27, 23, 50));
   assert.deepEqual([tard.getDate(), tard.getHours(), tard.getMinutes()], [28, 0, 0]);
   const midi = o.prochainRafraichissement(new Date(2027, 2, 27, 12, 0));
-  assert.deepEqual([midi.getHours(), midi.getMinutes()], [12, 30]);
+  assert.deepEqual([midi.getHours(), midi.getMinutes()], [12, 15]);
+  const fini = o.prochainRafraichissement(new Date(2027, 2, 27, 12, 0), true);
+  assert.deepEqual([fini.getHours(), fini.getMinutes()], [13, 0]);
   assert.equal(o.dateEnFrancais(1), "1er janvier");
   assert.equal(o.dateEnFrancais(365), "31 décembre");
 });
@@ -117,7 +119,7 @@ test("premier lancement : choix du stockage, retenu ensuite", async () => {
   assert.equal(app.ecritures, 0, "le widget n'écrit rien");
   await jouer(app, "2027-01-01T10:00", ["Annuler"]);
   assert.ok(!fs.existsSync(app.chemin("icloud", "Defi365")));
-  await jouer(app, "2027-01-01T10:00", ["iCloud Drive", "+5 pompes", null]);
+  await jouer(app, "2027-01-01T10:00", ["iCloud Drive", "+5 pompes"]);
   await jouer(app, "2027-01-01T10:00", ["+5 pompes", null]);
   assert.equal(app.donnees("icloud").jours["2027-01-01"].pompes, 10);
 });
@@ -137,7 +139,7 @@ test("ajouts, nombre libre, objectif terminé, annulations", async () => {
     { bouton: "Valider", texte: "abc" }, { bouton: "Valider", texte: "0" },
     { bouton: "Valider", texte: "7" }, null]);
   assert.equal(jour(), 22);
-  await jouer(app, "2027-02-09T10:00", ["Objectif du jour terminé", null]);
+  await jouer(app, "2027-02-09T10:00", ["Objectif du jour terminé"]);
   assert.equal(jour(), 40);
   await jouer(app, "2027-02-09T10:00", ["+25 pompes", "Objectif du jour terminé", null]);
   assert.equal(jour(), 65, "ne descend jamais le compteur");
@@ -176,7 +178,7 @@ test("avant et après le défi", async () => {
   let j = await jouer(app, "2026-12-20T10:00", [null]);
   assert.match(j.tableaux[0][0], /J-12/);
   assert.ok(!j.tableaux[0].some((l) => l.startsWith("+5")));
-  await jouer(app, "2027-12-31T10:00", ["Objectif du jour terminé", null]);
+  await jouer(app, "2027-12-31T10:00", ["Objectif du jour terminé"]);
   j = await jouer(app, "2028-01-01T10:00", ["Corriger un jour", "Hier",
     { bouton: "Valider", texte: "400" }, "Voir les 7", null, null]);
   assert.equal(app.donnees().jours["2027-12-31"].pompes, 400);
@@ -186,11 +188,33 @@ test("avant et après le défi", async () => {
   assert.match(j.tableaux[0][0], /Défi terminé/);
 });
 
+test("1 pompe le jour 1 : le widget est prévenu et passe à 1/1", async () => {
+  for (const geste of [["Objectif du jour terminé"], ["Nombre libre", { bouton: "Valider", texte: "1" }]]) {
+    const app = await installe();
+    assert.match((await app.widget("2027-01-01T10:00", "small")).textes().join(" "), /JOUR 1 0  \/ 1/);
+    // Pas de null à la fin : le menu se ferme tout seul.
+    const j = await jouer(app, "2027-01-01T10:00", geste);
+    assert.match(j.alertes.at(-1), /Bravo/);
+    assert.match(j.envois[0], /JOUR 1 1  \/ 1 Objectif atteint/);
+    assert.match((await app.widget("2027-01-01T10:00", "small")).textes().join(" "), /JOUR 1 1  \/ 1/);
+  }
+});
+
+test("menu laissé ouvert : le widget est déjà prévenu", async () => {
+  const app = await installe("2027-02-09T10:00");
+  let envoisAvantFermeture = null;
+  const j = await jouer(app, "2027-02-09T10:00", ["+5 pompes",
+    { alors: () => { envoisAvantFermeture = app.journal.envois.slice(); } }, null]);
+  assert.match(envoisAvantFermeture[0], /5  \/ 40/);
+  assert.ok(j.fini);
+});
+
 // ---------------- Fichiers abîmés ----------------
 
 test("fichier abîmé : la copie de secours revient, l'abîmé est gardé", async () => {
   const app = await installe();
-  await jouer(app, "2027-01-02T10:00", ["+5 pompes", "+10 pompes", null]);
+  await jouer(app, "2027-01-02T10:00", ["+5 pompes"]);
+  await jouer(app, "2027-01-02T10:00", ["+10 pompes", null]);
   fs.writeFileSync(fichier(app), '{"version":1,"jours":{"2027-');
   assert.match((await app.widget("2027-01-02T10:00", "small")).textes().join(), /JOUR 2,.*5/);
   const j = await jouer(app, "2027-01-02T10:00", [null]);
@@ -201,8 +225,8 @@ test("fichier abîmé : la copie de secours revient, l'abîmé est gardé", asyn
 
 test("deux fichiers abîmés : on récupère les jours lisibles, avec accord", async () => {
   const app = await installe();
-  await jouer(app, "2027-01-01T10:00", ["+5 pompes", null]);
-  await jouer(app, "2027-01-02T10:00", ["+10 pompes", null]);
+  await jouer(app, "2027-01-01T10:00", ["+5 pompes"]);
+  await jouer(app, "2027-01-02T10:00", ["+10 pompes"]);
   const texte = fs.readFileSync(fichier(app), "utf8");
   const coupe = texte.slice(0, texte.indexOf('"operations"') + 5);
   fs.writeFileSync(fichier(app), coupe);
@@ -219,7 +243,7 @@ test("deux fichiers abîmés : on récupère les jours lisibles, avec accord", a
 
 test("fichier disparu : jamais de remise à zéro sans accord", async () => {
   const app = await installe();
-  await jouer(app, "2027-01-01T10:00", ["+5 pompes", null]);
+  await jouer(app, "2027-01-01T10:00", ["+5 pompes"]);
   fs.unlinkSync(fichier(app));
   await jouer(app, "2027-01-01T10:00", [null]); // revient par la copie de secours
   fs.unlinkSync(fichier(app));
@@ -230,7 +254,7 @@ test("fichier disparu : jamais de remise à zéro sans accord", async () => {
 
 test("iCloud hors ligne : rien n'est modifié", async () => {
   const app = new Appareil();
-  await jouer(app, "2027-01-01T10:00", ["iCloud Drive", "+5 pompes", null]);
+  await jouer(app, "2027-01-01T10:00", ["iCloud Drive", "+5 pompes"]);
   const dossier = app.chemin("icloud", "Defi365");
   fs.renameSync(`${dossier}/defi365.json`, `${dossier}/.defi365.json.icloud`);
   app.telechargementEchoue = true;
@@ -245,7 +269,7 @@ test("iCloud hors ligne : rien n'est modifié", async () => {
 
 test("réinstallation : les données iCloud existantes sont retrouvées", async () => {
   const app = new Appareil();
-  await jouer(app, "2027-01-01T10:00", ["iCloud Drive", "+5 pompes", null]);
+  await jouer(app, "2027-01-01T10:00", ["iCloud Drive", "+5 pompes"]);
   fs.unlinkSync(app.chemin("biblio", "defi365-reglages.json"));
   await jouer(app, "2027-01-01T10:00", ["iCloud Drive (données trouvées)", "+5 pompes", null]);
   assert.equal(app.donnees("icloud").jours["2027-01-01"].pompes, 10);
@@ -255,8 +279,8 @@ test("réinstallation : les données iCloud existantes sont retrouvées", async 
 
 test("7 derniers jours : réussis grâce aux pompes seules", async () => {
   const app = await installe("2027-01-09T10:00");
-  const j = await jouer(app, "2027-01-09T10:00",
-    ["Objectif du jour terminé", "Voir les 7", null, null]);
+  await jouer(app, "2027-01-09T10:00", ["Objectif du jour terminé"]);
+  const j = await jouer(app, "2027-01-09T10:00", ["Voir les 7", null, null]);
   const sept = j.tableaux.find((l) => l[0].startsWith("Les 7"));
   assert.equal(sept.length, 8);
   assert.equal(sept[1], "✅ Jour 9 : 9 / 9 | 9 janvier");
@@ -293,7 +317,7 @@ test("widgets : contenu des trois tailles", async () => {
   assert.match(await textes("medium"), /TOTAL ANNUEL 64 sur 66\u202f795 Série 1 jour Palier 50 dans 10 j$/);
   assert.equal(await textes("accessoryCircular"), "15 à faire");
   assert.equal(app.ecritures, avant, "le widget n'écrit jamais");
-  await jouer(app, "2027-02-09T10:00", ["Objectif du jour", null]);
+  await jouer(app, "2027-02-09T10:00", ["Objectif du jour"]);
   assert.match(await textes("small"), /Objectif atteint/);
   assert.equal(await textes("accessoryCircular"), "[checkmark]");
   assert.match(await textes("small", "2027-02-10T00:01"), /JOUR 41 0  \/ 41/);
