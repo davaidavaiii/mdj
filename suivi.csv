@@ -87,3 +87,75 @@ pris_le,ligue,date,dom,ext,type,choix,proba,cote,book,statut
 2027-01-01 07:14,E1,2027-01-01,Millwall,Wolves,B,O15,0.758,,,attente
 2027-01-01 07:14,E1,2027-01-01,Bristol City,West Ham,R,2,0.581,1.6,Betclic,attente
 2027-01-01 07:14,E1,2027-01-01,Bristol City,West Ham,B,O15,0.764,,,attente
+2027-01-02 06:58,F1,2027-01-02,Brest,Marseille,R,N2,0.661,,,attente
+2027-01-02 06:58,F1,2027-01-02,Brest,Marseille,B,O15,0.796,,,attente
+2027-01-02 06:58,F1,2027-01-02,Troyes,Rennes,R,N2,0.736,,,attente
+2027-01-02 06:58,F1,2027-01-02,Troyes,Rennes,B,O25,0.603,1.51,PMU,attente
+2027-01-02 06:58,F1,2027-01-02,Toulouse,Angers,R,1,0.656,1.47,Winamax,attente
+2027-01-02 06:58,F1,2027-01-02,Toulouse,Angers,B,O15,0.755,,,attente
+2027-01-02 06:58,F1,2027-01-02,Monaco,Nice,R,1N,0.758,,,attente
+2027-01-02 06:58,F1,2027-01-02,Monaco,Nice,B,O15,0.769,,,attente
+2027-01-02 06:58,F1,2027-01-02,Lorient,Auxerre,R,1,0.573,1.66,Winamax,attente
+2027-01-02 06:58,F1,2027-01-02,Lorient,Auxerre,B,U35,0.758,,,attente
+2027-01-02 06:58,E0,2027-01-02,Brighton,Man United,R,1N,0.772,,,attente
+2027-01-02 06:58,E0,2027-01-02,Brighton,Man United,B,O25,0.646,,,attente
+2027-01-02 06:58,E0,2027-01-02,Brentford,Crystal Palace,R,1,0.611,1.55,PMU,attente
+2027-01-02 06:58,E0,2027-01-02,Brentford,Crystal Palace,B,O25,0.622,1.49,PMU,attente
+2027-01-02 06:58,E0,2027-01-02,Arsenal,Ipswich,R,1,0.866,1.15,Unibet,attente
+2027-01-02 06:58,E0,2027-01-02,Arsenal,Ipswich,B,O25,0.625,,,attente
+2027-01-02 06:58,E0,2027-01-02,Sunderland,Hull,R,1N,0.765,,,attente
+2027-01-02 06:58,E0,2027-01-02,Sunderland,Hull,B,U35,0.787,,,attente
+2027-01-02 06:58,E0,2027-01-02,Liverpool,Coventry,R,1,0.793,1.22,Winamax,attente
+2027-01-02 06:58,E0,2027-01-02,Liverpool,Coventry,B,O25,0.701,,,attente
+2027-01-02 06:58,E0,2027-01-02,Nott'm Forest,Fulham,R,1N,0.78,,,attente
+2027-01-02 06:58,E0,2027-01-02,Nott'm Forest,Fulham,B,O15,0.747,,,attente
+2027-01-02 06:58,E0,2027-01-02,Bournemouth,Aston Villa,R,1N,0.692,,,attente
+2027-01-02 06:58,E0,2027-01-02,Bournemouth,Aston Villa,B,O25,0.607,1.5,PMU,attente
+2027-01-02 06:58,SP1,2027-01-02,Sociedad,Osasuna,R,1,0.592,1.64,Betclic,attente
+2027-01-02 06:58,SP1,2027-01-02,Sociedad,Osasuna,B,O25,0.59,1.53,PMU,attente
+2027-01-02 06:58,SP1,2027-01-02,Levante,Valencia,R,N2,0.648,,,attente
+2027-01-02 06:58,SP1,2027-01-02,Levante,Valencia,B,U35,0.754,,,attente
+2027-01-02 06:58,SP1,2027-01-02,Espanol,Barcelona,R,2,0.831,1.19,Betclic,attente
+2027-01-02 06:58,SP1,2027-01-02,Espanol,Barcelona,B,O25,0.661,,,attente
+2027-01-02 06:58,SP1,2027-01-02,Vallecano,Ath Madrid,R,2,0.575,1.64,Winamax,attente
+2027-01-02 06:58,SP1,2027-01-02,Vallecano,Ath Madrid,B,O15,0.795,,,attente
+2027-01-02 06:58,I1,2027-01-02,Roma,Frosinone,R,1,0.697,1.4,PMU,attente
+2027-01-02 06:58,I1,2027-01-02,Roma,Frosinone,B,O25,0.819,,,attente
+2027-01-02 06:58,I1,2027-01-02,Cagliari,Genoa,R,1N,0.667,,,attente
+2027-01-02 06:58,I1,2027-01-02,Cagliari,Genoa,B,U35,0.823,,,attente
+2027-01-02 06:58,I1,2027-01-02,Torino,Venezia,R,1N,0.712,,,attente
+2027-01-02 06:58,I1,2027-01-02,Torino,Venezia,B,U35,0.755,,,attente
+2027-01-02 06:58,I1,2027-01-02,Monza,Milan,R,N2,0.776,,,attente
+2027-01-02 06:58,I1,2027-01-02,Monza,Milan,B,O15,0.746,,,attente
+2027-01-02 06:58,I1,2027-01-02,Fiorentina,Lazio,R,N2,0.727,,,attente
+2027-01-02 06:58,I1,2027-01-02,Fiorentina,Lazio,B,O15,0.757,,,attente
+2027-01-02 06:58,F2,2027-01-02,Clermont,Pau FC,R,N2,0.659,,,attente
+2027-01-02 06:58,F2,2027-01-02,Clermont,Pau FC,B,O15,0.74,,,attente
+2027-01-02 06:58,F2,2027-01-02,Dijon,Nantes,R,N2,0.655,,,attente
+2027-01-02 06:58,F2,2027-01-02,Dijon,Nantes,B,O15,0.745,,,attente
+2027-01-02 06:58,F2,2027-01-02,Dunkerque,Boulogne,R,1N,0.657,,,attente
+2027-01-02 06:58,F2,2027-01-02,Dunkerque,Boulogne,B,O15,0.754,,,attente
+2027-01-02 06:58,F2,2027-01-02,Grenoble,Sochaux,R,1N,0.685,,,attente
+2027-01-02 06:58,F2,2027-01-02,Grenoble,Sochaux,B,U35,0.806,,,attente
+2027-01-02 06:58,F2,2027-01-02,Montpellier,Guingamp,R,1N,0.731,,,attente
+2027-01-02 06:58,F2,2027-01-02,Montpellier,Guingamp,B,O15,0.764,,,attente
+2027-01-02 06:58,F2,2027-01-02,Rodez,Red Star,R,N2,0.643,,,attente
+2027-01-02 06:58,F2,2027-01-02,Rodez,Red Star,B,O25,0.593,1.51,PMU,attente
+2027-01-02 06:58,SP2,2027-01-02,Eibar,Sociedad B,R,1,0.592,1.54,Winamax,attente
+2027-01-02 06:58,SP2,2027-01-02,Eibar,Sociedad B,B,O15,0.797,,,attente
+2027-01-02 06:58,SP2,2027-01-02,Girona,Sabadell,R,1N,0.777,,,attente
+2027-01-02 06:58,SP2,2027-01-02,Girona,Sabadell,B,U35,0.764,,,attente
+2027-01-02 06:58,SP2,2027-01-02,Valladolid,Burgos,R,1N,0.787,,,attente
+2027-01-02 06:58,SP2,2027-01-02,Valladolid,Burgos,B,U35,0.741,,,attente
+2027-01-02 06:58,SP2,2027-01-02,Granada,Almeria,R,1N,0.673,,,attente
+2027-01-02 06:58,SP2,2027-01-02,Granada,Almeria,B,U35,0.747,,,attente
+2027-01-02 06:58,P1,2027-01-02,Sp Lisbon,Santa Clara,R,1,0.734,1.31,Winamax,attente
+2027-01-02 06:58,P1,2027-01-02,Sp Lisbon,Santa Clara,B,O15,0.768,,,attente
+2027-01-02 06:58,SC0,2027-01-02,Dundee,Dundee United,R,N2,0.681,,,attente
+2027-01-02 06:58,SC0,2027-01-02,Dundee,Dundee United,B,O15,0.792,,,attente
+2027-01-02 06:58,SC0,2027-01-02,Falkirk,Hibernian,R,N2,0.689,,,attente
+2027-01-02 06:58,SC0,2027-01-02,Falkirk,Hibernian,B,O15,0.765,,,attente
+2027-01-02 06:58,SC0,2027-01-02,Hearts,Kilmarnock,R,1,0.752,1.26,PMU,attente
+2027-01-02 06:58,SC0,2027-01-02,Hearts,Kilmarnock,B,O25,0.665,,,attente
+2027-01-02 06:58,SC0,2027-01-02,Motherwell,St Johnstone,R,1N,0.746,,,attente
+2027-01-02 06:58,SC0,2027-01-02,Motherwell,St Johnstone,B,O15,0.755,,,attente
